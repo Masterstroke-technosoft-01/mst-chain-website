@@ -215,7 +215,7 @@ export function EcosystemSection() {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"
                     />
-                    <span className="absolute top-3 right-3 rounded-full bg-[#131314]/80 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#ffffff]">
+                    <span className="absolute top-3 left-3 rounded-full bg-[#131314]/80 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#ffffff]">
                       {product.tag}
                     </span>
                   </div>
@@ -263,7 +263,7 @@ export function EcosystemSection() {
                     alt={product.name}
                     className="h-full w-full object-cover object-center"
                   />
-                  <span className="absolute top-3 right-3 rounded-full bg-[#131314]/80 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#ffffff]">
+                  <span className="absolute top-3 left-3 rounded-full bg-[#131314]/80 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#ffffff]">
                     {product.tag}
                   </span>
                 </div>
