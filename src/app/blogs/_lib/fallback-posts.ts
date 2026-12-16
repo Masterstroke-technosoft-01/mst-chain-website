@@ -2501,7 +2501,7 @@ export const FALLBACK_POSTS: CmsPost[] = [
   },
   "body": "",
   "metaTitle": "How Stablecoins Work in DeFi & Web3 | MST Blockchain",
-  "metaDescription": "Discover how stablecoins work, their types, benefits, and role in DeFi and Web3 payments. Explore blockchain-powered digital finance with MST Blockchain.",
+  "metaDescription": "Discover how stablecoins work, their types, benefits, and role in DeFi and Web3 payments. Explore blockchain powered digital finance with MST Blockchain.",
   "metaKeywords": [
    "stablecoins in DeFi",
    "Web3 payments",

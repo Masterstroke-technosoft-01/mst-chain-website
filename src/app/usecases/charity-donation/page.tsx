@@ -50,7 +50,7 @@ const CORE_PILLARS = [
         no: "01",
         tag: "LIVE PIPELINE",
         title: "Every Rupee is Traceable in Real Time",
-        body: "All donations, transfers, and disbursements are recorded on MST the moment they happen. Donors log in and see their money's exact location in the pipeline — not just a year-end report.",
+        body: "All donations, transfers, and disbursements are recorded on MST the moment they happen. Donors log in and see their money's exact location in the pipeline not just a year end report.",
         highlight: "Real-Time Ledger",
     },
     {
@@ -66,7 +66,7 @@ const CORE_PILLARS = [
         no: "03",
         tag: "PUBLIC RECORD",
         title: "Permanent Public Audit Trail",
-        body: "The complete disbursement history is permanently on MST blockchain — accessible to donors, tax authorities, regulators, and the general public for full independent verification at any time.",
+        body: "The complete disbursement history is permanently on MST blockchain accessible to donors, tax authorities, regulators, and the general public for full independent verification at any time.",
         highlight: "Independent Verification",
     },
 ];
@@ -74,23 +74,23 @@ const CORE_PILLARS = [
 const COMPARISON_ROWS = [
     {
         no: "01",
-        web2: "Donors receive an annual report — no way to verify how funds were actually used",
-        mst: "Live on-chain tracking — donors see every transaction the moment it occurs",
+        web2: "Donors receive an annual report no way to verify how funds were actually used",
+        mst: "Live on-chain tracking donors see every transaction the moment it occurs",
     },
     {
         no: "02",
-        web2: "Admin costs average 20–30% of donations — platforms and banks take their share",
-        mst: "Smart contract automation reduces overhead to under 2% — more reaches beneficiaries",
+        web2: "Admin costs average 20–30% of donations platforms and banks take their share",
+        mst: "Smart contract automation reduces overhead to under 2% more reaches beneficiaries",
     },
     {
         no: "03",
-        web2: "No mechanism to enforce milestone-based fund release — organizations access funds freely",
-        mst: "Escrow smart contracts hold funds until milestone verification — structurally enforced",
+        web2: "No mechanism to enforce milestone based fund release organizations access funds freely",
+        mst: "Escrow smart contracts hold funds until milestone verification structurally enforced",
     },
     {
         no: "04",
-        web2: "Donation receipts are PDFs any organization can fabricate — unverifiable",
-        mst: "MST receipts are on-chain records — every rupee's movement independently verifiable",
+        web2: "Donation receipts are PDFs any organization can fabricate unverifiable",
+        mst: "MST receipts are on-chain records every rupee's movement independently verifiable",
     },
 ];
 
@@ -100,38 +100,38 @@ const MST_PROTOCOLS = [
         code: "CONSENSUS",
         name: "FortunaX Consensus",
         title: "Instant Transaction Confirmation",
-        body: "Donation transactions are confirmed on MST in seconds via FortunaX — donors receive real-time confirmation and the on-chain record is immediately visible to all authorized parties.",
+        body: "Donation transactions are confirmed on MST in seconds via FortunaX donors receive real time confirmation and the on chain record is immediately visible to all authorized parties.",
     },
     {
         id: "usdce",
         code: "STABLE VALUE",
         name: "USDC.e Stablecoin",
         title: "Stable Donation Value in Rupees",
-        body: "Donations made in USDC.e maintain stable rupee value throughout the campaign — donors know their contribution is not subject to crypto volatility before it reaches beneficiaries.",
+        body: "Donations made in USDC.e maintain stable rupee value throughout the campaign donors know their contribution is not subject to crypto volatility before it reaches beneficiaries.",
     },
     {
         id: "saral",
         code: "NO-CODE LAUNCH",
         name: "SARAL Protocol",
         title: "Any NGO Can Launch in Minutes",
-        body: "MST's SARAL Protocol means any registered NGO, regardless of technical capacity, can launch a fully transparent on-chain donation campaign — with no blockchain expertise required.",
+        body: "MST's SARAL Protocol means any registered NGO, regardless of technical capacity, can launch a fully transparent on chain donation campaign with no blockchain expertise required.",
     },
 ];
 
 const CREATOR_STEPS = [
-    "Campaign created using SARAL Protocol — any NGO launches in minutes with no blockchain expertise needed",
+    "Campaign created using SARAL Protocol any NGO launches in minutes with no blockchain expertise needed",
     "Smart contract configured with funding goals, milestone definitions, and beneficiary payment structure",
-    "USDC.e stablecoin used for donations — ensures stable value throughout campaign duration",
-    "Donations received and recorded on MST via FortunaX consensus — real-time on-chain confirmation for donors",
-    "Smart contract evaluates milestones and auto-releases funds — every disbursement permanently publicly logged",
+    "USDC.e stablecoin used for donations ensures stable value throughout campaign duration",
+    "Donations received and recorded on MST via FortunaX consensus real time on chain confirmation for donors",
+    "Smart contract evaluates milestones and auto releases funds every disbursement permanently publicly logged",
 ];
 
 const VERIFIER_STEPS = [
-    "Donor views campaign page with live on-chain funding progress and milestone status — not static estimates",
-    "Donates in USDC.e (rupee-stable) — transaction confirmed on MST in seconds with on-chain receipt",
-    "Donor dashboard shows real-time fund pipeline — sees their rupees moving toward the milestone",
-    "Milestone completion verified on-chain; beneficiary payout confirmed and publicly visible immediately",
-    "Donor receives permanent on-chain record of contribution — provable impact for tax purposes and personal records",
+    "Donor views campaign page with live on chain funding progress and milestone status not static estimates",
+    "Donates in USDC.e (rupee-stable) transaction confirmed on MST in seconds with on chain receipt",
+    "Donor dashboard shows real time fund pipeline sees their rupees moving toward the milestone",
+    "Milestone completion verified on chain beneficiary payout confirmed and publicly visible immediately",
+    "Donor receives permanent on chain record of contribution provable impact for tax purposes and personal records",
 ];
 
 const SUMMARY_STATS = [
@@ -152,7 +152,7 @@ const FAQ_ITEMS = [
         qNo: "Q2",
         question: "How does blockchain improve charity donations?",
         answer:
-            "MST records every donation and disbursement on-chain in real time via FortunaX consensus, holds funds in milestone-locked smart contract escrow, preserves rupee value using USDC.e, and reduces campaign overhead to under 2% compared to traditional 20–30% administrative costs.",
+            "MST records every donation and disbursement on chain in real time via FortunaX consensus, holds funds in milestone locked smart contract escrow, preserves rupee value using USDC.e, and reduces campaign overhead to under 2% compared to traditional 20–30% administrative costs.",
     },
     {
         qNo: "Q3",
@@ -164,13 +164,13 @@ const FAQ_ITEMS = [
         qNo: "Q4",
         question: "Can blockchain track charity donations?",
         answer:
-            "Yes. Instead of waiting for vague annual reports, donors receive on-chain confirmation in seconds and track their contribution in real time across every milestone right through to verified beneficiary disbursement.",
+            "Yes. Instead of waiting for vague annual reports, donors receive on chain confirmation in seconds and track their contribution in real time across every milestone right through to verified beneficiary disbursement.",
     },
     {
         qNo: "Q5",
         question: "How can blockchain prevent charity donation fraud?",
         answer:
-            "Milestone-locked smart contracts structurally hold donated funds in escrow so organizations cannot touch them before defined milestones are verified. In addition, permanent on-chain records replace PDF donation receipts that could otherwise be fabricated.",
+            "Milestone locked smart contracts structurally hold donated funds in escrow so organizations cannot touch them before defined milestones are verified. In addition, permanent on chain records replace PDF donation receipts that could otherwise be fabricated.",
     },
 ];
 
@@ -465,8 +465,8 @@ function CharityHeroSection({ isLight }: { isLight: boolean }) {
                             >
                                 <div
                                     className={`text-[clamp(1.6rem,3vw,2.45rem)] font-bold leading-none tracking-[-0.02em] ${item.accent
-                                            ? "text-[#e22b35]"
-                                            : "text-[#131314] dark:text-white"
+                                        ? "text-[#e22b35]"
+                                        : "text-[#131314] dark:text-white"
                                         }`}
                                     style={{ fontFamily: DISPLAY_FONT }}
                                 >
@@ -521,11 +521,11 @@ function OverviewEscrowSection({ isLight }: { isLight: boolean }) {
                         <p className="mt-5 text-[15px] sm:text-[16px] leading-[1.72] text-[#374151] dark:text-white/75">
                             When you donate to a cause, you usually just have to trust that
                             the money is being used properly. MST changes this completely.
-                            Every rupee of every donation is traceable — in real time, by
-                            anyone. Fundraising is recorded on-chain. Fund releases are
+                            Every rupee of every donation is traceable in real time, by
+                            anyone. Fundraising is recorded on chain. Fund releases are
                             automated by smart contracts that only unlock money when defined
                             milestones are genuinely met. Donors do not just receive a
-                            thank-you email — they watch their money move, milestone by
+                            thank you email they watch their money move, milestone by
                             milestone, to the beneficiary.
                         </p>
                     </div>
@@ -579,8 +579,8 @@ function OverviewEscrowSection({ isLight }: { isLight: boolean }) {
                                 type="button"
                                 onClick={() => setSelectedIdx(idx)}
                                 className={`group text-left rounded-[16px] border p-6 sm:p-7 transition-all cursor-pointer flex flex-col justify-between ${active
-                                        ? "border-[#e22b35] bg-white dark:bg-[#0b0d13] shadow-[0_12px_32px_rgba(226,43,53,0.1)] dark:shadow-none"
-                                        : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] hover:border-[#e22b35]/50"
+                                    ? "border-[#e22b35] bg-white dark:bg-[#0b0d13] shadow-[0_12px_32px_rgba(226,43,53,0.1)] dark:shadow-none"
+                                    : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] hover:border-[#e22b35]/50"
                                     }`}
                             >
                                 <div>
@@ -612,8 +612,8 @@ function OverviewEscrowSection({ isLight }: { isLight: boolean }) {
                                     </span>
                                     <span
                                         className={`h-2 w-2 rounded-full ${active
-                                                ? "bg-[#e22b35]"
-                                                : "bg-[#131314]/15 dark:bg-white/20"
+                                            ? "bg-[#e22b35]"
+                                            : "bg-[#131314]/15 dark:bg-white/20"
                                             }`}
                                     />
                                 </div>
@@ -766,8 +766,8 @@ function ComparisonSection() {
                                 type="button"
                                 onClick={() => setSelectedIdx(idx)}
                                 className={`h-9 w-10 rounded-[8px] border transition-colors cursor-pointer ${idx === selectedIdx
-                                        ? "border-[#e22b35] bg-[#e22b35] text-white"
-                                        : "border-[#131314]/12 dark:border-white/12 bg-white dark:bg-[#07080b] text-[#4B5563] dark:text-white/60 hover:border-[#e22b35]/50"
+                                    ? "border-[#e22b35] bg-[#e22b35] text-white"
+                                    : "border-[#131314]/12 dark:border-white/12 bg-white dark:bg-[#07080b] text-[#4B5563] dark:text-white/60 hover:border-[#e22b35]/50"
                                     }`}
                             >
                                 {row.no}
@@ -788,14 +788,14 @@ function ComparisonSection() {
                                     type="button"
                                     onClick={() => setSelectedIdx(idx)}
                                     className={`group flex-1 text-left rounded-[14px] border p-5 transition-all cursor-pointer flex items-start gap-4 ${selected
-                                            ? "border-[#e22b35] border-l-[4px] bg-white dark:bg-[#0b0d13] shadow-[0_10px_28px_rgba(226,43,53,0.1)] dark:shadow-none"
-                                            : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] hover:border-[#e22b35]/45"
+                                        ? "border-[#e22b35] border-l-[4px] bg-white dark:bg-[#0b0d13] shadow-[0_10px_28px_rgba(226,43,53,0.1)] dark:shadow-none"
+                                        : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] hover:border-[#e22b35]/45"
                                         }`}
                                 >
                                     <span
                                         className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] font-mono text-[11px] font-bold transition-colors ${selected
-                                                ? "bg-[#e22b35] text-white"
-                                                : "bg-[#131314]/8 dark:bg-white/[0.08] text-[#4B5563] dark:text-white/65"
+                                            ? "bg-[#e22b35] text-white"
+                                            : "bg-[#131314]/8 dark:bg-white/[0.08] text-[#4B5563] dark:text-white/65"
                                             }`}
                                     >
                                         {row.no}
@@ -803,8 +803,8 @@ function ComparisonSection() {
                                     <div className="min-w-0 flex-1">
                                         <p
                                             className={`text-[13.5px] font-semibold leading-[1.5] ${selected
-                                                    ? "text-[#131314] dark:text-white"
-                                                    : "text-[#4B5563] dark:text-white/75"
+                                                ? "text-[#131314] dark:text-white"
+                                                : "text-[#4B5563] dark:text-white/75"
                                                 }`}
                                         >
                                             {row.mst}
@@ -905,7 +905,7 @@ function ProblemAndProtocolsSection({ isLight }: { isLight: boolean }) {
                                 The most common reason people stop donating is that they do not
                                 know where their money went. Annual reports are vague.
                                 Administrative costs are buried. Fund misuse is a documented
-                                problem in large-scale charitable operations globally. Even
+                                problem in large scale charitable operations globally. Even
                                 genuinely good organizations struggle to communicate their
                                 impact because the systems to prove it simply do not exist.
                             </p>
@@ -957,13 +957,13 @@ function ProblemAndProtocolsSection({ isLight }: { isLight: boolean }) {
                             </h2>
                             <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-white/85">
                                 MST&apos;s milestone-locked smart contracts structurally prevent
-                                fund misuse — not by trusting the organization, but by making it
+                                fund misuse not by trusting the organization, but by making it
                                 technically impossible to access funds before milestones are
                                 met. USDC.e stablecoin ensures donation value is preserved in
                                 rupees throughout the campaign. SARAL Protocol means any NGO
                                 from a small village organization to a national foundation can
                                 launch in minutes without technical help. The transparency is
-                                not optional — it is built into the architecture.
+                                not optional it is built into the architecture.
                             </p>
                         </div>
 
@@ -1001,7 +1001,7 @@ function ProblemAndProtocolsSection({ isLight }: { isLight: boolean }) {
                                 </span>
                             </h2>
                             <p className="mt-3 max-w-[660px] text-[14.5px] sm:text-[15.5px] leading-[1.65] text-[#4B5563] dark:text-white/65">
-                                MST was built specifically for real-world use cases — not
+                                MST was built specifically for real world use cases not
                                 adapted from DeFi tooling. Here is how MST&apos;s unique
                                 protocols give this application capabilities no generic
                                 blockchain solution can match.
@@ -1019,8 +1019,8 @@ function ProblemAndProtocolsSection({ isLight }: { isLight: boolean }) {
                                             type="button"
                                             onClick={() => setActiveProtoIdx(idx)}
                                             className={`rounded-[8px] px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors ${selected
-                                                    ? "bg-[#e22b35] text-white"
-                                                    : "text-[#4B5563] dark:text-white/60 hover:text-[#131314] dark:hover:text-white"
+                                                ? "bg-[#e22b35] text-white"
+                                                : "text-[#4B5563] dark:text-white/60 hover:text-[#131314] dark:hover:text-white"
                                                 }`}
                                         >
                                             {proto.name}
@@ -1041,8 +1041,8 @@ function ProblemAndProtocolsSection({ isLight }: { isLight: boolean }) {
                                     type="button"
                                     onClick={() => setActiveProtoIdx(idx)}
                                     className={`text-left rounded-[16px] border p-6 sm:p-7 transition-all cursor-pointer flex flex-col justify-between ${selected
-                                            ? "border-[#e22b35] bg-white dark:bg-[#0b0d13] shadow-[0_12px_32px_rgba(226,43,53,0.1)] dark:shadow-none"
-                                            : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] hover:border-[#e22b35]/45"
+                                        ? "border-[#e22b35] bg-white dark:bg-[#0b0d13] shadow-[0_12px_32px_rgba(226,43,53,0.1)] dark:shadow-none"
+                                        : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] hover:border-[#e22b35]/45"
                                         }`}
                                 >
                                     <div>
@@ -1111,7 +1111,7 @@ function ProblemAndProtocolsSection({ isLight }: { isLight: boolean }) {
 function ProofsOfConceptSection() {
     return (
         <ProofOfConceptFlow
-            subtitle="Real-world applications showing how MST blockchain delivers this use case across different industries and contexts."
+            subtitle="Real world applications showing how MST blockchain delivers this use case across different industries and contexts."
             ctaLabel="Book a Demo"
             ctaHref="/contact"
             tiles={[
@@ -1125,17 +1125,17 @@ function ProofsOfConceptSection() {
                 {
                     no: "01",
                     title: "NGO Campaign Fundraising",
-                    body: "Charitable campaigns with on-chain milestone gates, live fund tracking, and transparent donor impact dashboards — every rupee verifiable by any donor at any time.",
+                    body: "Charitable campaigns with on chain milestone gates, live fund tracking, and transparent donor impact dashboards every rupee verifiable by any donor at any time.",
                 },
                 {
                     no: "02",
                     title: "Humanitarian Aid Distribution",
-                    body: "Emergency relief management with verified beneficiary disbursements logged immutably at every distribution point — proving aid reached the right people.",
+                    body: "Emergency relief management with verified beneficiary disbursements logged immutably at every distribution point proving aid reached the right people.",
                 },
                 {
                     no: "03",
                     title: "Community Crowdfunding",
-                    body: "Local community fundraising with full on-chain transparency and milestone-locked fund release — building local trust in small-scale organized giving.",
+                    body: "Local community fundraising with full on chain transparency and milestone locked fund release building local trust in small scale organized giving.",
                 },
             ]}
         />
@@ -1244,7 +1244,7 @@ export default function CharityDonationsPage() {
 
     return (
         <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
-          <SectionReveal />
+            <SectionReveal />
             <CharityHeroSection isLight={isLight} />
             <OverviewEscrowSection isLight={isLight} />
             <ComparisonSection />

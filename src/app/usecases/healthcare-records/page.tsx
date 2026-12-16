@@ -44,7 +44,7 @@ const CORE_PILLARS = [
     id: "control",
     no: "01",
     title: "Your Data, Your Control",
-    body: "Only you decide who can access your medical records. You grant access, you revoke it — no hospital or third party controls this on your behalf.",
+    body: "Only you decide who can access your medical records. You grant access, you revoke it no hospital or third party controls this on your behalf.",
   },
   {
     id: "accountability",
@@ -56,7 +56,7 @@ const CORE_PILLARS = [
     id: "care",
     no: "03",
     title: "Faster, Better Care",
-    body: "Authorised doctors get your complete and accurate medical history instantly — no delays, no repeated tests, no decisions based on incomplete information.",
+    body: "Authorised doctors get your complete and accurate medical history instantly no delays, no repeated tests, no decisions based on incomplete information.",
   },
 ];
 
@@ -89,21 +89,21 @@ const PROTOCOL_CARDS = [
     no: "01",
     protocol: "WASMify Protocol",
     title: "Authorized Provider Access",
-    body: "WASMify enables seamless integration with existing hospital management systems, allowing providers to securely interact with on-chain record permissions without rebuilding their core infrastructure.",
+    body: "WASMify enables seamless integration with existing hospital management systems, allowing providers to securely interact with on chain record permissions without rebuilding their core infrastructure.",
   },
   {
     id: "fortunax",
     no: "02",
     protocol: "FortunaX Consensus",
     title: "Sub-Second Record Verification",
-    body: "In emergency medical situations, every second counts. MST's FortunaX consensus provides near-instant verification of record permissions, ensuring doctors get the data they need when it matters most.",
+    body: "In emergency medical situations, every second counts. MST's FortunaX consensus provides near instant verification of record permissions, ensuring doctors get the data they need when it matters most.",
   },
   {
     id: "klethesia",
     no: "03",
     protocol: "Klethesia Privacy Protection",
     title: "Klethesia Privacy Protection",
-    body: "Klethesia ensures that patient identity and sensitive medical data remain private on-chain. Only cryptographic proofs of permission are public, maintaining total HIPAA-compliant privacy.",
+    body: "Klethesia ensures that patient identity and sensitive medical data remain private on chain. Only cryptographic proofs of permission are public, maintaining total HIPAA compliant privacy.",
   },
 ];
 
@@ -440,12 +440,12 @@ function HealthcareOverviewSection({ isLight }: { isLight: boolean }) {
                 What are Blockchain Healthcare Records?
               </h2>
               <p className="mt-4 text-[14.5px] sm:text-[16px] leading-[1.68] text-white/85">
-                Imagine if all your medical records — from every hospital,
-                clinic, and lab you have ever visited — were available in one
+                Imagine if all your medical records from every hospital,
+                clinic, and lab you have ever visited were available in one
                 secure place that only you control. You decide who can see them.
                 Your doctor can access your complete history in seconds instead
                 of waiting days for faxes and phone calls. MST Blockchain makes
-                this possible by creating a secure permission layer — a digital
+                this possible by creating a secure permission layer a digital
                 gatekeeper that ensures only the right people see your records
                 at the right time.
               </p>
@@ -824,10 +824,10 @@ function ProblemAndSolutionSection() {
               </h2>
 
               <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.68] text-white/85">
-                MST provides a universal, patient-controlled permission layer.
+                MST provides a universal, patient controlled permission layer.
                 Instead of records being &ldquo;stored&rdquo; on the blockchain,
                 the blockchain manages the &ldquo;keys&rdquo; to those records.
-                Patients grant specific, time-limited access to providers. All
+                Patients grant specific, time limited access to providers. All
                 interactions are logged on an immutable audit trail. This
                 ensures that the right provider has the right data at the right
                 time, while the patient remains the ultimate owner of their
@@ -873,7 +873,7 @@ function ProtocolStackSection({ isLight }: { isLight: boolean }) {
             </span>
           </h2>
           <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.65] text-[#4B5563] dark:text-white/65">
-            MST was built specifically for real-world use cases — not adapted
+            MST was built specifically for real world use cases not adapted
             from DeFi tooling. Here is how MST&apos;s unique protocols give this
             application capabilities no generic blockchain solution can match.
           </p>

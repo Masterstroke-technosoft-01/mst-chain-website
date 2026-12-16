@@ -44,7 +44,7 @@ const CORE_PILLARS = [
     id: "ownership",
     no: "01",
     title: "Tokens Customers Actually Own",
-    body: "MST loyalty tokens are digital assets in the customer's own Bridge-Key Wallet — not points in a brand's database. The brand cannot expire them without the customer's consent.",
+    body: "MST loyalty tokens are digital assets in the customer's own Bridge Key Wallet not points in a brand's database. The brand cannot expire them without the customer's consent.",
   },
   {
     id: "rules",
@@ -56,30 +56,30 @@ const CORE_PILLARS = [
     id: "partner",
     no: "03",
     title: "Spend Across the Entire Partner Network",
-    body: "MST tokens can be redeemed across any brand in the partner ecosystem. Customers build value that works for them — not points locked to one overpriced catalogue.",
+    body: "MST tokens can be redeemed across any brand in the partner ecosystem. Customers build value that works for them not points locked to one overpriced catalogue.",
   },
 ];
 
 const COMPARISON_ROWS = [
   {
     no: "01",
-    web2: "Points quietly expire — $48B worth goes unclaimed globally every year",
-    mst: "Expiry logic is in smart contract code — transparent, immutable, enforced exactly as agreed",
+    web2: "Points quietly expire $48B worth goes unclaimed globally every year",
+    mst: "Expiry logic is in smart contract code transparent, immutable, enforced exactly as agreed",
   },
   {
     no: "02",
-    web2: "Redemption locked to one brand's limited catalogue — rarely what customers want",
-    mst: "Cross-brand redemption across the entire MST partner ecosystem — real flexibility",
+    web2: "Redemption locked to one brand's limited catalogue rarely what customers want",
+    mst: "Cross brand redemption across the entire MST partner ecosystem real flexibility",
   },
   {
     no: "03",
-    web2: "Brands change reward rules after points are earned — customers have no recourse",
-    mst: "Rules encoded in smart contracts — brands cannot modify terms retroactively ever",
+    web2: "Brands change reward rules after points are earned customers have no recourse",
+    mst: "Rules encoded in smart contracts brands cannot modify terms retroactively ever",
   },
   {
     no: "04",
-    web2: "No secondary market — points are worthless if you leave the brand",
-    mst: "MST tokens can be transferred to friends, family, or sold — they have real market value",
+    web2: "No secondary market points are worthless if you leave the brand",
+    mst: "MST tokens can be transferred to friends, family, or sold they have real market value",
   },
 ];
 
@@ -89,38 +89,38 @@ const PROTOCOL_CARDS = [
     no: "01",
     protocol: "Bridge-Key Wallet",
     title: "Customers Never Need to Know It's Blockchain",
-    body: "The Bridge-Key Wallet gives customers a seamless loyalty app experience — they earn, hold, and spend tokens without any awareness that blockchain is powering it underneath.",
+    body: "The Bridge Key Wallet gives customers a seamless loyalty app experience they earn, hold, and spend tokens without any awareness that blockchain is powering it underneath.",
   },
   {
     id: "usdce",
     no: "02",
     protocol: "USDC.e Stablecoin",
     title: "Stable Token Value Across Brands",
-    body: "MST loyalty tokens can be denominated in OUSD — the stablecoin used within the MST ecosystem — giving cross-brand token value that remains stable across redemption environments.",
+    body: "MST loyalty tokens can be denominated in OUSD the stablecoin used within the MST ecosystem giving cross brand token value that remains stable across redemption environments.",
   },
   {
     id: "saral",
     no: "03",
     protocol: "SARAL Protocol",
     title: "Brands Launch in Days Not Months",
-    body: "SARAL Protocol's simple integration framework means any retail brand can launch a blockchain-powered loyalty programme in days — connecting their existing POS and CRM systems.",
+    body: "SARAL Protocol's simple integration framework means any retail brand can launch a blockchain powered loyalty programme in days connecting their existing POS and CRM system.",
   },
 ];
 
 const CREATOR_FLOW = [
   "Brand sets up a loyalty campaign with earn rules, token supply, and reward tiers",
-  "Smart contract encodes all conditions — expiry logic, partner redemption terms, and tier upgrades",
+  "Smart contract encodes all conditions expiry logic, partner redemption terms, and tier upgrades",
   "Customers automatically earn tokens through qualifying purchases or actions",
   "Tokens appear instantly in the customer's wallet or loyalty app account",
-  "Brand dashboard tracks all token activity, redemptions, and real-time campaign performance",
+  "Brand dashboard tracks all token activity, redemptions, and real time campaign performance",
 ];
 
 const VERIFIER_FLOW = [
-  "Customer completes a qualifying action — a purchase, referral, or engagement activity",
+  "Customer completes a qualifying action a purchase, referral, or engagement activity",
   "Tokens are credited to their loyalty wallet instantly via smart contract",
   "Customer browses available rewards across the brand and its partner network",
   "They redeem tokens for offers, exclusive access, or partner brand benefits",
-  "Full transaction history is visible in their profile — every earn and spend recorded",
+  "Full transaction history is visible in their profile very earn and spend recorded",
 ];
 
 const SUMMARY_METRICS = [
@@ -359,7 +359,7 @@ function LoyaltyHeroSection({ isLight }: { isLight: boolean }) {
           </h1>
 
           <p className="mx-auto mt-5 max-w-[660px] text-[15.5px] sm:text-[17.5px] leading-[1.6] text-[#4B5563] dark:text-white/75">
-            Loyalty tokens with real value. No expiry surprises. No locked-in
+            Loyalty tokens with real value. No expiry surprises. No locked in
             redemptions.
           </p>
 
@@ -462,13 +462,13 @@ function LoyaltyOverviewSection({ isLight }: { isLight: boolean }) {
                 What are Blockchain Loyalty Rewards?
               </h2>
               <p className="mt-4 text-[14.5px] sm:text-[16px] leading-[1.68] text-white/85">
-                Most loyalty points are basically monopoly money — locked to one
+                Most loyalty points are basically monopoly money locked to one
                 brand, with confusing terms, and a habit of quietly expiring
                 before you use them. Blockchain loyalty rewards are different.
                 When a brand issues tokens on MST Blockchain, those tokens
                 belong to you just like cash in a wallet. You can spend them,
                 transfer them, or stack them across multiple partner brands. The
-                rules are written in smart contracts — code that cannot be
+                rules are written in smart contracts code that cannot be
                 changed secretly by the brand after the fact.
               </p>
             </div>
@@ -603,7 +603,7 @@ function ComparisonSection() {
           </h2>
           <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.65] text-[#4B5563] dark:text-white/65">
             Solutions like this exist in Web2 today. Here is exactly why MST
-            blockchain changes the outcome — and why MST specifically is the
+            blockchain changes the outcome and why MST specifically is the
             right choice.
           </p>
         </div>
@@ -846,12 +846,12 @@ function ProblemAndSolutionSection() {
               </h2>
 
               <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.68] text-white/85">
-                On MST Blockchain, loyalty tokens are real digital assets — not
+                On MST Blockchain, loyalty tokens are real digital assets not
                 points in a database that a brand controls. Customers earn them
                 through purchases or engagement, and they sit in a wallet that
                 belongs to the customer. Redemption options can span multiple
                 partner brands. Earn conditions and expiry rules are written
-                into smart contracts — the brand cannot change them
+                into smart contracts the brand cannot change them
                 retroactively. Customers can even transfer tokens to friends or
                 family.
               </p>
@@ -895,8 +895,8 @@ function ProtocolStackSection({ isLight }: { isLight: boolean }) {
             </span>
           </h2>
           <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.65] text-[#4B5563] dark:text-white/65">
-            MST Blockchain is designed for real-world applications through
-            purpose-built protocols that simplify onboarding, improve
+            MST Blockchain is designed for real world applications through
+            purpose built protocols that simplify onboarding, improve
             transparency, and bridge traditional systems with decentralized
             infrastructure.
           </p>
@@ -995,7 +995,7 @@ function ProtocolStackSection({ isLight }: { isLight: boolean }) {
 function ProofsOfConceptSection() {
   return (
     <ProofOfConceptFlow
-      subtitle="Real-world examples showing how this use case works in practice across different industries and regions."
+      subtitle="Real world examples showing how this use case works in practice across different industries and regions."
       ctaLabel="Book a Demo"
       ctaHref="/contact"
       tiles={[
@@ -1009,17 +1009,17 @@ function ProofsOfConceptSection() {
         {
           no: "01",
           title: "Retail Rewards Programme",
-          body: "Tokenized loyalty points earned across retail purchases — redeemable with partner brands and fully tracked on-chain.",
+          body: "Tokenized loyalty points earned across retail purchases redeemable with partner brands and fully tracked on chain.",
         },
         {
           no: "02",
           title: "Hospitality & Travel Rewards",
-          body: "Hotel and airline loyalty tokens with transparent tier structures and cross-partner redemption built into smart contracts.",
+          body: "Hotel and airline loyalty tokens with transparent tier structures and cross partner redemption built into smart contracts.",
         },
         {
           no: "03",
           title: "Community Engagement Tokens",
-          body: "Rewards for active community participation, referrals, and contributions — with transparent on-chain leaderboards.",
+          body: "Rewards for active community participation, referrals, and contributions with transparent on chain leaderboards.",
         },
       ]}
     />
@@ -1262,7 +1262,7 @@ export default function LoyaltyRewardsPage() {
       <ReadyToBuildSection
         headingTop="See How MST Transforms"
         headingBottom="Loyalty & Rewards"
-        description="Tokenized rewards with real value, cross-brand redemption, and transparent on-chain rules."
+        description="Tokenized rewards with real value, cross brand redemption, and transparent on chain rules."
         primaryCta={{ label: "Contact Our Experts", href: "/contact" }}
         secondaryCta={null}
         ariaLabel="See How MST Transforms Loyalty & Rewards"

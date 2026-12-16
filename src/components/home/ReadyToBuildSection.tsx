@@ -71,7 +71,7 @@ interface ReadyToBuildSectionProps {
 export function ReadyToBuildSection({
   headingTop = "Ready to build",
   headingBottom = "what’s next?",
-  description = "Tell us what you want to run on MST, and our team will show you how. EVM-compatible, fast finality, and predictable fees.",
+  description = "Tell us what you want to run on MST, and our team will show you how. EVM compatible, fast finality, and predictable fees.",
   primaryCta = { label: "Start Building", href: "/developers" },
   secondaryCta = { label: "Talk to Our Team", href: "/enterprise#contact" },
   ariaLabel = "Ready to build on MST Chain",

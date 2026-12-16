@@ -21,7 +21,7 @@ const DISPLAY_FONT =
   'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif';
 
 const CARBON_METRICS = [
-  { label: "Double-Counting Possible", value: "Zero", accent: false },
+  { label: "Double Counting Possible", value: "Zero", accent: false },
   { label: "Retirement Permanence%", value: "100%", accent: false },
   { label: "Lifecycle Visibility", value: "Full", accent: false },
   { label: "Audit Access", value: "Instant", accent: true },
@@ -30,13 +30,13 @@ const CARBON_METRICS = [
 const CORE_PILLARS = [
   {
     no: "01",
-    title: "No More Double-Counting",
-    body: "Once a carbon credit is retired on MST, the record is permanently locked. It cannot be re-used, re-sold, or claimed by any other party — ever.",
+    title: "No More Double Counting",
+    body: "Once a carbon credit is retired on MST, the record is permanently locked. It cannot be reused, re sold, or claimed by any other party ever.",
   },
   {
     no: "02",
     title: "Verifiable Sustainability Claims",
-    body: "Organizations can prove their carbon offset claims by pointing to specific on-chain retirement records — accessible to regulators and the public.",
+    body: "Organizations can prove their carbon offset claims by pointing to specific on-chain retirement records accessible to regulators and the public.",
   },
   {
     no: "03",
@@ -47,18 +47,18 @@ const CORE_PILLARS = [
 
 const CREATOR_STEPS = [
   "Emission reduction activity is verified by an approved third-party auditor",
-  "Carbon credits are issued as unique tokens on MST — one token per tonne of verified CO₂ reduction",
-  "Issuance details and verification data are permanently anchored on-chain for public access",
+  "Carbon credits are issued as unique tokens on MST one token per tonne of verified CO₂ reduction",
+  "Issuance details and verification data are permanently anchored on chain for public access",
   "Credits are transferred between buyers and sellers with every transaction logged immutably",
-  "When a credit is retired by an organization, the retirement is permanently locked on-chain and publicly visible",
+  "When a credit is retired by an organization, the retirement is permanently locked on chain and publicly visible",
 ];
 
 const VERIFIER_STEPS = [
-  "Buyer browses available carbon credits with full issuance and verification details on-chain",
-  "They purchase credits — transaction recorded on MST with complete provenance from issuance",
+  "Buyer browses available carbon credits with full issuance and verification details on chain",
+  "They purchase credits transaction recorded on MST with complete provenance from issuance",
   "Credits appear in their organizational sustainability portfolio.",
-  "When ready to offset, they initiate retirement — smart contract locks the credit permanently.",
-  "Public retirement record is immediately visible on-chain — proof of genuine offset for any audit.",
+  "When ready to offset, they initiate retirement smart contract locks the credit permanently.",
+  "Public retirement record is immediately visible on chain proof of genuine offset for any audit.",
 ];
 
 const FAQ_ITEMS = [
@@ -72,19 +72,19 @@ const FAQ_ITEMS = [
     qNo: "Q2",
     question: "How does blockchain improve carbon credit management?",
     answer:
-      "MST issues each carbon credit as a unique on-chain token representing one tonne of verified CO₂ reduction, logs every transfer immutably, and permanently locks retired credits so they cannot be double-counted or manipulated.",
+      "MST issues each carbon credit as a unique on chain token representing one tonne of verified CO₂ reduction, logs every transfer immutably, and permanently locks retired credits so they cannot be double counted or manipulated.",
   },
   {
     qNo: "Q3",
     question: "How can carbon credits be tracked?",
     answer:
-      "Every credit's lifecycle — from third-party audited issuance and external satellite or IoT sensor verification via WASMify, through transfers, to permanent on-chain retirement — is recorded publicly on MST.",
+      "Every credit's lifecycle from third-party audited issuance and external satellite or IoT sensor verification via WASMify, through transfers, to permanent on chain retirement is recorded publicly on MST.",
   },
   {
     qNo: "Q4",
     question: "Why is carbon credit verification important?",
     answer:
-      "Without reliable verification, credits can be double-counted across registries or fail to represent genuine emission reductions. On-chain verification proves to regulators and the public that purchased offsets were genuinely retired.",
+      "Without reliable verification, credits can be double counted across registries or fail to represent genuine emission reductions. On chain verification proves to regulators and the public that purchased offsets were genuinely retired.",
   },
   {
     qNo: "Q5",
@@ -209,7 +209,7 @@ function CarbonHeroSection({ isLight }: { isLight: boolean }) {
           </h1>
 
           <p className="mx-auto mt-5 max-w-[580px] text-[15.5px] sm:text-[17.5px] leading-[1.6] text-[#4B5563] dark:text-white/75">
-            No more double-counting. No more greenwashing. Carbon claims
+            No more double counting. No more greenwashing. Carbon claims
             that are actually provable.
           </p>
 
@@ -240,15 +240,13 @@ function CarbonHeroSection({ isLight }: { isLight: boolean }) {
           {CARBON_METRICS.map((item, idx) => (
             <div
               key={item.label}
-              className={`px-4 py-4 sm:px-8 sm:py-6 border-[#131314]/10 dark:border-white/10 ${
-                idx < 2 ? "border-b lg:border-b-0" : ""
-              } ${idx % 2 === 0 ? "border-r" : "lg:border-r"} lg:last:border-r-0 ${
-                item.accent
+              className={`px-4 py-4 sm:px-8 sm:py-6 border-[#131314]/10 dark:border-white/10 ${idx < 2 ? "border-b lg:border-b-0" : ""
+                } ${idx % 2 === 0 ? "border-r" : "lg:border-r"} lg:last:border-r-0 ${item.accent
                   ? isLight
                     ? "bg-gradient-to-br from-[#e22b35]/[0.08] via-[#e22b35]/[0.04] to-transparent"
                     : "bg-gradient-to-br from-[#2a090d]/85 via-[#170609]/90 to-[#080406]"
                   : ""
-              }`}
+                }`}
             >
               <span className="block font-mono text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#6B7280] dark:text-white/55">
                 {item.label}
@@ -297,7 +295,7 @@ function OverviewLedgerSection() {
               A carbon credit represents one tonne of carbon dioxide reduced or
               removed from the atmosphere. Organizations buy these credits to
               offset their own emissions. The problem is that existing carbon
-              markets are opaque — credits get double-counted, retirement
+              markets are opaque credits get double counted, retirement
               records are unreliable, and organizations cannot always prove that
               the credits they bought are genuinely retired. MST Blockchain
               solves this by creating a transparent, permanent, publicly
@@ -316,18 +314,16 @@ function OverviewLedgerSection() {
                   type="button"
                   onClick={() => setActiveRow(idx)}
                   onMouseEnter={() => setActiveRow(idx)}
-                  className={`w-full py-6 px-4 sm:px-6 text-left transition-colors cursor-pointer flex items-start gap-6 ${
-                    selected
-                      ? "bg-white dark:bg-[#07080b]"
-                      : "hover:bg-white/50 dark:hover:bg-white/[0.02]"
-                  }`}
+                  className={`w-full py-6 px-4 sm:px-6 text-left transition-colors cursor-pointer flex items-start gap-6 ${selected
+                    ? "bg-white dark:bg-[#07080b]"
+                    : "hover:bg-white/50 dark:hover:bg-white/[0.02]"
+                    }`}
                 >
                   <span
-                    className={`font-mono text-[14px] font-bold pt-1 transition-colors ${
-                      selected
-                        ? "text-[#e22b35]"
-                        : "text-[#6B7280] dark:text-white/45"
-                    }`}
+                    className={`font-mono text-[14px] font-bold pt-1 transition-colors ${selected
+                      ? "text-[#e22b35]"
+                      : "text-[#6B7280] dark:text-white/45"
+                      }`}
                   >
                     {pillar.no}
                   </span>
@@ -379,7 +375,7 @@ function ProblemAndSolutionSection() {
               <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4B5563] dark:text-white/65">
                 Studies have found that a significant portion of carbon credits
                 sold on voluntary markets do not represent genuine emission
-                reductions. Credits get double-counted across different
+                reductions. Credits get double counted across different
                 registries. Retirement records are easy to manipulate. Companies
                 claiming carbon neutrality often cannot actually prove that
                 their purchased offsets were genuinely retired. This undermines
@@ -408,12 +404,12 @@ function ProblemAndSolutionSection() {
                 How MST Fixes It
               </h2>
               <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-white/85">
-                Every carbon credit issued on MST gets a unique on-chain token
+                Every carbon credit issued on MST gets a unique on chain token
                 representing one tonne of verified CO₂ reduction. Every transfer
                 between organizations is recorded. When a credit is retired, the
-                retirement is permanently locked on-chain — it cannot be used
+                retirement is permanently locked on chain it cannot be used
                 again, transferred, or claimed by anyone else. External data
-                sources like satellite imagery, IoT sensors, and third-party
+                sources like satellite imagery, IoT sensors, and third party
                 auditor reports can be fed into the system via WASMify to verify
                 the underlying emission reduction activities.
               </p>
@@ -454,7 +450,7 @@ function ProblemAndSolutionSection() {
 function ProofsOfConceptSection() {
   return (
     <ProofOfConceptFlow
-      subtitle="Real-world examples showing how this use case works in practice across different industries and regions."
+      subtitle="Real world examples showing how this use case works in practice across different industries and regions."
       ctaLabel="Book a Demo"
       ctaHref="/contact"
       tiles={[
@@ -468,12 +464,12 @@ function ProofsOfConceptSection() {
         {
           no: "01",
           title: "Corporate Carbon Offsetting",
-          body: "Companies purchase and retire verified carbon credits on MST — with publicly auditable retirement records for every tonne claimed.",
+          body: "Companies purchase and retire verified carbon credits on MST with publicly auditable retirement records for every tonne claimed.",
         },
         {
           no: "02",
           title: "Renewable Energy Certificates",
-          body: "Energy producers issue renewable energy certificates on-chain — buyers can verify the source, generation date, and retirement status instantly.",
+          body: "Energy producers issue renewable energy certificates on chain buyers can verify the source, generation date, and retirement status instantly.",
         },
         {
           no: "03",
@@ -559,9 +555,8 @@ function FaqSection() {
                     </span>
                   </div>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#e22b35] transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 shrink-0 text-[#e22b35] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
                 {isOpen && (
@@ -599,7 +594,7 @@ export default function CarbonCreditPage() {
       <ReadyToBuildSection
         headingTop="Ready to Build Carbon Credit"
         headingBottom="Management on MST?"
-        description="Our team will walk you through exactly how MST's protocols — SARAL, WASMify, Klethesia, and FortunaX — eliminate double-counting and provide complete lifecycle traceability."
+        description="Our team will walk you through exactly how MST's protocols  SARAL, WASMify, Klethesia, and FortunaX eliminate double counting and provide complete lifecycle traceability."
         primaryCta={{ label: "Contact Our Experts", href: "/contact" }}
         secondaryCta={null}
         ariaLabel="Ready to Build Carbon Credit Management on MST"

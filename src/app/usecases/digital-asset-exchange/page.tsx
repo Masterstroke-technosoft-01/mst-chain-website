@@ -49,8 +49,8 @@ const CORE_PILLARS = [
         id: "custody",
         no: "01",
         tag: "ATOMIC SWAP",
-        title: "Non-Custodial — You Keep Your Assets",
-        body: "Users maintain custody of all assets until the exact moment a trade executes — at which point an atomic on-chain swap occurs simultaneously. No exchange ever holds your funds.",
+        title: "Non Custodial You Keep Your Assets",
+        body: "Users maintain custody of all assets until the exact moment a trade executes at which point an atomic on chain swap occurs simultaneously. No exchange ever holds your funds.",
         highlight: "Zero Exchange Custody",
     },
     {
@@ -58,7 +58,7 @@ const CORE_PILLARS = [
         no: "02",
         tag: "ORDER BOOK ON-CHAIN",
         title: "Every Trade on MST Blockchain",
-        body: "Every order, match, and settlement is permanently recorded on MST via FortunaX consensus. Market activity is fully transparent — any participant independently verifies any trade.",
+        body: "Every order, match, and settlement is permanently recorded on MST via FortunaX consensus. Market activity is fully transparent any participant independently verifies any trade.",
         highlight: "Transparent Order Book",
     },
     {
@@ -66,7 +66,7 @@ const CORE_PILLARS = [
         no: "03",
         tag: "FORTUNAX SPEED",
         title: "Fast Finality, Minimal Fees",
-        body: "MST's FortunaX consensus provides near-instant finality — trades settle in seconds. Low network fees make high-frequency and small-value trading economically viable for all participants.",
+        body: "MST's FortunaX consensus provides near instant finality trades settle in seconds. Low network fees make high frequency and small value trading economically viable for all participants.",
         highlight: "Seconds Settlement",
     },
 ];
@@ -75,26 +75,26 @@ const COMPARISON_BRIDGES = [
     {
         no: "01",
         shiftBadge: "$8B Lost → Atomic Swap",
-        web2: "FTX collapse cost customers $8B — centralized exchanges hold your funds with no accountability",
-        mst: "MST non-custodial design — exchange never holds funds; atomic swap eliminates counterparty risk entirely",
+        web2: "FTX collapse cost customers $8B centralized exchanges hold your funds with no accountability",
+        mst: "MST non custodial design exchange never holds funds atomic swap eliminates counterparty risk entirely",
     },
     {
         no: "02",
         shiftBadge: "Opaque → On-Chain",
-        web2: "Centralized exchange price manipulation documented globally — order book opacity enables unfair practices",
-        mst: "Every order and match on MST is on-chain — market manipulation visible to any participant instantly",
+        web2: "Centralized exchange price manipulation documented globally order book opacity enables unfair practices",
+        mst: "Every order and match on MST is on chain market manipulation visible to any participant instantly",
     },
     {
         no: "03",
         shiftBadge: "0.5–2% → Under 0.1%",
-        web2: "High trading fees (0.5–2% on centralized exchanges) make small-value trading uneconomical",
-        mst: "MST fees under 0.1% — micro-trades and frequent trading economically viable for retail participants",
+        web2: "High trading fees 0.5–2% on centralized exchanges) make small value trading uneconomical",
+        mst: "MST fees under 0.1% micro trades and frequent trading economically viable for retail participants",
     },
     {
         no: "04",
         shiftBadge: "1–3 Days → Seconds",
-        web2: "Settlement takes 1–3 business days on traditional platforms — capital locked unproductively",
-        mst: "FortunaX finality — MST trades settle in seconds, freeing capital for immediate redeployment",
+        web2: "Settlement takes 1–3 business days on traditional platforms capital locked unproductively",
+        mst: "FortunaX finality MST trades settle in seconds, freeing capital for immediate redeployment",
     },
 ];
 
@@ -104,67 +104,67 @@ const MST_PROTOCOLS = [
         code: "INSTANT FINALITY",
         name: "FortunaX Consensus",
         title: "Sub-Second Trade Settlement",
-        body: "FortunaX provides near-instant finality for trade settlement — far faster than most blockchain competitors. Assets are in the buyer's wallet in seconds after a match is found.",
+        body: "FortunaX provides near-instant finality for trade settlement far faster than most blockchain competitors. Assets are in the buyer's wallet in seconds after a match is found.",
     },
     {
         id: "wasmify",
         code: "MULTI-ASSET LISTING",
         name: "WASMify Protocol",
         title: "Any Asset Type Can Be Listed",
-        body: "WASMify's multi-language support enables any tokenized asset — real estate tokens, commodity tokens, gaming assets, carbon credits — to be traded on MST exchange using consistent smart contract infrastructure.",
+        body: "WASMify's multi language support enables any tokenized asset real estate tokens, commodity tokens, gaming assets, carbon credits to be traded on MST exchange using consistent smart contract infrastructure.",
     },
     {
         id: "satva",
         code: "ANTI-FRONT-RUNNING",
         name: "Satva Shuffle Protocol",
         title: "Fair and Random Validator Selection",
-        body: "Satva Shuffle ensures the validators confirming trades are randomly selected — no entity can stack the validation process to front-run or manipulate trade settlement in their favor.",
+        body: "Satva Shuffle ensures the validators confirming trades are randomly selected no entity can stack the validation process to front-run or manipulate trade settlement in their favor.",
     },
 ];
 
 const ISSUER_STEPS = [
     {
         title: "Issuer: Step 1",
-        body: "Assets listed in MST exchange smart contract — WASMify enables any tokenized asset type to be listed",
+        body: "Assets listed in MST exchange smart contract WASMify enables any tokenized asset type to be listed",
     },
     {
         title: "Issuer: Step 2",
-        body: "Users connect Bridge-Key Wallet — assets remain fully in user custody, not transferred to any exchange",
+        body: "Users connect Bridge Key Wallet assets remain fully in user custody, not transferred to any exchange",
     },
     {
         title: "Issuer: Step 3",
-        body: "Order placed and submitted to smart contract order book — visible on-chain to all participants immediately",
+        body: "Order placed and submitted to smart contract order book visible on chain to all participants immediately",
     },
     {
         title: "Issuer: Step 4",
-        body: "Smart contract matches best available counter-order — both sides verified eligible before execution",
+        body: "Smart contract matches best available counter order both sides verified eligible before execution",
     },
     {
         title: "Issuer: Step 5",
-        body: "Atomic swap executes on MST via Fortunax — both parties receive assets simultaneously, no counterparty risk",
+        body: "Atomic swap executes on MST via Fortunax both parties receive assets simultaneously, no counterparty risk",
     },
 ];
 
 const USER_STEPS = [
     {
         title: "User: Step 1",
-        body: "Trader connects Bridge-Key Wallet — assets visible in wallet, not deposited to any exchange account",
+        body: "Trader connects Bridge Key Wallet assets visible in wallet, not deposited to any exchange account",
     },
     {
         title: "User: Step 2",
-        body: "Views MST on-chain order book — fully transparent, every order verifiable by any participant",
+        body: "Views MST on-chain order book fully transparent, every order verifiable by any participant",
     },
     {
         title: "User: Step 3",
-        body: "Places buy or sell order — submitted to smart contract, visible on MST blockchain immediately",
+        body: "Places buy or sell order submitted to smart contract, visible on MST blockchain immediately",
     },
     {
         title: "User: Step 4",
-        body: "Smart contract matches order — atomic swap executes, Fortunax confirms settlement in seconds",
+        body: "Smart contract matches order atomic swap executes, Fortunax confirms settlement in seconds",
     },
     {
         title: "User: Step 5",
-        body: "Asset appears in Bridge-Key Wallet immediately — no settlement delay, no withdrawal waiting period",
+        body: "Asset appears in Bridge-Key Wallet immediately  no settlement delay, no withdrawal waiting period",
     },
 ];
 
@@ -357,7 +357,7 @@ function ExchangeHeroSection({ isLight }: { isLight: boolean }) {
                     </h1>
 
                     <p className="mx-auto mt-5 max-w-[620px] text-[15.5px] sm:text-[18px] leading-[1.6] text-[#4B5563] dark:text-white/75">
-                        Trade on MST with confidence — non-custodial, instant settlement,
+                        Trade on MST with confidence non custodial, instant settlement,
                         and every transaction permanently verifiable.
                     </p>
 
@@ -448,11 +448,11 @@ function OverviewExchangeSection({ isLight }: { isLight: boolean }) {
                         </h2>
                         <p className="mt-5 text-[15px] sm:text-[16px] leading-[1.72] text-[#374151] dark:text-white/75">
                             A digital asset exchange on MST is a trading platform where
-                            buying, selling, and settlement happen on-chain — with full
+                            buying, selling, and settlement happen on chain with full
                             transparency and without any need to trust a centralized operator
                             with your funds. Think of it like a stock exchange where trades
                             are matched by smart contract logic and settled permanently on
-                            MST — visible to anyone who wants to verify them. Users keep
+                            MST visible to anyone who wants to verify them. Users keep
                             custody of their assets until the exact moment a trade executes.
                         </p>
                     </div>
@@ -574,7 +574,7 @@ function ComparisonSection() {
                     </h2>
                     <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.65] text-[#4B5563] dark:text-white/65">
                         Solutions like this exist in Web2 today. Here is exactly why MST
-                        blockchain changes the outcome — and why MST specifically is the
+                        blockchain changes the outcome and why MST specifically is the
                         right choice.
                     </p>
                 </div>
@@ -894,117 +894,117 @@ function ProtocolStageVisual({ id }: { id: string }) {
 }
 
 function ProblemSolutionSection({ isLight }: { isLight: boolean }) {
-  return (
-    <section
-      className="relative w-full border-b border-[#131314]/10 dark:border-white/[0.07] bg-[#EFEFEE] dark:bg-[#000000] py-16 sm:py-24"
-      style={{
-        backgroundImage: isLight
-          ? "linear-gradient(to right, rgba(15,23,42,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.035) 1px, transparent 1px)"
-          : "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
-        backgroundSize: "40px 40px",
-      }}
-    >
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10">
-        {/* Monolith: Problem vs Solution */}
-        <div className="grid grid-cols-1 overflow-hidden rounded-[18px] border border-[#131314]/12 dark:border-white/12 lg:grid-cols-12">
-          {/* Left: The Problem */}
-          <div className="lg:col-span-6 bg-[#F8F9FA] dark:bg-[#07080b] p-7 sm:p-11 flex flex-col justify-between">
-            <div>
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#e22b35]">
-                THE PROBLEM
-              </span>
-              <h2
-                className="mt-3 text-[clamp(1.5rem,2.4vw,2.15rem)] font-black uppercase leading-[1.08] tracking-[-0.02em] text-[#131314] dark:text-white"
-                style={{ fontFamily: DISPLAY_FONT }}
-              >
-                Centralized Exchanges Are a Single Point of Trust — That Keeps
-                Failing
-              </h2>
-              <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4B5563] dark:text-white/70">
-                Traditional centralized exchanges require users to deposit funds
-                into the exchange&apos;s control. FTX alone lost $8 billion in
-                customer funds. Exchanges can manipulate prices, halt trading
-                unfairly, or collapse without warning. Settlement is opaque.
-                Users have no way to verify their funds actually exist until
-                withdrawal — which may be blocked when they need it most.
-              </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-2 gap-3 border-t border-[#131314]/10 dark:border-white/10 pt-5">
-              <div className="rounded-[10px] border border-[#131314]/10 dark:border-white/10 bg-white dark:bg-[#0c0e14] p-3.5">
-                <div
-                  className="text-[22px] font-black text-[#131314] dark:text-white"
-                  style={{ fontFamily: DISPLAY_FONT }}
-                >
-                  $3B+
-                </div>
-                <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#6B7280] dark:text-white/50">
-                  Lost to CEX Failures
-                </div>
-              </div>
-              <div className="rounded-[10px] border border-[#131314]/10 dark:border-white/10 bg-white dark:bg-[#0c0e14] p-3.5">
-                <div
-                  className="text-[22px] font-black text-[#131314] dark:text-white"
-                  style={{ fontFamily: DISPLAY_FONT }}
-                >
-                  $8B
-                </div>
-                <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#6B7280] dark:text-white/50">
-                  Lost in FTX Collapse
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: How MST Specifically Solves It */}
-          <div
-            className="lg:col-span-6 p-7 sm:p-11 text-white flex flex-col justify-between"
+    return (
+        <section
+            className="relative w-full border-b border-[#131314]/10 dark:border-white/[0.07] bg-[#EFEFEE] dark:bg-[#000000] py-16 sm:py-24"
             style={{
-              background:
-                "linear-gradient(150deg, #1b0509 0%, #3d0711 52%, #7d081e 100%)",
+                backgroundImage: isLight
+                    ? "linear-gradient(to right, rgba(15,23,42,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.035) 1px, transparent 1px)"
+                    : "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
+                backgroundSize: "40px 40px",
             }}
-          >
-            <div>
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#ff8a93]">
-                ARCHITECTURE SOLUTION
-              </span>
-              <h2
-                className="mt-3 text-[clamp(1.5rem,2.4vw,2.15rem)] font-black uppercase leading-[1.08] tracking-[-0.02em] text-white"
-                style={{ fontFamily: DISPLAY_FONT }}
-              >
-                How MST Specifically Solves It
-              </h2>
-              <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-white/85">
-                MST&apos;s non-custodial architecture eliminates the fundamental
-                vulnerability — no exchange ever holds user funds. WASMify
-                enables any tokenized asset type to trade on the same
-                infrastructure — real estate, commodities, gaming assets, carbon
-                credits. Satva Shuffle prevents validator manipulation. FortunaX
-                settles trades in seconds. The result is an exchange where the
-                FTX scenario is structurally impossible.
-              </p>
-            </div>
+        >
+            <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10">
+                {/* Monolith: Problem vs Solution */}
+                <div className="grid grid-cols-1 overflow-hidden rounded-[18px] border border-[#131314]/12 dark:border-white/12 lg:grid-cols-12">
+                    {/* Left: The Problem */}
+                    <div className="lg:col-span-6 bg-[#F8F9FA] dark:bg-[#07080b] p-7 sm:p-11 flex flex-col justify-between">
+                        <div>
+                            <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#e22b35]">
+                                THE PROBLEM
+                            </span>
+                            <h2
+                                className="mt-3 text-[clamp(1.5rem,2.4vw,2.15rem)] font-black uppercase leading-[1.08] tracking-[-0.02em] text-[#131314] dark:text-white"
+                                style={{ fontFamily: DISPLAY_FONT }}
+                            >
+                                Centralized Exchanges Are a Single Point of Trust That Keeps
+                                Failing
+                            </h2>
+                            <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4B5563] dark:text-white/70">
+                                Traditional centralized exchanges require users to deposit funds
+                                into the exchange&apos;s control. FTX alone lost $8 billion in
+                                customer funds. Exchanges can manipulate prices, halt trading
+                                unfairly, or collapse without warning. Settlement is opaque.
+                                Users have no way to verify their funds actually exist until
+                                withdrawal which may be blocked when they need it most.
+                            </p>
+                        </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-2.5 border-t border-white/15 pt-5">
-              {MST_PROTOCOLS.map((proto) => (
-                <div
-                  key={proto.id}
-                  className="rounded-[10px] border border-white/15 bg-black/30 p-3 text-center"
-                >
-                  <span className="block font-mono text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#ff8a93]">
-                    {proto.code}
-                  </span>
-                  <span className="mt-1 block text-[12px] font-bold text-white">
-                    {proto.name}
-                  </span>
+                        <div className="mt-8 grid grid-cols-2 gap-3 border-t border-[#131314]/10 dark:border-white/10 pt-5">
+                            <div className="rounded-[10px] border border-[#131314]/10 dark:border-white/10 bg-white dark:bg-[#0c0e14] p-3.5">
+                                <div
+                                    className="text-[22px] font-black text-[#131314] dark:text-white"
+                                    style={{ fontFamily: DISPLAY_FONT }}
+                                >
+                                    $3B+
+                                </div>
+                                <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#6B7280] dark:text-white/50">
+                                    Lost to CEX Failures
+                                </div>
+                            </div>
+                            <div className="rounded-[10px] border border-[#131314]/10 dark:border-white/10 bg-white dark:bg-[#0c0e14] p-3.5">
+                                <div
+                                    className="text-[22px] font-black text-[#131314] dark:text-white"
+                                    style={{ fontFamily: DISPLAY_FONT }}
+                                >
+                                    $8B
+                                </div>
+                                <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#6B7280] dark:text-white/50">
+                                    Lost in FTX Collapse
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right: How MST Specifically Solves It */}
+                    <div
+                        className="lg:col-span-6 p-7 sm:p-11 text-white flex flex-col justify-between"
+                        style={{
+                            background:
+                                "linear-gradient(150deg, #1b0509 0%, #3d0711 52%, #7d081e 100%)",
+                        }}
+                    >
+                        <div>
+                            <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#ff8a93]">
+                                ARCHITECTURE SOLUTION
+                            </span>
+                            <h2
+                                className="mt-3 text-[clamp(1.5rem,2.4vw,2.15rem)] font-black uppercase leading-[1.08] tracking-[-0.02em] text-white"
+                                style={{ fontFamily: DISPLAY_FONT }}
+                            >
+                                How MST Specifically Solves It
+                            </h2>
+                            <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-white/85">
+                                MST&apos;s non custodial architecture eliminates the fundamental
+                                vulnerability no exchange ever holds user funds. WASMify
+                                enables any tokenized asset type to trade on the same
+                                infrastructure real estate, commodities, gaming assets, carbon
+                                credits. Satva Shuffle prevents validator manipulation. FortunaX
+                                settles trades in seconds. The result is an exchange where the
+                                FTX scenario is structurally impossible.
+                            </p>
+                        </div>
+
+                        <div className="mt-8 grid grid-cols-3 gap-2.5 border-t border-white/15 pt-5">
+                            {MST_PROTOCOLS.map((proto) => (
+                                <div
+                                    key={proto.id}
+                                    className="rounded-[10px] border border-white/15 bg-black/30 p-3 text-center"
+                                >
+                                    <span className="block font-mono text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#ff8a93]">
+                                        {proto.code}
+                                    </span>
+                                    <span className="mt-1 block text-[12px] font-bold text-white">
+                                        {proto.name}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
-              ))}
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 }
 
 /* ------------------------------------------------------------------ */
@@ -1012,37 +1012,37 @@ function ProblemSolutionSection({ isLight }: { isLight: boolean }) {
 /* ------------------------------------------------------------------ */
 
 function ProofsOfConceptSection() {
-  return (
-    <ProofOfConceptFlow
-      subtitle="Real-world applications showing how MST blockchain delivers this use case across different industries and contexts."
-      ctaLabel="Book a Demo"
-      ctaHref="/contact"
-      tiles={[
-        { label: "Bridge-Key", icon: "wallet" },
-        { label: "WASMify", icon: "code" },
-        { label: "FortunaX", icon: "zap" },
-        { label: "Satva Shuffle", icon: "layers" },
-        { label: "Custody", icon: "shield" },
-      ]}
-      cards={[
-        {
-          no: "01",
-          title: "MST Ecosystem Token Exchange",
-          body: "Native MST ecosystem tokens trade on-chain with fully transparent order books, smart contract matching, and instant FortunaX settlement.",
-        },
-        {
-          no: "02",
-          title: "Tokenized Real-World Asset Trading",
-          body: "Property tokens, gold tokens, and commodity tokens trade on MST exchange with verified ownership transfer recorded on-chain at settlement.",
-        },
-        {
-          no: "03",
-          title: "Community Asset Marketplace",
-          body: "Gaming assets, NFT tickets, and community tokens trade peer-to-peer with smart contract escrow and atomic settlement via MST.",
-        },
-      ]}
-    />
-  );
+    return (
+        <ProofOfConceptFlow
+            subtitle="Real-world applications showing how MST blockchain delivers this use case across different industries and contexts."
+            ctaLabel="Book a Demo"
+            ctaHref="/contact"
+            tiles={[
+                { label: "Bridge-Key", icon: "wallet" },
+                { label: "WASMify", icon: "code" },
+                { label: "FortunaX", icon: "zap" },
+                { label: "Satva Shuffle", icon: "layers" },
+                { label: "Custody", icon: "shield" },
+            ]}
+            cards={[
+                {
+                    no: "01",
+                    title: "MST Ecosystem Token Exchange",
+                    body: "Native MST ecosystem tokens trade on chain with fully transparent order books, smart contract matching, and instant FortunaX settlement.",
+                },
+                {
+                    no: "02",
+                    title: "Tokenized Real World Asset Trading",
+                    body: "Property tokens, gold tokens, and commodity tokens trade on MST exchange with verified ownership transfer recorded on-chain at settlement.",
+                },
+                {
+                    no: "03",
+                    title: "Community Asset Marketplace",
+                    body: "Gaming assets, NFT tickets, and community tokens trade peer to peer with smart contract escrow and atomic settlement via MST.",
+                },
+            ]}
+        />
+    );
 }
 
 /* ------------------------------------------------------------------ */
@@ -1050,128 +1050,125 @@ function ProofsOfConceptSection() {
 /* ------------------------------------------------------------------ */
 
 function MstProtocolsSpotlightSection() {
-  const [activeProtoIdx, setActiveProtoIdx] = useState(0);
-  const activeProto = MST_PROTOCOLS[activeProtoIdx];
+    const [activeProtoIdx, setActiveProtoIdx] = useState(0);
+    const activeProto = MST_PROTOCOLS[activeProtoIdx];
 
-  return (
-    <section className="relative w-full border-b border-[#131314]/10 dark:border-white/[0.07] bg-[#F5F7FA] dark:bg-[#000000] py-14 sm:py-20">
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10">
-        <div className="rounded-[20px] border border-[#131314]/12 dark:border-white/12 bg-white dark:bg-[#07080b] p-5 sm:p-7 shadow-[0_12px_36px_rgba(15,23,42,0.05)] dark:shadow-none">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-            {/* Left Column: Header + Compact Protocol Selector List */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-              <div>
-                <h2
-                  className="text-[clamp(1.5rem,2.3vw,2.05rem)] font-black uppercase leading-[1.04] tracking-[-0.02em]"
-                  style={{ fontFamily: DISPLAY_FONT }}
-                >
-                  <span className="text-[#131314] dark:text-white">
-                    What Makes MST the{" "}
-                  </span>
-                  <span className="text-[#e22b35]">
-                    Right Blockchain for This
-                  </span>
-                </h2>
-                <p className="mt-2 text-[13.5px] leading-[1.55] text-[#4B5563] dark:text-white/65">
-                  MST was built specifically for real-world use cases — not
-                  adapted from DeFi tooling. Here is how MST&apos;s unique
-                  protocols give this application capabilities no generic
-                  blockchain solution can match.
-                </p>
-              </div>
+    return (
+        <section className="relative w-full border-b border-[#131314]/10 dark:border-white/[0.07] bg-[#F5F7FA] dark:bg-[#000000] py-14 sm:py-20">
+            <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10">
+                <div className="rounded-[20px] border border-[#131314]/12 dark:border-white/12 bg-white dark:bg-[#07080b] p-5 sm:p-7 shadow-[0_12px_36px_rgba(15,23,42,0.05)] dark:shadow-none">
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+                        {/* Left Column: Header + Compact Protocol Selector List */}
+                        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+                            <div>
+                                <h2
+                                    className="text-[clamp(1.5rem,2.3vw,2.05rem)] font-black uppercase leading-[1.04] tracking-[-0.02em]"
+                                    style={{ fontFamily: DISPLAY_FONT }}
+                                >
+                                    <span className="text-[#131314] dark:text-white">
+                                        What Makes MST the{" "}
+                                    </span>
+                                    <span className="text-[#e22b35]">
+                                        Right Blockchain for This
+                                    </span>
+                                </h2>
+                                <p className="mt-2 text-[13.5px] leading-[1.55] text-[#4B5563] dark:text-white/65">
+                                    MST was built specifically for real world use cases not
+                                    adapted from DeFi tooling. Here is how MST&apos;s unique
+                                    protocols give this application capabilities no generic
+                                    blockchain solution can match.
+                                </p>
+                            </div>
 
-              <div className="space-y-2">
-                {MST_PROTOCOLS.map((proto, idx) => {
-                  const selected = idx === activeProtoIdx;
-                  return (
-                    <button
-                      key={proto.id}
-                      type="button"
-                      onClick={() => setActiveProtoIdx(idx)}
-                      className={`w-full flex items-center justify-between gap-3 rounded-[12px] border px-3.5 py-3 text-left transition-all cursor-pointer ${
-                        selected
-                          ? "border-[#e22b35] border-l-[3px] bg-[#F8F9FA] dark:bg-[#0d0f16] shadow-[0_4px_16px_rgba(226,43,53,0.08)] dark:shadow-none"
-                          : "border-[#131314]/10 dark:border-white/10 bg-transparent hover:border-[#e22b35]/40"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] font-mono text-[10.5px] font-bold transition-colors ${
-                            selected
-                              ? "bg-[#e22b35] text-white"
-                              : "bg-[#EFEFEE] dark:bg-white/[0.06] text-[#4B5563] dark:text-white/60"
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <div className="min-w-0">
-                          <div
-                            className={`text-[14px] font-bold truncate ${
-                              selected
-                                ? "text-[#131314] dark:text-white"
-                                : "text-[#4B5563] dark:text-white/75"
-                            }`}
-                            style={{ fontFamily: DISPLAY_FONT }}
-                          >
-                            {proto.name}
-                          </div>
-                          <div className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#e22b35]">
-                            {proto.code}
-                          </div>
+                            <div className="space-y-2">
+                                {MST_PROTOCOLS.map((proto, idx) => {
+                                    const selected = idx === activeProtoIdx;
+                                    return (
+                                        <button
+                                            key={proto.id}
+                                            type="button"
+                                            onClick={() => setActiveProtoIdx(idx)}
+                                            className={`w-full flex items-center justify-between gap-3 rounded-[12px] border px-3.5 py-3 text-left transition-all cursor-pointer ${selected
+                                                ? "border-[#e22b35] border-l-[3px] bg-[#F8F9FA] dark:bg-[#0d0f16] shadow-[0_4px_16px_rgba(226,43,53,0.08)] dark:shadow-none"
+                                                : "border-[#131314]/10 dark:border-white/10 bg-transparent hover:border-[#e22b35]/40"
+                                                }`}
+                                        >
+                                            <div className="flex items-center gap-3 min-w-0">
+                                                <span
+                                                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] font-mono text-[10.5px] font-bold transition-colors ${selected
+                                                        ? "bg-[#e22b35] text-white"
+                                                        : "bg-[#EFEFEE] dark:bg-white/[0.06] text-[#4B5563] dark:text-white/60"
+                                                        }`}
+                                                >
+                                                    0{idx + 1}
+                                                </span>
+                                                <div className="min-w-0">
+                                                    <div
+                                                        className={`text-[14px] font-bold truncate ${selected
+                                                            ? "text-[#131314] dark:text-white"
+                                                            : "text-[#4B5563] dark:text-white/75"
+                                                            }`}
+                                                        style={{ fontFamily: DISPLAY_FONT }}
+                                                    >
+                                                        {proto.name}
+                                                    </div>
+                                                    <div className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#e22b35]">
+                                                        {proto.code}
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[#e22b35]/20 bg-[#e22b35]/[0.05] dark:bg-[#e22b35]/10">
+                                                <ProtocolGlyph id={proto.id} />
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
                         </div>
-                      </div>
 
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[#e22b35]/20 bg-[#e22b35]/[0.05] dark:bg-[#e22b35]/10">
-                        <ProtocolGlyph id={proto.id} />
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                        {/* Right Column: Compact Deep-Crimson Showcase Stage */}
+                        <div className="lg:col-span-7">
+                            <div
+                                className="relative flex h-full flex-col justify-between overflow-hidden rounded-[16px] border border-[#e22b35]/40 p-5 sm:p-7 text-white"
+                                style={{
+                                    background:
+                                        "linear-gradient(148deg, #170408 0%, #34060f 52%, #680718 100%)",
+                                }}
+                            >
+                                <div className="flex items-center justify-between border-b border-white/15 pb-3">
+                                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#ff8a93]">
+                                        {activeProto.name} · {activeProto.code}
+                                    </span>
+                                    <span className="font-mono text-[10px] font-bold text-white/60">
+                                        0{activeProtoIdx + 1} / 0{MST_PROTOCOLS.length}
+                                    </span>
+                                </div>
+
+                                <div className="my-4 flex items-center justify-center rounded-[12px] border border-white/10 bg-black/25 px-4 py-4">
+                                    <div className="w-full max-w-[260px]">
+                                        <ProtocolStageVisual id={activeProto.id} />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3
+                                        className="text-[20px] sm:text-[23px] font-black leading-[1.15] tracking-[-0.02em] text-white"
+                                        style={{ fontFamily: DISPLAY_FONT }}
+                                    >
+                                        {activeProto.title}
+                                    </h3>
+                                    <p className="mt-2.5 text-[14px] sm:text-[14.5px] leading-[1.62] text-white/85">
+                                        {activeProto.body}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            {/* Right Column: Compact Deep-Crimson Showcase Stage */}
-            <div className="lg:col-span-7">
-              <div
-                className="relative flex h-full flex-col justify-between overflow-hidden rounded-[16px] border border-[#e22b35]/40 p-5 sm:p-7 text-white"
-                style={{
-                  background:
-                    "linear-gradient(148deg, #170408 0%, #34060f 52%, #680718 100%)",
-                }}
-              >
-                <div className="flex items-center justify-between border-b border-white/15 pb-3">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#ff8a93]">
-                    {activeProto.name} · {activeProto.code}
-                  </span>
-                  <span className="font-mono text-[10px] font-bold text-white/60">
-                    0{activeProtoIdx + 1} / 0{MST_PROTOCOLS.length}
-                  </span>
-                </div>
-
-                <div className="my-4 flex items-center justify-center rounded-[12px] border border-white/10 bg-black/25 px-4 py-4">
-                  <div className="w-full max-w-[260px]">
-                    <ProtocolStageVisual id={activeProto.id} />
-                  </div>
-                </div>
-
-                <div>
-                  <h3
-                    className="text-[20px] sm:text-[23px] font-black leading-[1.15] tracking-[-0.02em] text-white"
-                    style={{ fontFamily: DISPLAY_FONT }}
-                  >
-                    {activeProto.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] sm:text-[14.5px] leading-[1.62] text-white/85">
-                    {activeProto.body}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 }
 
 /* ------------------------------------------------------------------ */
@@ -1199,21 +1196,21 @@ export default function DigitalAssetExchangePage() {
     const { theme } = useTheme();
     const isLight = theme === "light";
 
-  return (
-    <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
-      <SectionReveal />
-      <ExchangeHeroSection isLight={isLight} />
-      <OverviewExchangeSection isLight={isLight} />
-      <ComparisonSection />
-      <ProblemSolutionSection isLight={isLight} />
-      <ProofsOfConceptSection />
-      <MstProtocolsSpotlightSection />
-      <ExchangeFlowsSection />
+    return (
+        <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+            <SectionReveal />
+            <ExchangeHeroSection isLight={isLight} />
+            <OverviewExchangeSection isLight={isLight} />
+            <ComparisonSection />
+            <ProblemSolutionSection isLight={isLight} />
+            <ProofsOfConceptSection />
+            <MstProtocolsSpotlightSection />
+            <ExchangeFlowsSection />
 
             <ReadyToBuildSection
                 headingTop="Ready to Build Digital Asset"
                 headingBottom="Exchange on MST?"
-                description="Our team will walk you through how non-custodial atomic swaps, WASMify multi-asset listing, Satva Shuffle fairness, and FortunaX finality power high-integrity markets on MST."
+                description="Our team will walk you through how non custodial atomic swaps, WASMify multi asset listing, Satva Shuffle fairness, and FortunaX finality power high integrity markets on MST."
                 primaryCta={{ label: "Contact Our Experts", href: "/contact" }}
                 secondaryCta={null}
                 ariaLabel="Ready to Build Digital Asset Exchange on MST"

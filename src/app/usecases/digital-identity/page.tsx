@@ -27,7 +27,7 @@ const CORE_PILLARS = [
         no: "01",
         tag: "PORTABLE TRUST",
         title: "Verify Once, Use Everywhere",
-        body: "Complete identity verification one time and carry a trusted digital credential to every new platform — no repeated forms, no repeated document uploads.",
+        body: "Complete identity verification one time and carry a trusted digital credential to every new platform no repeated forms, no repeated document uploads.",
         icon: Fingerprint,
         stat: "1x Verification",
     },
@@ -35,34 +35,34 @@ const CORE_PILLARS = [
         no: "02",
         tag: "SARAL PROTOCOL",
         title: "Your Data Stays Yours",
-        body: "SARAL Protocol keeps credentials in your own wallet. Platforms get the verification confirmation they need — without ever holding your personal documents.",
+        body: "SARAL Protocol keeps credentials in your own wallet. Platforms get the verification confirmation they need without ever holding your personal documents.",
         icon: Wallet,
         stat: "Zero DB Storage",
     },
     {
         no: "03",
-        tag: "SUB-SECOND CLEARANCE",
+        tag: "SUB SECOND CLEARANCE",
         title: "Instant Onboarding",
-        body: "New users verify in seconds instead of days. Platforms get compliance-ready confirmations instantly — without the overhead of running their own KYC.",
+        body: "New users verify in seconds instead of days. Platforms get compliance ready confirmations instantly without the overhead of running their own KYC.",
         icon: Sparkles,
         stat: "Seconds Not Days",
     },
 ];
 
 const CREATOR_STEPS = [
-    "User completes identity verification through an MST-approved onboarding flow",
+    "User completes identity verification through an MST approved onboarding flow",
     "A verifiable credential (digital proof of identity) is issued and anchored on MST blockchain",
     "User stores the credential in their own wallet via SARAL Protocol",
-    "When signing up for a new service, user shares the credential — no documents sent",
+    "When signing up for a new service, user shares the credential no documents sent",
     "The new service checks the blockchain to confirm the credential is valid and compliant",
 ];
 
 const VERIFIER_STEPS = [
     "User arrives at a new platform's signup page",
     "Instead of uploading documents, they present their MST identity credential",
-    "Platform checks the credential on the blockchain — instant verification result",
+    "Platform checks the credential on the blockchain instant verification result",
     "User gains access or compliance clearance without the traditional KYC wait",
-    "All credential interactions are logged with user-controlled permissions for full auditability",
+    "All credential interactions are logged with user controlled permissions for full auditability",
 ];
 
 const OUTCOME_PILLARS = [
@@ -211,15 +211,13 @@ function DigitalIdentityHero({ isLight }: { isLight: boolean }) {
                     {OUTCOME_PILLARS.map((item, idx) => (
                         <div
                             key={item.label}
-                            className={`px-4 py-4 sm:px-8 sm:py-6 border-[#131314]/10 dark:border-white/10 ${
-                                idx < 2 ? "border-b lg:border-b-0" : ""
-                            } ${idx % 2 === 0 ? "border-r" : "lg:border-r"} lg:last:border-r-0 ${
-                                idx === 3
+                            className={`px-4 py-4 sm:px-8 sm:py-6 border-[#131314]/10 dark:border-white/10 ${idx < 2 ? "border-b lg:border-b-0" : ""
+                                } ${idx % 2 === 0 ? "border-r" : "lg:border-r"} lg:last:border-r-0 ${idx === 3
                                     ? isLight
                                         ? "bg-gradient-to-br from-[#e22b35]/[0.08] via-[#e22b35]/[0.04] to-transparent"
                                         : "bg-gradient-to-br from-[#2a090d]/85 via-[#170609]/90 to-[#080406]"
                                     : ""
-                            }`}
+                                }`}
                         >
                             <span className="block font-mono text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#6B7280] dark:text-white/50">
                                 {item.label}
@@ -243,20 +241,20 @@ function DigitalIdentityHero({ isLight }: { isLight: boolean }) {
 /* ------------------------------------------------------------------ */
 
 function OverviewStickySection({ isLight }: { isLight: boolean }) {
-  const [activePillar, setActivePillar] = useState(0);
+    const [activePillar, setActivePillar] = useState(0);
 
-  return (
-    <section
-      id="overview"
-      className="relative w-full border-b border-[#131314]/10 dark:border-white/[0.07] bg-[#EFEFEE] dark:bg-[#000000] py-16 sm:py-24"
-      style={{
-        backgroundImage: isLight
-          ? "radial-gradient(rgba(15,23,42,0.07) 1px, transparent 1px)"
-          : "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)",
-        backgroundSize: "32px 32px",
-      }}
-    >
-      <style>{`
+    return (
+        <section
+            id="overview"
+            className="relative w-full border-b border-[#131314]/10 dark:border-white/[0.07] bg-[#EFEFEE] dark:bg-[#000000] py-16 sm:py-24"
+            style={{
+                backgroundImage: isLight
+                    ? "radial-gradient(rgba(15,23,42,0.07) 1px, transparent 1px)"
+                    : "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)",
+                backgroundSize: "32px 32px",
+            }}
+        >
+            <style>{`
         @keyframes saral-orbit-cw { to { transform: rotate(360deg); } }
         @keyframes saral-orbit-ccw { to { transform: rotate(-360deg); } }
         .saral-ring-cw { animation: saral-orbit-cw 28s linear infinite; transform-origin: 100px 100px; }
@@ -266,178 +264,172 @@ function OverviewStickySection({ isLight }: { isLight: boolean }) {
         }
       `}</style>
 
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Left Editorial + Animated Orbital Credential Seal */}
-          <div className="lg:col-span-5">
-            <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#e22b35]">
-              THE SHIFT TO SELF-CUSTODY
-            </span>
-            <h2
-              className="mt-3 text-[clamp(2rem,3.4vw,3rem)] font-black uppercase leading-[1.02] tracking-[-0.025em]"
-              style={{ fontFamily: DISPLAY_FONT }}
-            >
-              <span className="text-[#131314] dark:text-white">
-                What is Blockchain-Based{" "}
-              </span>
-              <span className="text-[#e22b35]">Digital Identity?</span>
-            </h2>
+            <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10">
+                <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+                    {/* Left Editorial + Animated Orbital Credential Seal */}
+                    <div className="lg:col-span-5">
+                        <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#e22b35]">
+                            THE SHIFT TO SELF-CUSTODY
+                        </span>
+                        <h2
+                            className="mt-3 text-[clamp(2rem,3.4vw,3rem)] font-black uppercase leading-[1.02] tracking-[-0.025em]"
+                            style={{ fontFamily: DISPLAY_FONT }}
+                        >
+                            <span className="text-[#131314] dark:text-white">
+                                What is Blockchain Based{" "}
+                            </span>
+                            <span className="text-[#e22b35]">Digital Identity?</span>
+                        </h2>
 
-            <p className="mt-5 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4B5563] dark:text-white/65">
-              Every time you sign up for a new service — a bank, an exchange, a
-              healthcare platform — you go through the same identity
-              verification process all over again. Upload your ID, take a
-              selfie, wait for approval. It is repetitive, slow, and your
-              sensitive documents end up stored in dozens of different company
-              databases.
-            </p>
-            <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#131314] dark:text-white/90 font-medium">
-              MST Blockchain makes it possible to verify your identity once, get
-              a digital credential that lives in your own wallet, and simply
-              present that credential to any new service — instantly, without
-              sharing your documents again.
-            </p>
+                        <p className="mt-5 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4B5563] dark:text-white/65">
+                            Every time you sign up for a new service a bank, an exchange, a
+                            healthcare platform you go through the same identity
+                            verification process all over again. Upload your ID, take a
+                            selfie, wait for approval. It is repetitive, slow, and your
+                            sensitive documents end up stored in dozens of different company
+                            databases.
+                        </p>
+                        <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#131314] dark:text-white/90 font-medium">
+                            MST Blockchain makes it possible to verify your identity once, get
+                            a digital credential that lives in your own wallet, and simply
+                            present that credential to any new service instantly, without
+                            sharing your documents again.
+                        </p>
 
-            {/* Animated Orbital Vault Graphic */}
-            <div className="mt-8 flex items-center gap-6 rounded-[16px] border border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] p-5">
-              <svg
-                width="104"
-                height="104"
-                viewBox="0 0 200 200"
-                fill="none"
-                className="shrink-0"
-                aria-hidden="true"
-              >
-                <g className="saral-ring-cw">
-                  <circle
-                    cx="100"
-                    cy="100"
-                    r="82"
-                    stroke="#e22b35"
-                    strokeOpacity="0.35"
-                    strokeWidth="1.5"
-                    strokeDasharray="10 8"
-                  />
-                  <circle cx="100" cy="18" r="6" fill="#e22b35" />
-                  <circle cx="171" cy="141" r="4.5" fill="#e22b35" fillOpacity="0.7" />
-                </g>
-                <g className="saral-ring-ccw">
-                  <circle
-                    cx="100"
-                    cy="100"
-                    r="56"
-                    stroke={isLight ? "rgba(19,19,20,0.22)" : "rgba(255,255,255,0.22)"}
-                    strokeWidth="1.2"
-                    strokeDasharray="6 6"
-                  />
-                  <circle cx="44" cy="100" r="5" fill="#e22b35" />
-                </g>
-                <circle cx="100" cy="100" r="28" fill="#e22b35" fillOpacity="0.16" />
-                <circle cx="100" cy="100" r="14" fill="#e22b35" />
-              </svg>
-              <div>
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#e22b35]">
-                  {CORE_PILLARS[activePillar].no} · {CORE_PILLARS[activePillar].tag}
-                </span>
-                <div
-                  className="mt-1 text-[17px] font-bold text-[#131314] dark:text-white"
-                  style={{ fontFamily: DISPLAY_FONT }}
-                >
-                  {CORE_PILLARS[activePillar].title}
+                        {/* Animated Orbital Vault Graphic */}
+                        <div className="mt-8 flex items-center gap-6 rounded-[16px] border border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] p-5">
+                            <svg
+                                width="104"
+                                height="104"
+                                viewBox="0 0 200 200"
+                                fill="none"
+                                className="shrink-0"
+                                aria-hidden="true"
+                            >
+                                <g className="saral-ring-cw">
+                                    <circle
+                                        cx="100"
+                                        cy="100"
+                                        r="82"
+                                        stroke="#e22b35"
+                                        strokeOpacity="0.35"
+                                        strokeWidth="1.5"
+                                        strokeDasharray="10 8"
+                                    />
+                                    <circle cx="100" cy="18" r="6" fill="#e22b35" />
+                                    <circle cx="171" cy="141" r="4.5" fill="#e22b35" fillOpacity="0.7" />
+                                </g>
+                                <g className="saral-ring-ccw">
+                                    <circle
+                                        cx="100"
+                                        cy="100"
+                                        r="56"
+                                        stroke={isLight ? "rgba(19,19,20,0.22)" : "rgba(255,255,255,0.22)"}
+                                        strokeWidth="1.2"
+                                        strokeDasharray="6 6"
+                                    />
+                                    <circle cx="44" cy="100" r="5" fill="#e22b35" />
+                                </g>
+                                <circle cx="100" cy="100" r="28" fill="#e22b35" fillOpacity="0.16" />
+                                <circle cx="100" cy="100" r="14" fill="#e22b35" />
+                            </svg>
+                            <div>
+                                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#e22b35]">
+                                    {CORE_PILLARS[activePillar].no} · {CORE_PILLARS[activePillar].tag}
+                                </span>
+                                <div
+                                    className="mt-1 text-[17px] font-bold text-[#131314] dark:text-white"
+                                    style={{ fontFamily: DISPLAY_FONT }}
+                                >
+                                    {CORE_PILLARS[activePillar].title}
+                                </div>
+                                <span className="mt-1 inline-block font-mono text-[10px] text-[#6B7280] dark:text-white/55">
+                                    {CORE_PILLARS[activePillar].stat}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right Interactive Vault Deck */}
+                    <div className="lg:col-span-7 space-y-4">
+                        {CORE_PILLARS.map((pillar, idx) => {
+                            const Icon = pillar.icon;
+                            const isSelected = activePillar === idx;
+                            return (
+                                <button
+                                    key={pillar.no}
+                                    type="button"
+                                    onClick={() => setActivePillar(idx)}
+                                    onMouseEnter={() => setActivePillar(idx)}
+                                    className={`group relative w-full overflow-hidden rounded-[16px] border p-6 sm:p-8 text-left transition-all duration-300 cursor-pointer ${isSelected
+                                        ? "border-[#e22b35] text-white shadow-[0_14px_38px_rgba(226,43,53,0.22)] -translate-y-0.5"
+                                        : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] text-[#131314] dark:text-white hover:border-[#e22b35]/50"
+                                        }`}
+                                    style={
+                                        isSelected
+                                            ? {
+                                                background:
+                                                    "linear-gradient(148deg, #1b0509 0%, #3d0711 52%, #82081e 100%)",
+                                            }
+                                            : undefined
+                                    }
+                                >
+                                    <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+                                        <div
+                                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] transition-colors ${isSelected
+                                                ? "bg-white/15 text-white"
+                                                : "bg-[#e22b35]/12 text-[#e22b35]"
+                                                }`}
+                                        >
+                                            <Icon className="h-6 w-6" />
+                                        </div>
+
+                                        <div className="flex-1">
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                <span
+                                                    className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${isSelected ? "text-white/75" : "text-[#e22b35]"
+                                                        }`}
+                                                >
+                                                    {pillar.no} · {pillar.tag}
+                                                </span>
+                                                <span
+                                                    className={`rounded-full border px-3 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] ${isSelected
+                                                        ? "border-white/25 bg-white/10 text-white"
+                                                        : "border-[#131314]/12 dark:border-white/15 text-[#4B5563] dark:text-white/65"
+                                                        }`}
+                                                >
+                                                    {pillar.stat}
+                                                </span>
+                                            </div>
+
+                                            <h3
+                                                className={`mt-2.5 text-[21px] font-bold tracking-[-0.015em] ${isSelected
+                                                    ? "text-white"
+                                                    : "text-[#131314] dark:text-white"
+                                                    }`}
+                                                style={{ fontFamily: DISPLAY_FONT }}
+                                            >
+                                                {pillar.title}
+                                            </h3>
+
+                                            <p
+                                                className={`mt-2.5 text-[14px] leading-[1.65] ${isSelected
+                                                    ? "text-white/85"
+                                                    : "text-[#4B5563] dark:text-white/60"
+                                                    }`}
+                                            >
+                                                {pillar.body}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
-                <span className="mt-1 inline-block font-mono text-[10px] text-[#6B7280] dark:text-white/55">
-                  {CORE_PILLARS[activePillar].stat}
-                </span>
-              </div>
             </div>
-          </div>
-
-          {/* Right Interactive Vault Deck */}
-          <div className="lg:col-span-7 space-y-4">
-            {CORE_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              const isSelected = activePillar === idx;
-              return (
-                <button
-                  key={pillar.no}
-                  type="button"
-                  onClick={() => setActivePillar(idx)}
-                  onMouseEnter={() => setActivePillar(idx)}
-                  className={`group relative w-full overflow-hidden rounded-[16px] border p-6 sm:p-8 text-left transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? "border-[#e22b35] text-white shadow-[0_14px_38px_rgba(226,43,53,0.22)] -translate-y-0.5"
-                      : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] text-[#131314] dark:text-white hover:border-[#e22b35]/50"
-                  }`}
-                  style={
-                    isSelected
-                      ? {
-                          background:
-                            "linear-gradient(148deg, #1b0509 0%, #3d0711 52%, #82081e 100%)",
-                        }
-                      : undefined
-                  }
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start gap-5">
-                    <div
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] transition-colors ${
-                        isSelected
-                          ? "bg-white/15 text-white"
-                          : "bg-[#e22b35]/12 text-[#e22b35]"
-                      }`}
-                    >
-                      <Icon className="h-6 w-6" />
-                    </div>
-
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${
-                            isSelected ? "text-white/75" : "text-[#e22b35]"
-                          }`}
-                        >
-                          {pillar.no} · {pillar.tag}
-                        </span>
-                        <span
-                          className={`rounded-full border px-3 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] ${
-                            isSelected
-                              ? "border-white/25 bg-white/10 text-white"
-                              : "border-[#131314]/12 dark:border-white/15 text-[#4B5563] dark:text-white/65"
-                          }`}
-                        >
-                          {pillar.stat}
-                        </span>
-                      </div>
-
-                      <h3
-                        className={`mt-2.5 text-[21px] font-bold tracking-[-0.015em] ${
-                          isSelected
-                            ? "text-white"
-                            : "text-[#131314] dark:text-white"
-                        }`}
-                        style={{ fontFamily: DISPLAY_FONT }}
-                      >
-                        {pillar.title}
-                      </h3>
-
-                      <p
-                        className={`mt-2.5 text-[14px] leading-[1.65] ${
-                          isSelected
-                            ? "text-white/85"
-                            : "text-[#4B5563] dark:text-white/60"
-                        }`}
-                      >
-                        {pillar.body}
-                      </p>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 }
 
 /* ------------------------------------------------------------------ */
@@ -463,7 +455,7 @@ function ProblemVsFixBoard() {
                             style={{ fontFamily: DISPLAY_FONT }}
                         >
                             <span className="text-[#131314] dark:text-white">
-                                Why Legacy KYC Breaks —{" "}
+                                Why Legacy KYC Breaks{" "}
                             </span>
                             <span className="text-[#e22b35]">And How MST Fixes It.</span>
                         </h2>
@@ -510,7 +502,7 @@ function ProblemVsFixBoard() {
                                 </h3>
                                 <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4B5563] dark:text-white/65">
                                     Traditional Know Your Customer (KYC) processes cost businesses
-                                    enormous time and money — and still fail regularly. Customers
+                                    enormous time and money and still fail regularly. Customers
                                     abandon signups because verification takes too long.
                                     Centralized identity databases become major targets for data
                                     breaches. Sensitive personal documents get stored by dozens of
@@ -562,17 +554,17 @@ function ProblemVsFixBoard() {
                                     className="mt-4 text-[24px] sm:text-[30px] font-black uppercase leading-[1.08] tracking-[-0.02em] text-[#131314] dark:text-white"
                                     style={{ fontFamily: DISPLAY_FONT }}
                                 >
-                                    Verify Once. Store in SARAL. Confirm On-Chain.
+                                    Verify Once. Store in SARAL. Confirm On Chain.
                                 </h3>
                                 <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#4B5563] dark:text-white/65">
                                     With MST&apos;s Digital Identity system, a user goes through
                                     verification once with an approved provider. A verifiable
-                                    credential is issued — essentially a digital proof that says
-                                    &ldquo;this person&apos;s identity has been verified&rdquo; —
+                                    credential is issued essentially a digital proof that says
+                                    &ldquo;this person&apos;s identity has been verified&rdquo;
                                     and it is anchored on the blockchain. The user stores this in
                                     their own wallet via the SARAL Protocol. When they sign up for
                                     a new service, they simply share the credential. The new
-                                    service checks the blockchain to confirm it is valid — no
+                                    service checks the blockchain to confirm it is valid no
                                     documents shared, no data stored.
                                 </p>
                             </div>
@@ -653,7 +645,7 @@ function ProblemVsFixBoard() {
 function ProofsOfConceptShowcase() {
     return (
         <ProofOfConceptFlow
-            subtitle="Real-world examples showing how this use case works in practice across different industries and regions."
+            subtitle="Real world examples showing how this use case works in practice across different industries and regions."
             ctaLabel="Book a Demo"
             ctaHref="/contact"
             tiles={[
@@ -667,7 +659,7 @@ function ProofsOfConceptShowcase() {
                 {
                     no: "01",
                     title: "Fintech & Exchange Onboarding",
-                    body: "Users verify once and onboard to multiple financial platforms without repeating KYC — dramatically reducing drop-off at signup.",
+                    body: "Users verify once and onboard to multiple financial platforms without repeating KYC dramatically reducing drop off at signup.",
                 },
                 {
                     no: "02",
@@ -677,7 +669,7 @@ function ProofsOfConceptShowcase() {
                 {
                     no: "03",
                     title: "Government Service Portals",
-                    body: "Citizens use a single verified digital identity to access multiple government services — securely and instantly.",
+                    body: "Citizens use a single verified digital identity to access multiple government services securely and instantly.",
                 },
             ]}
         />
@@ -715,7 +707,7 @@ export default function DigitalIdentityPage() {
 
     return (
         <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
-          <SectionReveal />
+            <SectionReveal />
             <DigitalIdentityHero isLight={isLight} />
             <OverviewStickySection isLight={isLight} />
             <ProblemVsFixBoard />
@@ -725,7 +717,7 @@ export default function DigitalIdentityPage() {
             <ReadyToBuildSection
                 headingTop="Ready for Reusable"
                 headingBottom="Digital Identity on MST?"
-                description="Our team will show you how SARAL Protocol and MST's verifiable credentials deliver instant, privacy-first KYC onboarding without storing user documents."
+                description="Our team will show you how SARAL Protocol and MST's verifiable credentials deliver instant, privacy first KYC onboarding without storing user documents."
                 primaryCta={{ label: "Book a Demo", href: "/contact" }}
                 secondaryCta={{ label: "Talk to an Expert", href: "/contact" }}
                 ariaLabel="Ready for Digital Identity on MST"

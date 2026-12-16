@@ -76,16 +76,14 @@ function ScrambleFooterLink({
     <>
       <span
         aria-hidden="true"
-        className={`inline-block w-4 h-3 border-l border-b rounded-bl-[2px] -translate-y-[2px] transition-colors duration-300 ${
-          isHovered ? "border-[#e22b35]" : "border-[#131314]/20 dark:border-white/20"
-        }`}
+        className={`inline-block w-4 h-3 border-l border-b rounded-bl-[2px] -translate-y-[2px] transition-colors duration-300 ${isHovered ? "border-[#e22b35]" : "border-[#131314]/20 dark:border-white/20"
+          }`}
       />
       <span
-        className={`transition-colors duration-300 ${
-          isHovered
-            ? "text-[#131314] dark:text-[#ffffff]"
-            : "text-[#4B5563] dark:text-[#8E94A0]"
-        }`}
+        className={`transition-colors duration-300 ${isHovered
+          ? "text-[#131314] dark:text-[#ffffff]"
+          : "text-[#4B5563] dark:text-[#8E94A0]"
+          }`}
       >
         {displayText}
       </span>
@@ -189,11 +187,10 @@ export function Footer() {
       <div className="editorial-container">
         {/* 4 Blueprint Columns with Monospace Slash Headings & └─ Tree Links */}
         <div
-          className={`grid grid-flow-row-dense grid-cols-2 ${
-            FOOTER_COLUMNS.some((c) => c.wide)
-              ? "lg:grid-cols-4 xl:grid-cols-6"
-              : "md:grid-cols-3 lg:grid-cols-5"
-          } gap-x-3 sm:gap-x-8 gap-y-8 sm:gap-y-10 pt-4 sm:pt-8 pb-8 lg:pl-10 xl:pl-14`}
+          className={`grid grid-flow-row-dense grid-cols-2 ${FOOTER_COLUMNS.some((c) => c.wide)
+            ? "lg:grid-cols-4 xl:grid-cols-6"
+            : "md:grid-cols-3 lg:grid-cols-5"
+            } gap-x-3 sm:gap-x-8 gap-y-8 sm:gap-y-10 pt-4 sm:pt-8 pb-8 lg:pl-10 xl:pl-14`}
         >
           {FOOTER_COLUMNS.map((col) => (
             <div
@@ -323,9 +320,8 @@ export function Footer() {
           ].map((pillar, idx) => (
             <div
               key={idx}
-              className={`relative h-full items-end ${
-                pillar.mobileHidden ? "hidden sm:flex" : "flex"
-              }`}
+              className={`relative h-full items-end ${pillar.mobileHidden ? "hidden sm:flex" : "flex"
+                }`}
             >
               {/* Dotted Vertical Pillar Frame Extending Upward */}
               <div

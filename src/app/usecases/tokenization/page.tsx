@@ -70,7 +70,7 @@ const PILLAR_CARDS: PillarCardData[] = [
     tag: "ACCESSIBILITY · ₹1,000+",
     title: "Fractional Ownership, Any Amount",
     backTitle: "Removes the ₹50 lakh minimum barrier.",
-    body: "Any investor can hold a fractional stake in premium real estate — verified, liquid, and tradeable on-chain.",
+    body: "Any investor can hold a fractional stake in premium real estate verified, liquid, and tradeable on chain.",
     shape: "rosette",
   },
   {
@@ -86,7 +86,7 @@ const PILLAR_CARDS: PillarCardData[] = [
     tag: "SMART CONTRACT YIELD",
     title: "Automated Rental Distribution",
     backTitle: "Payments on schedule every time.",
-    body: "Smart contracts distribute rental income to token holders proportionally and automatically — no property manager, no delay, no errors.",
+    body: "Smart contracts distribute rental income to token holders proportionally and automatically no property manager, no delay, no errors.",
     shape: "rings",
   },
 ];
@@ -280,14 +280,14 @@ const COMPARISON_ROWS = [
   {
     category: "CAPITAL ACCESS",
     traditional:
-      "Minimum property investment starts at ₹50L+ — most Indians are excluded entirely",
-    mst: "Tokenization allows ₹1,000 fractional investments — any Indian can participate",
+      "Minimum property investment starts at ₹50L+ most Indians are excluded entirely",
+    mst: "Tokenization allows ₹1,000 fractional investments any Indian can participate",
   },
   {
     category: "TITLE VERIFICATION",
     traditional:
       "Title searches take 7–15 days and still miss historical fraud in many registries",
-    mst: "Instant on-chain ownership verification — complete 100-year history in one lookup",
+    mst: "Instant on-chain ownership verification complete 100 year history in one lookup",
   },
   {
     category: "YIELD PAYOUTS",
@@ -299,7 +299,7 @@ const COMPARISON_ROWS = [
     category: "ASSET SETTLEMENT",
     traditional:
       "Property sales take 45–90 days of paperwork, lawyers, and stamp duty complexity",
-    mst: "On-chain transfer of property tokens executes in minutes with transparent fee structure",
+    mst: "On chain transfer of property tokens executes in minutes with transparent fee structure",
   },
 ];
 
@@ -316,7 +316,7 @@ const ISSUER_STEPS = [
   {
     step: "02",
     title: "Issuer: Step 2",
-    body: "FortunaX consensus anchors the ownership record permanently — no duplicate title can be created",
+    body: "FortunaX consensus anchors the ownership record permanently no duplicate title can be created",
   },
   {
     step: "03",
@@ -326,7 +326,7 @@ const ISSUER_STEPS = [
   {
     step: "04",
     title: "Issuer: Step 4",
-    body: "Tokens issued to investors at any fraction size — recorded on-chain at moment of transfer",
+    body: "Tokens issued to investors at any fraction size recorded on chain at moment of transfer",
   },
   {
     step: "05",
@@ -339,12 +339,12 @@ const USER_STEPS = [
   {
     step: "01",
     title: "User: Step 1",
-    body: "Investor accesses property token in their Bridge-Key Wallet or MST investor portal",
+    body: "Investor accesses property token in their Bridge Key Wallet or MST investor portal",
   },
   {
     step: "02",
     title: "User: Step 2",
-    body: "Views fractional stake, co-investor count, rental yield history, and upcoming distributions",
+    body: "Views fractional stake, co investor count, rental yield history, and upcoming distributions",
   },
   {
     step: "03",
@@ -354,7 +354,7 @@ const USER_STEPS = [
   {
     step: "04",
     title: "User: Step 4",
-    body: "Checks complete on-chain ownership history — every transfer since tokenization visible",
+    body: "Checks complete on-chain ownership history every transfer since tokenization visible",
   },
   {
     step: "05",
@@ -387,7 +387,7 @@ const FAQ_ITEMS = [
     qNo: "Q3",
     question: "What are the benefits of real estate tokenization?",
     answer:
-      "It lowers entry barriers from ₹50L+ down to ₹1,000 fractional shares, compresses 7–15 day title searches into instant 100-year history lookups, automates scheduled USDC.e rental payouts, and settles transfers in minutes instead of 45–90 days.",
+      "It lowers entry barriers from ₹50L+ down to ₹1,000 fractional shares, compresses 7–15 day title searches into instant 100 year history lookups, automates scheduled USDC.e rental payouts, and settles transfers in minutes instead of 45–90 days.",
   },
   {
     qNo: "Q4",
@@ -399,7 +399,7 @@ const FAQ_ITEMS = [
     qNo: "Q5",
     question: "Is real estate tokenization secure?",
     answer:
-      "Yes. FortunaX consensus structurally rejects duplicate or conflicting title records, Klethesia Protocol protects investor KYC privacy off-chain with public cryptographic proofs, and decentralized fractional nodes prevent single-entity control.",
+      "Yes. FortunaX consensus structurally rejects duplicate or conflicting title records, Klethesia Protocol protects investor KYC privacy off chain with public cryptographic proofs, and decentralized fractional nodes prevent single entity control.",
   },
 ];
 
@@ -541,7 +541,7 @@ function OverviewAndPillarsSection({ isLight }: { isLight: boolean }) {
             <p className="text-[14.5px] sm:text-[15.5px] leading-[1.68] text-[#4B5563] dark:text-white/65">
               Tokenizing real estate means turning a physical property into
               digital tokens on MST blockchain. Think of it like dividing a
-              building into thousands of digital shares — each representing real,
+              building into thousands of digital shares each representing real,
               verifiable ownership. Anyone can buy a fraction, whether that&apos;s
               worth ₹1,000 or ₹1 crore. Ownership is permanently recorded and
               cannot be disputed, forged, or manipulated. Property transfers that
@@ -607,11 +607,10 @@ function ComparisonSection() {
                 key={row.category}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`rounded-[7px] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors ${
-                  activeIdx === idx
+                className={`rounded-[7px] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors ${activeIdx === idx
                     ? "bg-[#e22b35] text-white"
                     : "text-[#4B5563] dark:text-white/60 hover:text-[#131314] dark:hover:text-white"
-                }`}
+                  }`}
               >
                 0{idx + 1}
               </button>
@@ -631,27 +630,24 @@ function ComparisonSection() {
                   type="button"
                   onClick={() => setActiveIdx(idx)}
                   onMouseEnter={() => setActiveIdx(idx)}
-                  className={`group relative overflow-hidden rounded-[14px] border p-5 text-left transition-all cursor-pointer ${
-                    selected
+                  className={`group relative overflow-hidden rounded-[14px] border p-5 text-left transition-all cursor-pointer ${selected
                       ? "border-[#e22b35] bg-white dark:bg-[#0d0f15] shadow-[0_10px_28px_rgba(226,43,53,0.10)] dark:shadow-none"
                       : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] hover:border-[#e22b35]/40"
-                  }`}
+                    }`}
                 >
                   <div
-                    className={`absolute left-0 top-0 bottom-0 w-1 bg-[#e22b35] transition-transform duration-300 origin-top ${
-                      selected ? "scale-y-100" : "scale-y-0"
-                    }`}
+                    className={`absolute left-0 top-0 bottom-0 w-1 bg-[#e22b35] transition-transform duration-300 origin-top ${selected ? "scale-y-100" : "scale-y-0"
+                      }`}
                   />
                   <div className="flex items-center justify-between pl-2">
                     <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#e22b35]">
                       0{idx + 1} · {row.category}
                     </span>
                     <span
-                      className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                        selected
+                      className={`h-2 w-2 rounded-full transition-all duration-300 ${selected
                           ? "bg-[#e22b35] scale-125"
                           : "bg-[#131314]/15 dark:bg-white/15"
-                      }`}
+                        }`}
                     />
                   </div>
                   <p className="mt-2 pl-2 text-[13.5px] font-medium leading-[1.5] text-[#131314] dark:text-white/85 line-clamp-2">
@@ -778,7 +774,7 @@ function ProblemSolutionSection({ isLight }: { isLight: boolean }) {
                 Property transactions involve mountains of paperwork, expensive
                 legal fees, and long waiting periods. Most Indians are
                 completely locked out as investors. Land records in many states
-                are still paper-based — duplicate titles, forged deeds, and
+                are still paper based duplicate titles, forged deeds, and
                 ownership disputes drain courts and families alike. The World
                 Bank estimates India loses $13 billion annually to land
                 disputes.
@@ -854,9 +850,9 @@ function ProblemSolutionSection({ isLight }: { isLight: boolean }) {
 
               <p className="mt-4 text-[14.5px] leading-[1.68] text-white/80">
                 MST&apos;s FortunaX consensus makes duplicate titles technically
-                impossible — the chain only accepts ownership records consistent
+                impossible  the chain only accepts ownership records consistent
                 with the existing verified history. USDC.e stablecoin means
-                rental distributions are stable in value — not subject to crypto
+                rental distributions are stable in value not subject to crypto
                 price swings. Fractional node ownership on MST means even the
                 validation of these property records is decentralized and not
                 controlled by any single government or corporation.
@@ -930,7 +926,7 @@ function ProtocolArchitectureSection({ isLight }: { isLight: boolean }) {
             <span className="text-[#e22b35]">The Right Blockchain.</span>
           </h2>
           <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#4B5563] dark:text-white/60">
-            MST was built specifically for real-world use cases — not adapted
+            MST was built specifically for real world use cases not adapted
             from DeFi tooling. Here is how MST&apos;s unique protocols give this
             application capabilities no generic blockchain solution can match.
           </p>
@@ -953,9 +949,9 @@ function ProtocolArchitectureSection({ isLight }: { isLight: boolean }) {
                 Fraud-Proof Title Chain
               </h3>
               <p className="mt-2.5 text-[13.5px] leading-[1.6] text-[#4B5563] dark:text-white/55">
-                FortunaX&apos;s energy-efficient consensus permanently rejects
+                FortunaX&apos;s energy efficient consensus permanently rejects
                 duplicate title records. Historical fraudulent titles cannot
-                coexist with the verified on-chain record — ever.
+                coexist with the verified on chain record ever.
               </p>
             </div>
 
@@ -1043,7 +1039,7 @@ function ProtocolArchitectureSection({ isLight }: { isLight: boolean }) {
               </h3>
               <p className="mt-2.5 text-[13.5px] leading-[1.6] text-[#4B5563] dark:text-white/55">
                 Rental income and property sale proceeds are distributed in
-                USDC.e — MST&apos;s hybrid reserve-backed stablecoin — protecting
+                USDC.e MST&apos;s hybrid reserve backed stablecoin protecting
                 investors from crypto volatility on their returns.
               </p>
             </div>
@@ -1088,7 +1084,7 @@ function ProtocolArchitectureSection({ isLight }: { isLight: boolean }) {
               <p className="mt-2.5 text-[13.5px] leading-[1.6] text-[#4B5563] dark:text-white/55">
                 Klethesia ensures investor identities remain private while
                 ownership records stay fully verifiable. KYC data is kept
-                off-chain; only cryptographic proofs are public.
+                off chain only cryptographic proofs are public.
               </p>
             </div>
 
@@ -1263,9 +1259,8 @@ function FaqSection({ isLight }: { isLight: boolean }) {
                     </span>
                   </div>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#e22b35] transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 shrink-0 text-[#e22b35] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
                 {isOpen && (
@@ -1310,7 +1305,7 @@ export default function TokenizationPage() {
             </h1>
 
             <p className="mt-5 max-w-[560px] mx-auto text-[14.5px] sm:text-[16px] leading-[1.6] text-[#4B5563] dark:text-white/75">
-              Real estate on MST blockchain — fractional, transparent, and
+              Real estate on MST blockchain fractional, transparent, and
               permanently verifiable.
             </p>
 
@@ -1341,15 +1336,13 @@ export default function TokenizationPage() {
             {HERO_TELEMETRY.map((item, idx) => (
               <div
                 key={item.label}
-                className={`px-4 py-4 sm:px-8 sm:py-6 border-[#131314]/10 dark:border-white/10 ${
-                  idx < 2 ? "border-b lg:border-b-0" : ""
-                } ${idx % 2 === 0 ? "border-r" : "lg:border-r"} lg:last:border-r-0 ${
-                  item.accentBg
+                className={`px-4 py-4 sm:px-8 sm:py-6 border-[#131314]/10 dark:border-white/10 ${idx < 2 ? "border-b lg:border-b-0" : ""
+                  } ${idx % 2 === 0 ? "border-r" : "lg:border-r"} lg:last:border-r-0 ${item.accentBg
                     ? isLight
                       ? "bg-gradient-to-br from-[#e22b35]/[0.08] via-[#e22b35]/[0.04] to-transparent"
                       : "bg-gradient-to-br from-[#2a090d]/85 via-[#170609]/90 to-[#080406]"
                     : ""
-                }`}
+                  }`}
               >
                 <span className="block font-mono text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#6B7280] dark:text-white/50">
                   {item.label}
@@ -1396,7 +1389,7 @@ export default function TokenizationPage() {
       <ReadyToBuildSection
         headingTop="Ready to Tokenize"
         headingBottom="Real Estate on MST?"
-        description="Our team will walk you through exactly how MST's protocols — SARAL, WASMify, Klethesia, and FortunaX — deliver fractional property ownership and automated rental distribution."
+        description="Our team will walk you through exactly how MST's protocols SARAL, WASMify, Klethesia, and FortunaX deliver fractional property ownership and automated rental distribution."
         primaryCta={{ label: "Contact Our Experts", href: "/contact" }}
         secondaryCta={null}
         ariaLabel="Ready to tokenize real estate on MST"

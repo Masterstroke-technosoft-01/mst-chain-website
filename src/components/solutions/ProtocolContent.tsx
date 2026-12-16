@@ -19,9 +19,9 @@ const PROTOCOLS: ProtocolSpec[] = [
     id: "saral",
     num: "01",
     name: "SARAL Protocol",
-    subtitle: "Simplifying Web3 Access with Non-Custodial Key Infrastructure",
+    subtitle: "Simplifying Web3 Access with Non Custodial Key Infrastructure",
     description:
-      "SARAL Protocol is a simplified SDK and Web Protocol designed for fast and rich user onboarding on-chain. It enables users to access blockchain applications using mobile numbers and Single Sign-On (SSO) providers such as Google, Facebook, and Twitter, reducing onboarding friction for Web3 applications.",
+      "SARAL Protocol is a simplified SDK and Web Protocol designed for fast and rich user onboarding on chain. It enables users to access blockchain applications using mobile numbers and Single Sign On (SSO) providers such as Google, Facebook, and Twitter, reducing onboarding friction for Web3 applications.",
     icon: KeyRound,
   },
   {
@@ -29,7 +29,7 @@ const PROTOCOLS: ProtocolSpec[] = [
     num: "02",
     name: "WASMify",
     subtitle:
-      "Securely Connecting Blockchains to the Real World with ZK-Powered Trust",
+      "Securely Connecting Blockchains to the Real World with ZK Powered Trust",
     description:
       "WASMify is a protocol designed to bridge Web2 and Web3 logical processing while securing execution through blockchain transparency and finality. It enables applications to combine traditional system logic with decentralized verification for reliable and transparent operations.",
     icon: Cpu,
@@ -40,7 +40,7 @@ const PROTOCOLS: ProtocolSpec[] = [
     name: "FortunX",
     subtitle: "Commit. Reveal. Trust.",
     description:
-      "FortunX is a decentralized randomness protocol that leverages cryptographic commit-reveal mechanisms to generate secure, tamper-resistant outcomes. By ensuring that values are committed before they are revealed, FortunX prevents participants and operators from influencing results, enabling transparent, verifiable, and trustworthy randomness for blockchain games, lotteries, raffles, and other applications powered by chance.",
+      "FortunX is a decentralized randomness protocol that leverages cryptographic commit reveal mechanisms to generate secure, tamper resistant outcomes. By ensuring that values are committed before they are revealed, FortunX prevents participants and operators from influencing results, enabling transparent, verifiable, and trustworthy randomness for blockchain games, lotteries, raffles, and other applications powered by chance.",
     icon: Sparkles,
   },
 ];

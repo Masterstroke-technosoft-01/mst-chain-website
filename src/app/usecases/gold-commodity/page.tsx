@@ -24,36 +24,36 @@ const CORE_PILLARS = [
     id: "backing",
     no: "01",
     title: "Real Commodity Backing",
-    body: "Every token is backed by a verified physical commodity reserve. On-chain records provide full transparency into total issuance, reserves, and every movement.",
+    body: "Every token is backed by a verified physical commodity reserve. On chain records provide full transparency into total issuance, reserves, and every movement.",
   },
   {
     id: "fractional",
     no: "02",
     title: "Fractional Ownership for Everyone",
-    body: "Buy as little or as much as you want. Tokenization removes minimum investment barriers — anyone can own a fraction of a commodity asset.",
+    body: "Buy as little or as much as you want. Tokenization removes minimum investment barriers anyone can own a fraction of a commodity asset.",
   },
   {
     id: "settlement",
     no: "03",
     title: "Instant Transfer and Settlement",
-    body: "Transfer commodity-backed tokens to anyone, anywhere, in seconds. No dealers, no shipping, no storage arrangements — just fast, transparent digital movement.",
+    body: "Transfer commodity backed tokens to anyone, anywhere, in seconds. No dealers, no shipping, no storage arrangements just fast, transparent digital movement.",
   },
 ];
 
 const CREATOR_FLOW = [
   "A verified custodian establishes and audits a physical commodity reserve.",
-  "Equivalent digital tokens are issued on MST blockchain — one token per defined unit of commodity.",
-  "Token issuance and reserve details are permanently recorded on-chain for public auditability.",
+  "Equivalent digital tokens are issued on MST blockchain one token per defined unit of commodity.",
+  "Token issuance and reserve details are permanently recorded on chain for public auditability.",
   "Users buy, hold, and transfer tokens through a simple digital wallet interface.",
-  "Redemption requests are processed against the physical reserve with on-chain confirmation.",
+  "Redemption requests are processed against the physical reserve with on chain confirmation.",
 ];
 
 const VERIFIER_FLOW = [
   "User purchases commodity tokens through the platform in any quantity.",
   "Tokens appear in their digital wallet immediately with reserve backing confirmation.",
   "User can transfer tokens to any other wallet instantly at any time.",
-  "User views on-chain reserve audit records to verify their tokens are fully backed.",
-  "Redemption request submitted on-chain — physical commodity dispatched from verified reserve.",
+  "User views on chain reserve audit records to verify their tokens are fully backed.",
+  "Redemption request submitted on chain physical commodity dispatched from verified reserve.",
 ];
 
 /* ------------------------------------------------------------------ */
@@ -335,7 +335,7 @@ function CommodityIntroSection({ isLight }: { isLight: boolean }) {
               </h2>
               <p className="mt-4 text-[14.5px] sm:text-[16px] leading-[1.68] text-white/85">
                 Commodity tokenization simply means representing a real physical
-                asset — like gold, silver, or oil — as digital tokens on the
+                asset like gold, silver, or oil as digital tokens on the
                 blockchain. Each token represents a verified amount of the
                 underlying commodity held in a secure physical reserve. You can
                 own, transfer, or use these tokens exactly like cash in a
@@ -500,7 +500,7 @@ function ProblemAndSolutionSection() {
                 a premium, arranging secure storage, and accepting that selling
                 it will be slow and involve further fees. Most commodity markets
                 are built for institutional investors with large capital. For
-                everyday people, accessing the value-preserving properties of
+                everyday people, accessing the value preserving properties of
                 gold and other commodities is either impractical or entirely
                 impossible.
               </p>
@@ -573,11 +573,11 @@ function ProblemAndSolutionSection() {
               <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.68] text-white/85">
                 On MST Blockchain, a verified custodian holds the physical
                 commodity in a secure, auditable reserve. Equivalent digital
-                tokens are issued on-chain — each one representing a real,
+                tokens are issued on chain each one representing a real,
                 redeemable amount of the commodity. Users can buy, hold,
                 transfer, or redeem tokens through a simple digital interface.
                 Every token issuance, reserve audit, and transfer is permanently
-                recorded on the blockchain — giving users the same transparency
+                recorded on the blockchain giving users the same transparency
                 they would have if they could see inside the vault themselves.
               </p>
             </div>
@@ -595,7 +595,7 @@ function ProblemAndSolutionSection() {
 function ProofsOfConceptSection() {
   return (
     <ProofOfConceptFlow
-      subtitle="Real-world examples showing how this use case works in practice across different industries and regions."
+      subtitle="Real world examples showing how this use case works in practice across different industries and regions."
       ctaLabel="Book a Demo"
       ctaHref="/contact"
       tiles={[
@@ -614,12 +614,12 @@ function ProofsOfConceptSection() {
         {
           no: "02",
           title: "Commodity-Backed Collateral",
-          body: "Commodity tokens used as collateral in DeFi applications — unlocking financial utility from physical asset holdings.",
+          body: "Commodity tokens used as collateral in DeFi applications unlocking financial utility from physical asset holdings.",
         },
         {
           no: "03",
           title: "Cross-Border Commodity Trading",
-          body: "Commodity tokens transferred instantly across borders — eliminating the friction of international physical commodity markets.",
+          body: "Commodity tokens transferred instantly across borders eliminating the friction of international physical commodity markets.",
         },
       ]}
     />

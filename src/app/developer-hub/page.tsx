@@ -469,8 +469,8 @@ function ConnectDeployCallSection() {
                     setCopied(false);
                   }}
                   className={`relative px-4 sm:px-5 py-3 font-mono text-[11.5px] sm:text-[12px] transition-colors cursor-pointer ${isActive
-                      ? "text-white font-semibold border-b-2 border-[#e22b35]"
-                      : "text-white/45 hover:text-white/75"
+                    ? "text-white font-semibold border-b-2 border-[#e22b35]"
+                    : "text-white/45 hover:text-white/75"
                     }`}
                 >
                   <span className="text-[#e22b35] mr-1.5">{tab.num}</span>
@@ -543,7 +543,7 @@ const TOOLKIT_CARDS: ToolkitCard[] = [
     id: "python-sdk",
     icon: "python",
     title: "Python SDK",
-    text: "pip install mst-sdk-python",
+    text: "pip install mst sdk python",
     mono: true,
     href: "https://pypi.org/project/mst-sdk-python/",
     external: true,
@@ -559,7 +559,7 @@ const TOOLKIT_CARDS: ToolkitCard[] = [
     id: "github",
     icon: "github",
     title: "GitHub",
-    text: "Whitepaper, snapshots and open-source tooling.",
+    text: "Whitepaper, snapshots and open source tooling.",
     href: "https://github.com/mst-chain/mst-blockchain",
     external: true,
   },
@@ -583,7 +583,7 @@ const TOOLKIT_CARDS: ToolkitCard[] = [
     id: "apis",
     icon: "api",
     title: "APIs",
-    text: "Standard Ethereum JSON-RPC plus the MST Scan REST API.",
+    text: "Standard Ethereum JSON RPC plus the MST Scan REST API.",
     href: "https://mstscan.com/api-docs",
     external: true,
   },
@@ -702,8 +702,8 @@ function CardBody({
         <span className="flex items-center gap-2">
           <span
             className={`h-2 w-2 rounded-full ${active
-                ? "bg-[#e22b35] shadow-[0_0_8px_rgba(226,43,53,0.8)]"
-                : "bg-[#131314]/20 dark:bg-white/25"
+              ? "bg-[#e22b35] shadow-[0_0_8px_rgba(226,43,53,0.8)]"
+              : "bg-[#131314]/20 dark:bg-white/25"
               }`}
           />
           {pad(index + 1)} / {pad(total)}
@@ -897,150 +897,150 @@ function EverythingToBuildSection() {
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1500px] px-4">
-        <h2
-          className="text-center text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-[#131314] dark:text-white"
-          style={{ fontFamily: DISPLAY_FONT }}
-        >
-          Everything you need to build.
-        </h2>
-
-        {/* Coverflow stage */}
-        <div ref={outerRef} className="mt-8 w-full sm:mt-10">
-          <div
-            className="relative w-full outline-none"
-            style={{ height: CARD_H * scale + 20 }}
-            tabIndex={0}
-            role="group"
-            aria-roledescription="carousel"
-            aria-label="Developer resources"
-            onKeyDown={onKeyDown}
-            onPointerDown={onPointerDown}
-            onPointerUp={onPointerUp}
+          <h2
+            className="text-center text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-[#131314] dark:text-white"
+            style={{ fontFamily: DISPLAY_FONT }}
           >
+            Everything you need to build.
+          </h2>
+
+          {/* Coverflow stage */}
+          <div ref={outerRef} className="mt-8 w-full sm:mt-10">
             <div
-              className="absolute left-0 top-0 w-full"
-              style={{
-                height: CARD_H,
-                transform: `scale(${scale})`,
-                transformOrigin: "top center",
-                perspective: "1400px",
-              }}
+              className="relative w-full outline-none"
+              style={{ height: CARD_H * scale + 20 }}
+              tabIndex={0}
+              role="group"
+              aria-roledescription="carousel"
+              aria-label="Developer resources"
+              onKeyDown={onKeyDown}
+              onPointerDown={onPointerDown}
+              onPointerUp={onPointerUp}
             >
-              {TOOLKIT_CARDS.map((card, i) => {
-                let d = (i - current) % total;
-                if (d > total / 2) d -= total;
-                if (d < -total / 2) d += total;
-
-                const abs = Math.abs(d);
-                const isActive = d === 0;
-                const hidden = abs > 3;
-                const tilt = d === 0 ? 0 : d < 0 ? 14 : -14;
-                const cardScale = isActive ? 1.03 : 1 - abs * 0.05;
-
-                const style: React.CSSProperties = {
-                  width: CARD_W,
+              <div
+                className="absolute left-0 top-0 w-full"
+                style={{
                   height: CARD_H,
-                  left: "50%",
-                  marginLeft: -CARD_W / 2,
-                  transform: `translateX(${d * CARD_STEP}px) rotateY(${tilt}deg) scale(${cardScale})`,
-                  opacity: hidden ? 0 : OPACITY_BY_DISTANCE[abs],
-                  zIndex: 10 - abs,
-                  pointerEvents: hidden ? "none" : "auto",
-                  transition: hidden
-                    ? "opacity 0.2s ease"
-                    : "transform 0.7s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.5s ease",
-                };
+                  transform: `scale(${scale})`,
+                  transformOrigin: "top center",
+                  perspective: "1400px",
+                }}
+              >
+                {TOOLKIT_CARDS.map((card, i) => {
+                  let d = (i - current) % total;
+                  if (d > total / 2) d -= total;
+                  if (d < -total / 2) d += total;
 
-                const shell = `absolute top-0 block overflow-hidden rounded-[24px] border bg-white dark:bg-[#0d0e13] text-left ${isActive
+                  const abs = Math.abs(d);
+                  const isActive = d === 0;
+                  const hidden = abs > 3;
+                  const tilt = d === 0 ? 0 : d < 0 ? 14 : -14;
+                  const cardScale = isActive ? 1.03 : 1 - abs * 0.05;
+
+                  const style: React.CSSProperties = {
+                    width: CARD_W,
+                    height: CARD_H,
+                    left: "50%",
+                    marginLeft: -CARD_W / 2,
+                    transform: `translateX(${d * CARD_STEP}px) rotateY(${tilt}deg) scale(${cardScale})`,
+                    opacity: hidden ? 0 : OPACITY_BY_DISTANCE[abs],
+                    zIndex: 10 - abs,
+                    pointerEvents: hidden ? "none" : "auto",
+                    transition: hidden
+                      ? "opacity 0.2s ease"
+                      : "transform 0.7s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.5s ease",
+                  };
+
+                  const shell = `absolute top-0 block overflow-hidden rounded-[24px] border bg-white dark:bg-[#0d0e13] text-left ${isActive
                     ? "border-[#e22b35] shadow-[0_0_0_1px_rgba(226,43,53,0.28),0_28px_70px_rgba(226,43,53,0.18)]"
                     : "border-[#131314]/12 dark:border-white/10 shadow-[0_12px_32px_rgba(15,23,42,0.06)] dark:shadow-none"
-                  }`;
+                    }`;
 
-                const body = (
-                  <CardBody
-                    card={card}
-                    index={i}
-                    total={total}
-                    active={isActive}
-                  />
-                );
+                  const body = (
+                    <CardBody
+                      card={card}
+                      index={i}
+                      total={total}
+                      active={isActive}
+                    />
+                  );
 
-                if (isActive) {
+                  if (isActive) {
+                    return (
+                      <a
+                        key={card.id}
+                        href={card.href}
+                        {...(card.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className={`${shell} cursor-pointer`}
+                        style={style}
+                        aria-label={`Open ${card.title}`}
+                        onClickCapture={(e) => {
+                          if (dragRef.current?.moved) e.preventDefault();
+                        }}
+                      >
+                        {body}
+                      </a>
+                    );
+                  }
+
                   return (
-                    <a
+                    <button
                       key={card.id}
-                      href={card.href}
-                      {...(card.external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
+                      type="button"
                       className={`${shell} cursor-pointer`}
                       style={style}
-                      aria-label={`Open ${card.title}`}
-                      onClickCapture={(e) => {
-                        if (dragRef.current?.moved) e.preventDefault();
+                      aria-label={`Focus ${card.title}`}
+                      tabIndex={hidden ? -1 : 0}
+                      onClick={() => {
+                        if (!dragRef.current?.moved) go(i);
                       }}
                     >
                       {body}
-                    </a>
+                    </button>
                   );
-                }
-
-                return (
-                  <button
-                    key={card.id}
-                    type="button"
-                    className={`${shell} cursor-pointer`}
-                    style={style}
-                    aria-label={`Focus ${card.title}`}
-                    tabIndex={hidden ? -1 : 0}
-                    onClick={() => {
-                      if (!dragRef.current?.moved) go(i);
-                    }}
-                  >
-                    {body}
-                  </button>
-                );
-              })}
+                })}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Controls */}
-        <div className="mt-7 flex items-center justify-center gap-3 sm:mt-9 sm:gap-5">
-          <button
-            type="button"
-            onClick={() => go(current - 1)}
-            className="inline-flex h-[40px] shrink-0 items-center gap-2 rounded-full border border-[#131314]/18 dark:border-white/20 bg-white dark:bg-[#07080b] px-3.5 sm:gap-3 sm:px-5 font-mono text-[12.5px] font-bold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] cursor-pointer"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" />
-            Previous
-          </button>
+          {/* Controls */}
+          <div className="mt-7 flex items-center justify-center gap-3 sm:mt-9 sm:gap-5">
+            <button
+              type="button"
+              onClick={() => go(current - 1)}
+              className="inline-flex h-[40px] shrink-0 items-center gap-2 rounded-full border border-[#131314]/18 dark:border-white/20 bg-white dark:bg-[#07080b] px-3.5 sm:gap-3 sm:px-5 font-mono text-[12.5px] font-bold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] cursor-pointer"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              Previous
+            </button>
 
-          <div className="flex min-w-0 items-center gap-[5px] sm:gap-[7px]" aria-hidden="true">
-            {TOOLKIT_CARDS.map((card, i) => (
-              <button
-                key={card.id}
-                type="button"
-                tabIndex={-1}
-                onClick={() => go(i)}
-                className={`h-[6px] cursor-pointer rounded-full transition-all duration-500 ${i === current
+            <div className="flex min-w-0 items-center gap-[5px] sm:gap-[7px]" aria-hidden="true">
+              {TOOLKIT_CARDS.map((card, i) => (
+                <button
+                  key={card.id}
+                  type="button"
+                  tabIndex={-1}
+                  onClick={() => go(i)}
+                  className={`h-[6px] cursor-pointer rounded-full transition-all duration-500 ${i === current
                     ? "w-6 bg-[#e22b35] shadow-[0_0_10px_rgba(226,43,53,0.7)]"
                     : "w-[6px] bg-[#131314]/25 dark:bg-white/30 hover:bg-[#131314]/50 dark:hover:bg-white/55"
-                  }`}
-              />
-            ))}
-          </div>
+                    }`}
+                />
+              ))}
+            </div>
 
-          <button
-            type="button"
-            onClick={() => go(current + 1)}
-            className="inline-flex h-[40px] shrink-0 items-center gap-2 rounded-full border border-[#131314]/18 dark:border-white/20 bg-white dark:bg-[#07080b] px-3.5 sm:gap-3 sm:px-5 font-mono text-[12.5px] font-bold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] cursor-pointer"
-          >
-            Next
-            <ChevronRight className="h-3.5 w-3.5" />
-          </button>
+            <button
+              type="button"
+              onClick={() => go(current + 1)}
+              className="inline-flex h-[40px] shrink-0 items-center gap-2 rounded-full border border-[#131314]/18 dark:border-white/20 bg-white dark:bg-[#07080b] px-3.5 sm:gap-3 sm:px-5 font-mono text-[12.5px] font-bold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] cursor-pointer"
+            >
+              Next
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
-      </div>
       </div>
     </section>
   );
@@ -1377,14 +1377,14 @@ const LEARN_CARDS = [
   {
     tag: "TEMPLATE",
     title: "Launch a token",
-    description: "Use the Vibe Kit token template to issue an ERC-20.",
+    description: "Use the Vibe Kit token template to issue an ERC 20.",
     cta: "Open template",
     href: "https://docs.mstblockchain.com/",
   },
   {
     tag: "TEMPLATE",
-    title: "Tokenise a real-world asset",
-    description: "Start from the RWA template in create-mst-app.",
+    title: "Tokenise a real world asset",
+    description: "Start from the RWA template in create mst app.",
     cta: "Open template",
     href: "https://docs.mstblockchain.com/",
   },
@@ -1620,7 +1620,7 @@ export default function DeveloperHubPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5">
               <div className="flex items-center gap-2.5 text-[11px] sm:text-[12px] font-mono">
                 <GitBranch className="h-3.5 w-3.5 text-[#e22b35]" />
-                <span className="text-[#6B7280] dark:text-white/55">mst-chain</span>
+                <span className="text-[#6B7280] dark:text-white/55">mst chain</span>
                 <span className="text-[#9CA3AF] dark:text-white/30">/</span>
                 <span className="font-semibold text-[#131314] dark:text-white">mst-blockchain</span>
                 <span className="rounded-full border border-[#131314]/12 dark:border-white/12 bg-[#131314]/[0.04] dark:bg-white/[0.03] px-2 py-0.5 text-[9px] uppercase tracking-[0.08em] text-[#4B5563] dark:text-white/55">

@@ -30,29 +30,29 @@ const CORE_PILLARS = [
     id: "agreement",
     no: "02",
     title: "Transparent Agreement on Chain",
-    body: "The project scope, milestone definitions, and payment terms are all recorded on-chain at the start. No he-said-she-said — the blockchain has the original agreement.",
+    body: "The project scope, milestone definitions, and payment terms are all recorded on chain at the start. No he said she said the blockchain has the original agreement.",
   },
   {
     id: "release",
     no: "03",
     title: "Automatic Payment Release",
-    body: "When a milestone is approved, the corresponding payment releases automatically — no chasing invoices, no waiting for bank transfers, no platform delays.",
+    body: "When a milestone is approved, the corresponding payment releases automatically no chasing invoices, no waiting for bank transfers, no platform delays.",
   },
 ];
 
 const CREATOR_FLOW = [
   "Client creates a project agreement with milestones, deliverables, and payment amounts for each stage",
-  "Total payment is locked in smart contract escrow — freelancer sees the funds are secured",
+  "Total payment is locked in smart contract escrow freelancer sees the funds are secured",
   "Freelancer completes the first milestone and submits work through the platform",
-  "Client reviews and approves the milestone — smart contract automatically releases that milestone's payment",
-  "Process repeats for each milestone until project is complete — full record on-chain throughout",
+  "Client reviews and approves the milestone smart contract automatically releases that milestone's payment",
+  "Process repeats for each milestone until project is complete full record on-chain throughout",
 ];
 
 const VERIFIER_FLOW = [
   "Freelancer sees an available project with transparent terms and locked escrow confirmed",
-  "They accept the agreement — terms are recorded on-chain and both parties are bound",
+  "They accept the agreement terms are recorded on chain and both parties are bound",
   "They complete the first milestone and submit their work for client review",
-  "Client approves — payment for that milestone releases to the freelancer's wallet automatically",
+  "Client approves payment for that milestone releases to the freelancer's wallet automatically",
   "Freelancer can see the complete payment history and outstanding milestone schedule at any time",
 ];
 
@@ -253,16 +253,14 @@ function FreelanceHeroSection({ isLight }: { isLight: boolean }) {
             {OUTCOME_METRICS.map((item) => (
               <div
                 key={item.label}
-                className={`px-4 sm:px-7 py-5 sm:py-6 text-center ${
-                  item.accent ? "bg-[#e22b35]/5 dark:bg-[#e22b35]/10" : ""
-                }`}
+                className={`px-4 sm:px-7 py-5 sm:py-6 text-center ${item.accent ? "bg-[#e22b35]/5 dark:bg-[#e22b35]/10" : ""
+                  }`}
               >
                 <div
-                  className={`text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-none tracking-[-0.02em] ${
-                    item.accent
-                      ? "text-[#e22b35]"
-                      : "text-[#131314] dark:text-white"
-                  }`}
+                  className={`text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-none tracking-[-0.02em] ${item.accent
+                    ? "text-[#e22b35]"
+                    : "text-[#131314] dark:text-white"
+                    }`}
                   style={{ fontFamily: DISPLAY_FONT }}
                 >
                   {item.value}
@@ -356,35 +354,32 @@ function MarketplaceIntroSection({ isLight }: { isLight: boolean }) {
                 key={pillar.no}
                 onMouseEnter={() => setHoveredPillar(idx)}
                 onMouseLeave={() => setHoveredPillar(null)}
-                className={`relative overflow-hidden rounded-[18px] border transition-all duration-300 flex flex-col justify-between ${
-                  active
-                    ? "border-[#e22b35] text-white shadow-[0_18px_42px_rgba(226,43,53,0.16)] dark:shadow-none -translate-y-0.5"
-                    : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] text-[#131314] dark:text-white"
-                }`}
+                className={`relative overflow-hidden rounded-[18px] border transition-all duration-300 flex flex-col justify-between ${active
+                  ? "border-[#e22b35] text-white shadow-[0_18px_42px_rgba(226,43,53,0.16)] dark:shadow-none -translate-y-0.5"
+                  : "border-[#131314]/12 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b] text-[#131314] dark:text-white"
+                  }`}
                 style={
                   active
                     ? {
-                        background:
-                          "linear-gradient(150deg, #1b0509 0%, #3d0711 54%, #7d081e 100%)",
-                      }
+                      background:
+                        "linear-gradient(150deg, #1b0509 0%, #3d0711 54%, #7d081e 100%)",
+                    }
                     : undefined
                 }
               >
                 {/* Left Vertical Accent Bar */}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 top-0 bottom-0 w-[3px] transition-colors duration-300 ${
-                    active ? "bg-white" : "bg-[#e22b35]"
-                  }`}
+                  className={`absolute left-0 top-0 bottom-0 w-[3px] transition-colors duration-300 ${active ? "bg-white" : "bg-[#e22b35]"
+                    }`}
                 />
 
                 <div className="p-7 pl-8 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3 pb-5 border-b border-current/10">
                       <span
-                        className={`text-[30px] font-black leading-none tracking-[-0.04em] ${
-                          active ? "text-white" : "text-[#e22b35]"
-                        }`}
+                        className={`text-[30px] font-black leading-none tracking-[-0.04em] ${active ? "text-white" : "text-[#e22b35]"
+                          }`}
                         style={{ fontFamily: DISPLAY_FONT }}
                       >
                         {pillar.no}
@@ -393,20 +388,18 @@ function MarketplaceIntroSection({ isLight }: { isLight: boolean }) {
                     </div>
 
                     <h3
-                      className={`mt-6 text-[21px] font-bold leading-[1.2] tracking-[-0.015em] ${
-                        active ? "text-white" : "text-[#131314] dark:text-white"
-                      }`}
+                      className={`mt-6 text-[21px] font-bold leading-[1.2] tracking-[-0.015em] ${active ? "text-white" : "text-[#131314] dark:text-white"
+                        }`}
                       style={{ fontFamily: DISPLAY_FONT }}
                     >
                       {pillar.title}
                     </h3>
 
                     <p
-                      className={`mt-3 text-[14.5px] leading-[1.68] ${
-                        active
-                          ? "text-white/85"
-                          : "text-[#4B5563] dark:text-white/65"
-                      }`}
+                      className={`mt-3 text-[14.5px] leading-[1.68] ${active
+                        ? "text-white/85"
+                        : "text-[#4B5563] dark:text-white/65"
+                        }`}
                     >
                       {pillar.body}
                     </p>
@@ -414,14 +407,12 @@ function MarketplaceIntroSection({ isLight }: { isLight: boolean }) {
 
                   <div className="mt-7 flex items-center justify-between pt-4 border-t border-current/10">
                     <span
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        active ? "w-14 bg-white" : "w-6 bg-[#e22b35]/40"
-                      }`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${active ? "w-14 bg-white" : "w-6 bg-[#e22b35]/40"
+                        }`}
                     />
                     <span
-                      className={`h-2 w-2 rounded-full ${
-                        active ? "bg-[#ff8a93]" : "bg-[#e22b35]"
-                      }`}
+                      className={`h-2 w-2 rounded-full ${active ? "bg-[#ff8a93]" : "bg-[#e22b35]"
+                        }`}
                     />
                   </div>
                 </div>
@@ -503,17 +494,17 @@ function ProblemAndSolutionSection() {
                 className="mt-6 text-[clamp(1.6rem,2.5vw,2.25rem)] font-black uppercase leading-[1.06] tracking-[-0.02em] text-[#131314] dark:text-white"
                 style={{ fontFamily: DISPLAY_FONT }}
               >
-                The Problem: Freelancers Often Do Not Get Paid — and Clients
+                The Problem: Freelancers Often Do Not Get Paid and Clients
                 Often Get Burned Too
               </h2>
 
               <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-[1.68] text-[#4B5563] dark:text-white/65">
-                The global freelance economy is enormous — but it runs on
+                The global freelance economy is enormous but it runs on
                 informal trust that frequently breaks down. Freelancers complete
                 work and wait weeks for payment. Clients pay upfront and receive
                 work that does not match what was agreed. Disputes spiral with
                 no fair resolution mechanism. Existing platforms charge high fees
-                to provide basic trust infrastructure — and still do not
+                to provide basic trust infrastructure and still do not
                 guarantee outcomes.
               </p>
             </div>
@@ -622,9 +613,9 @@ function ProblemAndSolutionSection() {
                 defined milestones and payment amounts for each. The total
                 payment is locked into a smart contract escrow. As the
                 freelancer completes each milestone and the client confirms it,
-                the corresponding payment is automatically released — no delay,
+                the corresponding payment is automatically released no delay,
                 no argument, no invoice. If a dispute arises, the transparent
-                on-chain record of exactly what was agreed and what was
+                on chain record of exactly what was agreed and what was
                 delivered provides a clear basis for fair resolution.
               </p>
             </div>
@@ -642,7 +633,7 @@ function ProblemAndSolutionSection() {
 function ProofsOfConceptSection() {
   return (
     <ProofOfConceptFlow
-      subtitle="Real-world examples showing how this use case works in practice across different industries and regions."
+      subtitle="Real world examples showing how this use case works in practice across different industries and regions."
       ctaLabel="Book a Demo"
       ctaHref="/contact"
       tiles={[
@@ -656,7 +647,7 @@ function ProofsOfConceptSection() {
         {
           no: "01",
           title: "Global Software Development",
-          body: "International client-developer projects with milestone-based smart contract escrow — automatic payment on delivery confirmation.",
+          body: "International client developer projects with milestone based smart contract escrow automatic payment on delivery confirmation.",
         },
         {
           no: "02",
@@ -666,7 +657,7 @@ function ProofsOfConceptSection() {
         {
           no: "03",
           title: "Consulting & Professional Services",
-          body: "Phased consulting engagements with on-chain agreements, milestone tracking, and automatic fee release at each stage.",
+          body: "Phased consulting engagements with on chain agreements, milestone tracking, and automatic fee release at each stage.",
         },
       ]}
     />
@@ -757,28 +748,25 @@ function StepByStepFlowsSection() {
               >
                 {/* Left Lane: Creator / Issuer Step */}
                 <div
-                  className={`lg:col-span-5 relative overflow-hidden rounded-[16px] border p-5 sm:p-6 transition-all duration-250 flex items-center gap-4 ${
-                    active
-                      ? "border-[#e22b35] bg-white dark:bg-[#0f1219] shadow-[0_12px_32px_rgba(226,43,53,0.12)] dark:shadow-none"
-                      : "border-[#131314]/10 dark:border-white/10 bg-white dark:bg-[#0B0D12]"
-                  }`}
+                  className={`lg:col-span-5 relative overflow-hidden rounded-[16px] border p-5 sm:p-6 transition-all duration-250 flex items-center gap-4 ${active
+                    ? "border-[#e22b35] bg-white dark:bg-[#0f1219] shadow-[0_12px_32px_rgba(226,43,53,0.12)] dark:shadow-none"
+                    : "border-[#131314]/10 dark:border-white/10 bg-white dark:bg-[#0B0D12]"
+                    }`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 top-0 bottom-0 w-[3px] transition-colors duration-250 ${
-                      active ? "bg-[#e22b35]" : "bg-[#131314]/15 dark:bg-white/15"
-                    }`}
+                    className={`absolute left-0 top-0 bottom-0 w-[3px] transition-colors duration-250 ${active ? "bg-[#e22b35]" : "bg-[#131314]/15 dark:bg-white/15"
+                      }`}
                   />
                   <div className="pl-2 min-w-0 flex-1">
                     <div className="lg:hidden mb-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#6B7280] dark:text-white/50">
                       Creator / Issuer Flow · 0{i + 1}
                     </div>
                     <p
-                      className={`text-[14.5px] leading-relaxed transition-colors duration-200 ${
-                        active
-                          ? "font-medium text-[#131314] dark:text-white"
-                          : "text-[#4B5563] dark:text-white/70"
-                      }`}
+                      className={`text-[14.5px] leading-relaxed transition-colors duration-200 ${active
+                        ? "font-medium text-[#131314] dark:text-white"
+                        : "text-[#4B5563] dark:text-white/70"
+                        }`}
                     >
                       {creatorStep}
                     </p>
@@ -789,22 +777,19 @@ function StepByStepFlowsSection() {
                 <div className="hidden lg:flex lg:col-span-1 items-center justify-center relative">
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 right-1/2 h-px transition-colors duration-250 ${
-                      active ? "bg-[#e22b35]" : "bg-[#131314]/15 dark:bg-white/15"
-                    }`}
+                    className={`absolute left-0 right-1/2 h-px transition-colors duration-250 ${active ? "bg-[#e22b35]" : "bg-[#131314]/15 dark:bg-white/15"
+                      }`}
                   />
                   <span
                     aria-hidden="true"
-                    className={`absolute left-1/2 right-0 h-px transition-colors duration-250 ${
-                      active ? "bg-[#e22b35]" : "bg-[#131314]/15 dark:bg-white/15"
-                    }`}
+                    className={`absolute left-1/2 right-0 h-px transition-colors duration-250 ${active ? "bg-[#e22b35]" : "bg-[#131314]/15 dark:bg-white/15"
+                      }`}
                   />
                   <span
-                    className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-[10px] border font-mono text-[11.5px] font-bold transition-all duration-250 ${
-                      active
-                        ? "border-[#e22b35] bg-[#e22b35] text-white scale-105 shadow-[0_0_20px_rgba(226,43,53,0.45)]"
-                        : "border-[#131314]/15 dark:border-white/15 bg-[#EFEFEE] dark:bg-[#07080b] text-[#131314] dark:text-white"
-                    }`}
+                    className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-[10px] border font-mono text-[11.5px] font-bold transition-all duration-250 ${active
+                      ? "border-[#e22b35] bg-[#e22b35] text-white scale-105 shadow-[0_0_20px_rgba(226,43,53,0.45)]"
+                      : "border-[#131314]/15 dark:border-white/15 bg-[#EFEFEE] dark:bg-[#07080b] text-[#131314] dark:text-white"
+                      }`}
                   >
                     0{i + 1}
                   </span>
@@ -812,40 +797,36 @@ function StepByStepFlowsSection() {
 
                 {/* Right Lane: User / Verifier Step */}
                 <div
-                  className={`lg:col-span-5 relative overflow-hidden rounded-[16px] border p-5 sm:p-6 transition-all duration-250 flex items-center gap-4 ${
-                    active
-                      ? "border-[#e22b35] text-white shadow-[0_14px_36px_rgba(226,43,53,0.18)] dark:shadow-none"
-                      : "border-[#131314]/10 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b]"
-                  }`}
+                  className={`lg:col-span-5 relative overflow-hidden rounded-[16px] border p-5 sm:p-6 transition-all duration-250 flex items-center gap-4 ${active
+                    ? "border-[#e22b35] text-white shadow-[0_14px_36px_rgba(226,43,53,0.18)] dark:shadow-none"
+                    : "border-[#131314]/10 dark:border-white/10 bg-[#F8F9FA] dark:bg-[#07080b]"
+                    }`}
                   style={
                     active
                       ? {
-                          background:
-                            "linear-gradient(148deg, #1b0509 0%, #3d0711 54%, #7d081e 100%)",
-                        }
+                        background:
+                          "linear-gradient(148deg, #1b0509 0%, #3d0711 54%, #7d081e 100%)",
+                      }
                       : undefined
                   }
                 >
                   <span
                     aria-hidden="true"
-                    className={`hidden lg:block absolute right-0 top-0 bottom-0 w-[3px] transition-colors duration-250 ${
-                      active ? "bg-white" : "bg-[#e22b35]/35"
-                    }`}
+                    className={`hidden lg:block absolute right-0 top-0 bottom-0 w-[3px] transition-colors duration-250 ${active ? "bg-white" : "bg-[#e22b35]/35"
+                      }`}
                   />
                   <div className="pr-2 min-w-0 flex-1">
                     <div
-                      className={`lg:hidden mb-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] ${
-                        active ? "text-[#ff9aa2]" : "text-[#e22b35]"
-                      }`}
+                      className={`lg:hidden mb-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] ${active ? "text-[#ff9aa2]" : "text-[#e22b35]"
+                        }`}
                     >
                       User / Verifier Flow · 0{i + 1}
                     </div>
                     <p
-                      className={`text-[14.5px] leading-relaxed transition-colors duration-200 ${
-                        active
-                          ? "font-medium text-white"
-                          : "text-[#4B5563] dark:text-white/70"
-                      }`}
+                      className={`text-[14.5px] leading-relaxed transition-colors duration-200 ${active
+                        ? "font-medium text-white"
+                        : "text-[#4B5563] dark:text-white/70"
+                        }`}
                     >
                       {verifierStep}
                     </p>
@@ -861,21 +842,17 @@ function StepByStepFlowsSection() {
           {OUTCOME_METRICS.map((m, i) => (
             <div
               key={m.label}
-              className={`flex flex-col-reverse gap-1.5 p-5 sm:p-6 ${
-                i % 2 === 1 ? "border-l" : ""
-              } ${i >= 2 ? "border-t lg:border-t-0" : ""} ${
-                i === 2 ? "lg:border-l" : ""
-              } border-[#131314]/10 dark:border-white/10 ${
-                m.accent ? "bg-[#e22b35]/[0.06]" : ""
-              }`}
+              className={`flex flex-col-reverse gap-1.5 p-5 sm:p-6 ${i % 2 === 1 ? "border-l" : ""
+                } ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""
+                } border-[#131314]/10 dark:border-white/10 ${m.accent ? "bg-[#e22b35]/[0.06]" : ""
+                }`}
             >
               <dt className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#6B7280] dark:text-white/50">
                 {m.label}
               </dt>
               <dd
-                className={`text-[24px] sm:text-[30px] font-black tracking-[-0.02em] ${
-                  m.accent ? "text-[#e22b35]" : "text-[#131314] dark:text-white"
-                }`}
+                className={`text-[24px] sm:text-[30px] font-black tracking-[-0.02em] ${m.accent ? "text-[#e22b35]" : "text-[#131314] dark:text-white"
+                  }`}
                 style={{ fontFamily: DISPLAY_FONT }}
               >
                 {m.value}

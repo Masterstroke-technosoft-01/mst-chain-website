@@ -53,7 +53,7 @@ export function EventTracks({
             Two Tracks. One Ecosystem.
           </h2>
           <p className="mt-3 text-[15px] leading-[1.6] text-[#4B5563] dark:text-[#9AA3A6]">
-            Explore flagship corporate summits and hands-on university editions across the
+            Explore flagship corporate summits and hands on university editions across the
             MST Blockchain network.
           </p>
         </div>
