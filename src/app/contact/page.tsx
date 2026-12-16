@@ -27,7 +27,7 @@ const TRACKS: TrackMeta[] = [
     label: "Chain",
     team: "Protocol & Infrastructure Team",
     placeholder:
-      "Message — share your use case, expected throughput, or validator/infrastructure requirements...",
+      "Message share your use case, expected throughput, or validator/infrastructure requirements...",
   },
   {
     id: "Product",
@@ -337,11 +337,10 @@ export default function ContactPage() {
                             className="inline-flex items-center gap-2.5 text-[14px] text-[#131314] dark:text-white cursor-pointer group"
                           >
                             <span
-                              className={`flex h-4 w-4 items-center justify-center rounded-full border transition-colors ${
-                                isSelected
+                              className={`flex h-4 w-4 items-center justify-center rounded-full border transition-colors ${isSelected
                                   ? "border-[#e22b35]"
                                   : "border-[#9CA3AF] dark:border-white/35 group-hover:border-[#131314] dark:group-hover:border-white"
-                              }`}
+                                }`}
                             >
                               {isSelected && (
                                 <span className="h-2 w-2 rounded-full bg-[#e22b35]" />

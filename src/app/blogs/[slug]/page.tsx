@@ -157,7 +157,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                   The full article is temporarily unavailable.
                 </p>
                 <p className="mt-1.5 text-[13.5px] text-[#6B7280] dark:text-[#9AA3A6]">
-                  Please refresh in a moment — the content is being loaded from our CMS.
+                  Please refresh in a moment the content is being loaded from our CMS.
                 </p>
               </div>
             )}

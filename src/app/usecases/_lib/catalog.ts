@@ -34,7 +34,7 @@ export const USE_CASES: UseCase[] = [
     shortLabel: "Payments",
     summary: "Fast, low-cost settlement",
     description:
-      "Tokenise real-world assets, accept payments and settle value on a fast, low-fee Layer-1.",
+      "Tokenise real world assets, accept payments and settle value on a fast, low fee Layer 1.",
     group: "finance",
     live: true,
   },
@@ -44,7 +44,7 @@ export const USE_CASES: UseCase[] = [
     shortLabel: "Tokenization",
     summary: "Fractional real-world assets",
     description:
-      "Real estate on MST blockchain — fractional, transparent, and permanently verifiable.",
+      "Real estate on MST blockchain fractional, transparent, and permanently verifiable.",
     group: "finance",
     live: true,
   },
@@ -54,7 +54,7 @@ export const USE_CASES: UseCase[] = [
     shortLabel: "Asset Exchange",
     summary: "Non-custodial instant trading",
     description:
-      "Trade on MST with confidence — non-custodial, instant settlement, and every transaction permanently verifiable.",
+      "Trade on MST with confidence  non-custodial, instant settlement, and every transaction permanently verifiable.",
     group: "finance",
     live: true,
   },
@@ -114,7 +114,7 @@ export const USE_CASES: UseCase[] = [
     shortLabel: "Loyalty",
     summary: "Cross-brand, customer-owned tokens",
     description:
-      "Loyalty tokens with real value. No expiry surprises. No locked-in redemptions.",
+      "Loyalty tokens with real value. No expiry surprises. No locked in redemptions.",
     group: "finance",
     live: true,
   },

@@ -41,7 +41,7 @@ export function NewsletterSection() {
               />
             </Link>
             <p className="mt-3 sm:mt-4 text-[13px] sm:text-[14px] leading-[1.6] text-[#4B5563] dark:text-[#9AA3A6]">
-              Enterprise Layer-1 for payments, tokenization, identity, and
+              Enterprise Layer 1 for payments, tokenization, identity, and
               real-world scale.
             </p>
           </div>

@@ -25,7 +25,7 @@ const TRACK_CARDS = [
     stage: "01 · PROTOTYPE",
     amount: "$1,000",
     description:
-      "Ideal for developers exploring new ideas, conducting experiments, or building early-stage prototypes on the MST Blockchain.",
+      "Ideal for developers exploring new ideas, conducting experiments, or building early stage prototypes on the MST Blockchain.",
     ctaLabel: "APPLY FOR INIT GRANT",
     image: "/images/section-developers.jpg",
     featured: false,
@@ -41,12 +41,12 @@ const TRACK_CARDS = [
     stage: "02 · TESTNET & AUDIT",
     amount: "$10,000",
     description:
-      "Designed for testnet-ready projects with functional prototypes and a comprehensive technical execution roadmap.",
+      "Designed for testnet ready projects with functional prototypes and a comprehensive technical execution roadmap.",
     ctaLabel: "APPLY FOR BUILD GRANT",
     image: "/images/section-architecture.jpg",
     featured: true,
     items: [
-      "Stable, production-quality testnet application",
+      "Stable, production quality testnet application",
       "Finalized system architecture documentation",
       "Security assessment report & fixes",
       "User pilot results and insights report",
@@ -57,7 +57,7 @@ const TRACK_CARDS = [
     stage: "03 · MAINNET & SCALE",
     amount: "$50,000",
     description:
-      "Targeting production-ready applications with established teams and infrastructure ready for global scaling.",
+      "Targeting production ready applications with established teams and infrastructure ready for global scaling.",
     ctaLabel: "APPLY FOR SCALE GRANT",
     image: "/images/resource-hub-burst.jpg",
     featured: false,

@@ -800,8 +800,8 @@ export function HeroSection() {
 
             <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-[#131314]/10 dark:border-white/10 max-w-[580px] mx-auto">
               <p className="text-[14px] sm:text-[16px] font-normal leading-[1.6] sm:leading-[1.65] text-[#4B5563] dark:text-[#E5E7EB]">
-                MST is the enterprise-ready blockchain for payments,
-                tokenization, identity, and real-world systems. EVM-compatible,
+                MST is the enterprise ready blockchain for payments,
+                tokenization, identity, and real world systems. EVM compatible,
                 fast, and affordable at any volume.
               </p>
             </div>

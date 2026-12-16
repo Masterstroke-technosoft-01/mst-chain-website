@@ -26,7 +26,7 @@ const ASSET_CARDS = [
     tag: "FRACTIONAL DEEDS",
     title: "Real estate.",
     backTitle: "Property, split into tokens.",
-    body: "Turn title deeds into compliant fractional tokens so owners can trade, collateralise and receive rental yield on-chain.",
+    body: "Turn title deeds into compliant fractional tokens so owners can trade, collateralise and receive rental yield on chain.",
     shape: "rosette",
   },
   {
@@ -34,7 +34,7 @@ const ASSET_CARDS = [
     tag: "CUSTODY PROOF",
     title: "Gold & commodities.",
     backTitle: "Physical bullion, backed 1:1 on MST.",
-    body: "Issue commodity-backed tokens tied to vaulted reserves with verifiable custody attestations and instant peer-to-peer settlement.",
+    body: "Issue commodity backed tokens tied to vaulted reserves with verifiable custody attestations and instant peer to peer settlement.",
     shape: "hexagon",
   },
   {
@@ -42,7 +42,7 @@ const ASSET_CARDS = [
     tag: "IMMUTABLE REGISTRY",
     title: "Land records.",
     backTitle: "Tamper-proof registries for land titles.",
-    body: "Eliminate duplicate-sale fraud with cryptographically signed deeds, municipal verification, and immutable transfer histories.",
+    body: "Eliminate duplicate sale fraud with cryptographically signed deeds, municipal verification, and immutable transfer histories.",
     shape: "squares",
   },
   {
@@ -261,7 +261,7 @@ function AssetsOnChainSection() {
               style={{ fontFamily: DISPLAY_FONT }}
             >
               <span className="text-[#131314] dark:text-white">Assets, </span>
-              <span className="text-[#d6173a]">on-chain.</span>
+              <span className="text-[#d6173a]">on chain.</span>
             </h2>
             <p className="mt-4 max-w-[520px] text-[14px] leading-[1.6] text-[#4B5563] dark:text-white/60">
               Tokenise physical and financial instruments with verifiable
@@ -723,7 +723,7 @@ function ChainPaySection() {
               className="absolute text-center text-[17px] leading-[1.6] text-[#4B5563] dark:text-white/60"
               style={{ top: 268, left: 240, width: 520 }}
             >
-              ChainPay is a crypto payment gateway with ultra-low fees for
+              ChainPay is a crypto payment gateway with ultra low fees for
               merchants and enterprises.
             </p>
 
@@ -886,7 +886,7 @@ function StableValueSection() {
                 Cross-Border Settlement
               </h3>
               <p className="mt-2 text-[13px] leading-[1.6] text-[#4B5563] dark:text-white/55">
-                Stable value for cross-border and merchant settlement with ~3s
+                Stable value for cross border and merchant settlement with ~3s
                 block finality and predictable ~3.0 MSTC fees.
               </p>
             </div>
@@ -981,7 +981,7 @@ function StableValueSection() {
                 Ready-to-Use SDKs
               </h3>
               <p className="mt-2 text-[13px] leading-[1.6] text-[#4B5563] dark:text-white/55">
-                EVM-compatible tooling and Vibe Kit templates for rapid
+                EVM compatible tooling and Vibe Kit templates for rapid
                 integration.
               </p>
             </div>
@@ -1026,7 +1026,7 @@ function StableValueSection() {
                 Global Validator Mesh
               </h3>
               <p className="mt-2 text-[13px] leading-[1.6] text-[#4B5563] dark:text-white/55">
-                Decentralized PoSA consensus for transparent, tamper-proof
+                Decentralized PoSA consensus for transparent, tamper proof
                 settlement.
               </p>
             </div>
@@ -1126,8 +1126,8 @@ export default function PaymentsPage() {
             </h1>
 
             <p className="mt-5 max-w-[520px] mx-auto text-[14.5px] sm:text-[16px] leading-[1.6] text-[#4B5563] dark:text-white/75">
-              Tokenise real-world assets, accept payments and settle value on a
-              fast, low-fee Layer-1.
+              Tokenise real world assets, accept payments and settle value on a
+              fast, low fee Layer 1.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-3.5 w-full sm:w-auto">

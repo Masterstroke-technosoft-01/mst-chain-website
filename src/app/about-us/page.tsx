@@ -35,7 +35,7 @@ const MISSION_VISION = [
     {
         title: "Our Vision",
         icon: Compass,
-        body: "We see a future where digital systems are open, transparent, and built on trust. MST is working to bridge traditional tech with decentralized networks so that neither world has to compromise. Our goal is to create a global platform where developers and companies can build the next generation of digital services—ones that are fast, fair, and built to last.",
+        body: "We see a future where digital systems are open, transparent, and built on trust. MST is working to bridge traditional tech with decentralized networks so that neither world has to compromise. Our goal is to create a global platform where developers and companies can build the next generation of digital services ones that are fast, fair, and built to last.",
     },
 ];
 
@@ -50,13 +50,13 @@ const CORE_INFRASTRUCTURE = [
         title: "Secure Transactions",
         icon: ShieldCheck,
         featured: false,
-        body: "Every transaction on MST is validated by a distributed network of nodes working together—like record-keepers where no entry can ever be faked.",
+        body: "Every transaction on MST is validated by a distributed network of nodes working together like record keepers where no entry can ever be faked.",
     },
     {
         title: "Developer Friendly",
         icon: Code2,
         featured: false,
-        body: "Clean APIs, proper documentation, and ready-to-use testing environments so developers go from idea to live product without weeks of setup.",
+        body: "Clean APIs, proper documentation, and ready to use testing environments so developers go from idea to live product without weeks of setup.",
     },
     {
         title: "Decentralized World",
@@ -84,7 +84,7 @@ const TEAM: TeamMember[] = [
         id: "mahendra-dhomase",
         name: "Mahendra Dhomase",
         role: "Chief Financial Officer (CFO)",
-        bio: "He oversees financial strategy and operations at MST Blockchain, ensuring sustainable growth, capital efficiency, and long-term value creation. He manages financial planning, investor relations, and regulatory compliance, aligning financial decisions with MST's long-term vision and ecosystem goals.",
+        bio: "He oversees financial strategy and operations at MST Blockchain, ensuring sustainable growth, capital efficiency, and long term value creation. He manages financial planning, investor relations, and regulatory compliance, aligning financial decisions with MST's long term vision and ecosystem goals.",
         photo: "/images/ma-team/Mahendra.webp",
         href: "/team",
     },
@@ -100,7 +100,7 @@ const TEAM: TeamMember[] = [
         id: "kalika-mishra",
         name: "Kalika Mishra",
         role: "Chief Technology Officer (CTO)",
-        bio: "He leads the technical vision at MST Blockchain, driving the development of a scalable, secure, and high-performance blockchain infrastructure. He works across protocol engineering, system architecture, and integrations to ensure MST remains robust, future-ready, and developer-friendly.",
+        bio: "He leads the technical vision at MST Blockchain, driving the development of a scalable, secure, and high-performance blockchain infrastructure. He works across protocol engineering, system architecture, and integrations to ensure MST remains robust, future-ready, and developer friendly.",
         photo: "/images/ma-team/Kalika%20Sir.webp",
         href: "/team",
     },
@@ -108,7 +108,7 @@ const TEAM: TeamMember[] = [
         id: "ashish-kumar-jain",
         name: "Ashish Kumar Jain",
         role: "Chief Marketing Officer (CMO)",
-        bio: "He leads the marketing vision at MST Blockchain, driving brand strategy, growth initiatives, and global outreach. He focuses on positioning MST as a trusted and innovative Web3 ecosystem, bridging technology with real-world adoption. Passionate about community and storytelling, he builds lasting partnerships.",
+        bio: "He leads the marketing vision at MST Blockchain, driving brand strategy, growth initiatives, and global outreach. He focuses on positioning MST as a trusted and innovative Web3 ecosystem, bridging technology with real world adoption. Passionate about community and storytelling, he builds lasting partnerships.",
         photo: "/images/ma-team/Ashish%20Sir.webp",
         href: "/team",
     },
@@ -140,7 +140,7 @@ const TEAM: TeamMember[] = [
         id: "ali-asgar-abbas",
         name: "Ali Asgar Abbas",
         role: "Technical Advisor",
-        bio: "He brings strategic and technical guidance to MST Blockchain, building on his prior role leading VeriDoc Global's Malaysia operations and development team. With a background spanning blockchain product development, enterprise adoption, and Web3 go-to-market strategy, he helps shape the platform's growth.",
+        bio: "He brings strategic and technical guidance to MST Blockchain, building on his prior role leading VeriDoc Global's Malaysia operations and development team. With a background spanning blockchain product development, enterprise adoption, and Web3 go to market strategy, he helps shape the platform's growth.",
         photo: "/images/ma-team/alli%20(1).png",
         href: "/team",
     },
@@ -722,7 +722,7 @@ export default function AboutUsPage() {
                             blockchain should feel practical, not overwhelming.{" "}
                         </span>
                         <span className="text-[#131314] dark:text-white">
-                            We focus on real-world scale.
+                            We focus on real world scale.
                         </span>
                     </h2>
 

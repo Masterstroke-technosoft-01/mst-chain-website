@@ -80,7 +80,7 @@ const CONSENSUS_FEATURES = [
     index: "04",
     tag: "AUDITABILITY",
     title: "On-Chain Truth",
-    description: "All votes are recorded on-chain for full transparency.",
+    description: "All votes are recorded on chain for full transparency.",
     icon: CheckCircle2,
   },
 ];
@@ -108,7 +108,7 @@ const DAO_PROCESS_STEPS = [
     step: "4",
     code: "STAGE 04",
     title: "Implementation",
-    description: "Code is automatically updated on-chain.",
+    description: "Code is automatically updated on chain.",
   },
 ];
 
@@ -178,7 +178,7 @@ const VOTING_SCOPES = [
     title: "Protocol Upgrades",
     tag: "RUNTIME",
     summary:
-      "Approve EVM runtime enhancements, consensus refinements, and on-chain parameter updates.",
+      "Approve EVM runtime enhancements, consensus refinements, and on MST Blockchain Ambassador Program empowering students,chain parameter updates.",
     icon: FileCode2,
   },
 ];
@@ -401,9 +401,8 @@ function DaoCtaSection() {
           ref={cardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className={`relative overflow-hidden rounded-[20px] border border-white/10 px-5 py-9 sm:px-12 sm:py-14 lg:px-16 lg:py-16 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-          }`}
+          className={`relative overflow-hidden rounded-[20px] border border-white/10 px-5 py-9 sm:px-12 sm:py-14 lg:px-16 lg:py-16 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+            }`}
           style={{
             background:
               "linear-gradient(105deg, #A3141C 0%, #C81E28 42%, #E22B35 100%)",
@@ -546,7 +545,7 @@ export default function MstDaoPage() {
               </h1>
 
               <p className="mt-4 sm:mt-6 text-[15px] sm:text-[18px] leading-[1.6] text-[#4B5563] dark:text-[#C6CCCD] max-w-[610px]">
-                Empowering the community through decentralized decision-making.
+                Empowering the community through decentralized decision making.
                 MST Chain&apos;s DAO ensures every stakeholder has a voice in
                 the network&apos;s evolution. From grants to protocol upgrades,
                 we build with transparency and accountability.
@@ -610,13 +609,12 @@ export default function MstDaoPage() {
                 return (
                   <div
                     key={item.title}
-                    className={`py-5 sm:p-6 lg:py-6 ${
-                      idx === 0
-                        ? "lg:pl-0 lg:pr-7"
-                        : idx === 3
-                          ? "lg:pl-7 lg:pr-0"
-                          : "lg:px-7"
-                    }`}
+                    className={`py-5 sm:p-6 lg:py-6 ${idx === 0
+                      ? "lg:pl-0 lg:pr-7"
+                      : idx === 3
+                        ? "lg:pl-7 lg:pr-0"
+                        : "lg:px-7"
+                      }`}
                   >
                     <div className="flex items-center justify-between mb-3">
                       <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#E22B35]">
@@ -866,19 +864,17 @@ export default function MstDaoPage() {
                     key={scope.id}
                     type="button"
                     onClick={() => setActiveScopeId(scope.id)}
-                    className={`w-full text-left rounded-[6px] border px-4 sm:px-6 py-3.5 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 transition-all ${
-                      isSelected
-                        ? "border-[#E22B35] bg-white dark:bg-[#0d0f15] shadow-[0_8px_28px_rgba(226,43,53,0.10)]"
-                        : "border-[#D1D5DB] dark:border-[#1c1f26] bg-white/75 dark:bg-[#07080c] hover:border-[#E22B35]/50"
-                    }`}
+                    className={`w-full text-left rounded-[6px] border px-4 sm:px-6 py-3.5 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 transition-all ${isSelected
+                      ? "border-[#E22B35] bg-white dark:bg-[#0d0f15] shadow-[0_8px_28px_rgba(226,43,53,0.10)]"
+                      : "border-[#D1D5DB] dark:border-[#1c1f26] bg-white/75 dark:bg-[#07080c] hover:border-[#E22B35]/50"
+                      }`}
                   >
                     <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                       <span
-                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border ${
-                          isSelected
-                            ? "border-[#E22B35] bg-[#E22B35] text-white"
-                            : "border-black/10 dark:border-white/10 bg-[#EFEFEE] dark:bg-[#0d1016] text-[#131314] dark:text-white"
-                        }`}
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border ${isSelected
+                          ? "border-[#E22B35] bg-[#E22B35] text-white"
+                          : "border-black/10 dark:border-white/10 bg-[#EFEFEE] dark:bg-[#0d1016] text-[#131314] dark:text-white"
+                          }`}
                       >
                         <Icon className="w-4 h-4" />
                       </span>
@@ -896,11 +892,10 @@ export default function MstDaoPage() {
                     </div>
 
                     <span
-                      className={`shrink-0 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] ${
-                        isSelected
-                          ? "text-[#E22B35]"
-                          : "text-[#6B7280] dark:text-[#8f96a3]"
-                      }`}
+                      className={`shrink-0 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] ${isSelected
+                        ? "text-[#E22B35]"
+                        : "text-[#6B7280] dark:text-[#8f96a3]"
+                        }`}
                     >
                       {isSelected ? "SELECTED" : "VIEW"}
                     </span>

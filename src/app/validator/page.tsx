@@ -28,7 +28,7 @@ const HERO_SPECS = [
   { label: "CONSENSUS", value: "PoSA", note: "3.0s block finality" },
   { label: "HARDWARE", value: "0", note: "zero server setup" },
   { label: "OWNERSHIP", value: "On-Chain", note: "verifiable on MST Scan" },
-  { label: "REWARDS", value: "Per Block", note: "pro-rata MSTC share" },
+  { label: "REWARDS", value: "Per Block", note: "pro rata MSTC share" },
 ];
 
 const ONBOARDING_STEPS = [
@@ -53,7 +53,7 @@ const ONBOARDING_STEPS = [
     tag: "MST SCAN · LIVE",
     title: "Own Your Fraction",
     description:
-      "After confirmation, get on-chain ownership and validator rewards.",
+      "After confirmation, get on chain ownership and validator rewards.",
     icon: ShieldCheck,
     meta: "Permanent on-chain record",
   },
@@ -65,7 +65,7 @@ const WHY_FRACTIONAL = [
     tag: "TRANSPARENCY",
     title: "Fully on-chain ownership",
     description:
-      "Ownership is recorded on-chain with transparent reward distribution.",
+      "Ownership is recorded on chain with transparent reward distribution.",
     icon: Lock,
   },
   {
@@ -310,9 +310,8 @@ function ValidatorCtaSection() {
           ref={cardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className={`relative overflow-hidden rounded-[20px] border border-white/10 px-5 py-9 sm:px-12 sm:py-14 lg:px-16 lg:py-16 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-          }`}
+          className={`relative overflow-hidden rounded-[20px] border border-white/10 px-5 py-9 sm:px-12 sm:py-14 lg:px-16 lg:py-16 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+            }`}
           style={{
             background:
               "linear-gradient(105deg, #A3141C 0%, #C81E28 42%, #E22B35 100%)",
@@ -489,11 +488,9 @@ export default function ValidatorPage() {
               {HERO_SPECS.map((spec, idx) => (
                 <div
                   key={spec.label}
-                  className={`py-5 lg:py-6 ${
-                    idx % 2 === 1 ? "pl-5 lg:pl-7" : "pr-5 lg:pr-7"
-                  } ${idx > 0 && idx < 3 ? "lg:px-7" : ""} ${
-                    idx === 3 ? "lg:pl-7" : ""
-                  }`}
+                  className={`py-5 lg:py-6 ${idx % 2 === 1 ? "pl-5 lg:pl-7" : "pr-5 lg:pr-7"
+                    } ${idx > 0 && idx < 3 ? "lg:px-7" : ""} ${idx === 3 ? "lg:pl-7" : ""
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6B7280] dark:text-[#8f96a3]">
@@ -629,7 +626,7 @@ export default function ValidatorPage() {
               </h2>
               <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-[#4B5563] dark:text-[#9AA3A6] max-w-[440px]">
                 Built for participants who want direct Proof of Staked Authority
-                rewards and verifiable ownership without managing bare-metal
+                rewards and verifiable ownership without managing bare metal
                 validator nodes.
               </p>
 

@@ -1,16 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Newspaper,
-  Cpu,
-  Smartphone,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { BrandButton } from "@/components/ui/Button";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 export interface HomeBlogPost {
@@ -21,384 +14,235 @@ export interface HomeBlogPost {
   image: string;
   /** Article URL — defaults to the blog index. */
   href?: string;
+  /** Optional card button label. */
+  cta?: string;
 }
 
-/** Placeholder cards, shown only if the CMS returns no posts. */
+/** Fallback cards, shown only if the CMS returns no posts. */
 const BLOGS: HomeBlogPost[] = [
   {
     id: 1,
-    title: "Scaling PoSA Past 4,000+ TPS",
     category: "News",
+    title: "Scaling PoSA Past 4,000+ TPS",
     description:
-      "Parlia consensus optimizations deliver three-second block finality and predictable fees for production enterprise rails.",
-    image: "/images/section-architecture.jpg",
+      "Parlia consensus optimizations deliver three-second block finality and ~0.001 MSTC predictable fees for production enterprise rails.",
+    image: "/images/section-enterprise.jpg",
+    cta: "Read News",
+    href: "/enterprise",
   },
   {
     id: 2,
-    title: "Inside WASMify: EVM + WebAssembly",
     category: "Engineering Blog",
+    title: "Run Existing Logic On-Chain",
     description:
       "How teams anchor off-chain business computation onto MST Chain using Hardhat, Remix, MetaMask, and Truffle.",
     image: "/images/section-developers.jpg",
+    cta: "Read Engineering",
+    href: "/developer-hub",
   },
   {
     id: 3,
-    title: "SARAL SDK: Zero-Seed Onboarding",
     category: "Product Blog",
+    title: "Mobile & Social 1-Tap Onboarding",
     description:
       "Why mobile-number and social login onboarding removes wallet friction and unlocks mainstream consumer adoption.",
-    image: "/images/section-enterprise.jpg",
+    image: "/images/section-architecture.jpg",
+    cta: "Explore SARAL",
+    href: "/developer-hub",
   },
   {
     id: 4,
-    title: "MST Validator Fellowship",
     category: "Community",
+    title: "Fractional Validator Economy",
     description:
-      "Participate in community-driven chain infrastructure and learn about validator operations.",
+      "Participate in transparent on-chain fractional node ownership and earn daily validation rewards without server overhead.",
     image: "/images/section-validators.jpg",
+    cta: "Explore Validators",
+    href: "/validator",
   },
   {
     id: 5,
-    title: "MST Scan: Real-Time Contract Auditing",
-    category: "News",
+    category: "Grants",
+    title: "Ship on MST With Ecosystem Grants",
     description:
-      "Blockscout-powered explorer brings instant source-code verification and live validator telemetry across Mainnet.",
+      "Access technical mentorship and ecosystem grants for teams shipping RWA, payments, digital identity, and AI applications.",
     image: "/images/resource-hub-burst.jpg",
+    cta: "Explore Grants",
+    href: "/grants",
   },
   {
     id: 6,
-    title: "Fractional Validators on PoSA",
-    category: "Engineering Blog",
+    category: "Events",
+    title: "Meet MST Builders Worldwide",
     description:
-      "Lowering infrastructure barriers so community participants share validation rewards without dedicated servers.",
+      "Join MST Chain builder summits, regional hackathons, and ambassador chapters across developer campuses.",
     image: "/images/hero-alpenglow.jpg",
-  },
-  {
-    id: 7,
-    title: "Sub-2s On-Chain QR Credentials",
-    category: "Product Blog",
-    description:
-      "How ProofEasy enables universities and issuers to verify tamper-proof certificates in under two seconds.",
-    image: "/images/hero-dawn-summit.jpg",
-  },
-  {
-    id: 8,
-    title: "MST Builder Grants & Hackathons",
-    category: "Community",
-    description:
-      "Funding, technical mentorship, and mainnet deployment support for teams shipping RWA and DeFi rails.",
-    image: "/images/hero-mountains.jpg",
+    cta: "Explore Events",
+    href: "/All-events",
   },
 ];
 
-function categoryIcon(category: string) {
-  const c = category.toLowerCase();
-  if (/news|community|event|partner|hackathon|buildathon/.test(c)) return Newspaper;
-  if (/develop|engineer|smart contract|docs|reference|technical/.test(c)) return Cpu;
-  if (/product|update|upgrade|report|roadmap/.test(c)) return Smartphone;
-  return ShieldCheck;
+function getCardCta(post: HomeBlogPost): string {
+  if (post.cta) return post.cta;
+  const c = post.category.toLowerCase();
+  if (c.includes("news")) return "Read News";
+  if (c.includes("engineering") || c.includes("develop")) return "Read Engineering";
+  if (c.includes("product")) return "Explore Product";
+  if (c.includes("community")) return "Explore Community";
+  if (c.includes("grant")) return "Explore Grants";
+  if (c.includes("event") || c.includes("hackathon") || c.includes("buildathon"))
+    return "Explore Events";
+  return "Read Article";
 }
 
 export function BlogSection({ posts }: { posts?: HomeBlogPost[] }) {
   const blogs = posts && posts.length > 0 ? posts : BLOGS;
-  const blogCount = blogs.length;
   const { theme } = useTheme();
   const isLight = theme === "light";
-  const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const activeIndexRef = useRef(0);
-
   const [activeIndex, setActiveIndex] = useState(0);
-  const [scrollRunway, setScrollRunway] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(4);
 
   useEffect(() => {
-    let rafId = 0;
-
-    const getMetrics = () => {
-      const section = sectionRef.current;
-      const viewport = viewportRef.current;
-      const track = trackRef.current;
-      if (!section || !viewport || !track) {
-        return { maxTranslate: 0, runway: 0 };
-      }
-
-      const maxTranslate = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      const runway = maxTranslate > 0 ? Math.max(Math.round(maxTranslate * 1.6), 360) : 0;
-      return { maxTranslate, runway };
-    };
-
-    const syncTransform = () => {
-      rafId = 0;
-      const section = sectionRef.current;
-      const track = trackRef.current;
-      if (!section || !track) return;
-
-      const { maxTranslate } = getMetrics();
-      const totalScrollable = Math.max(0, section.offsetHeight - window.innerHeight);
-
-      if (maxTranslate <= 0 || totalScrollable <= 0) {
-        track.style.transform = "translate3d(0px, 0px, 0px)";
-        return;
-      }
-
-      const rect = section.getBoundingClientRect();
-      const scrolled = Math.min(totalScrollable, Math.max(0, -rect.top));
-      const progress = scrolled / totalScrollable;
-      const translateX = progress * maxTranslate;
-
-      track.style.transform = `translate3d(-${translateX.toFixed(2)}px, 0px, 0px)`;
-
-      const nextIndex = Math.min(
-        blogCount - 1,
-        Math.max(0, Math.round(progress * (blogCount - 1)))
+    const syncLayout = () => {
+      const nextVisible =
+        window.innerWidth >= 1024 ? 4 : window.innerWidth >= 640 ? 2 : 1;
+      setVisibleCount(nextVisible);
+      setActiveIndex((prev) =>
+        Math.min(prev, Math.max(0, blogs.length - nextVisible))
       );
-      if (nextIndex !== activeIndexRef.current) {
-        activeIndexRef.current = nextIndex;
-        setActiveIndex(nextIndex);
-      }
     };
 
-    const updateLayout = () => {
-      const { runway } = getMetrics();
-      setScrollRunway((prev) => (prev === runway ? prev : runway));
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(syncTransform);
-      }
-    };
+    syncLayout();
+    window.addEventListener("resize", syncLayout);
+    return () => window.removeEventListener("resize", syncLayout);
+  }, [blogs.length]);
 
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(syncTransform);
-      }
-    };
-
-    updateLayout();
-
-    const resizeObserver = new ResizeObserver(updateLayout);
-    if (viewportRef.current) resizeObserver.observe(viewportRef.current);
-    if (trackRef.current) resizeObserver.observe(trackRef.current);
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateLayout);
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateLayout);
-    };
-  }, [blogCount]);
-
-  const scrollToIndex = (index: number) => {
-    const clampedIndex = Math.min(blogCount - 1, Math.max(0, index));
-    activeIndexRef.current = clampedIndex;
-    setActiveIndex(clampedIndex);
-
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const totalScrollable = Math.max(0, section.offsetHeight - window.innerHeight);
-    if (totalScrollable <= 0) return;
-
-    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    const targetProgress =
-      blogCount > 1 ? clampedIndex / (blogCount - 1) : 0;
-
-    window.scrollTo({
-      top: sectionTop + targetProgress * totalScrollable,
-      behavior: "smooth",
-    });
-  };
+  const maxIndex = Math.max(0, blogs.length - visibleCount);
 
   return (
     <section
-      ref={sectionRef}
-      aria-label="Blog & Community"
-      className="relative w-full overflow-x-clip bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white lg:-mt-[max(0px,calc((100vh-600px)/2))]"
+      aria-label="Blog and Community"
+      className="relative z-40 w-full pt-20 pb-20 sm:pt-24 sm:pb-24 lg:pt-28 lg:pb-[calc(7rem+max(0px,calc((100vh-600px)/2)))] overflow-hidden"
       style={{
-        minHeight: scrollRunway > 0 ? `calc(100vh + ${scrollRunway}px)` : undefined,
+        background: isLight
+          ? "linear-gradient(180deg, #F7F6F2 0%, #FFFFFF 50%, #F7F6F2 100%)"
+          : "radial-gradient(ellipse 75% 60% at 50% 45%, rgba(30, 41, 59, 0.42) 0%, rgba(10, 12, 18, 0.85) 55%, #000000 100%)",
       }}
     >
-      <div className="sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
-        {/* Horizontal Background Ruled Lines */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            background: isLight
-              ? "repeating-linear-gradient(to bottom, transparent 0px, transparent 78px, rgba(15,23,42,0.06) 79px, transparent 80px)"
-              : "repeating-linear-gradient(to bottom, transparent 0px, transparent 78px, rgba(255,255,255,0.045) 79px, transparent 80px)",
-          }}
-        />
-
-        {/* Dotted Radial Concentric Circle Pattern (Top Right) */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 360 360"
-          className="pointer-events-none absolute -top-24 right-[4%] z-0 h-[340px] w-[340px] opacity-40"
-        >
-          {[42, 66, 90, 114, 138, 162].map((r) => (
-            <circle
-              key={r}
-              cx="180"
-              cy="180"
-              r={r}
-              fill="none"
-              stroke={isLight ? "rgba(15,23,42,0.16)" : "rgba(255,255,255,0.28)"}
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              strokeDasharray="1.5 9"
-            />
-          ))}
-        </svg>
-
-        {/* Content */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px]">
-          {/* Top Header Row */}
-          <div className="flex flex-wrap items-center justify-between gap-5">
-            <h2 className="m-0 text-[clamp(26px,3.6vw,52px)] font-black uppercase leading-none tracking-[-0.02em] text-[#131314] dark:text-white">
-              BLOG &amp; <span className="text-[#e22b35]">COMMUNITY</span>
+      <div className="relative z-10 editorial-container flex flex-col gap-10">
+        {/* Top Header Row */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-black uppercase leading-[1.06] tracking-[-0.025em] text-[#111318] dark:text-[#ffffff]">
+              Blog &amp; <span className="text-[#e22b35]">Community</span>
             </h2>
-
-            <Link
-              href="/blogs"
-              className="inline-flex cursor-pointer items-center gap-4 rounded-[12px] border border-[#E5E7EB] dark:border-transparent bg-white pl-5 pr-1.5 py-1.5 text-[14px] font-medium text-[#131314] dark:text-[#111] shadow-[0_2px_10px_rgba(15,23,42,0.06)] dark:shadow-none transition-opacity hover:opacity-90"
-            >
-              <span>View All</span>
-              <span className="grid h-[38px] w-[38px] place-items-center rounded-[9px] bg-[#e52b3c] text-white">
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </Link>
+            <p className="mt-2.5 text-[14px] sm:text-[15px] leading-[1.6] max-w-[460px] text-[#4B5563] dark:text-[#9AA3A6]">
+              News, Technical Deep-Dives, Grants, And Community Updates From MST
+              Chain.
+            </p>
           </div>
 
-          {/* Horizontal Controls Row */}
-          <div className="mt-6 mb-4 flex items-center justify-end gap-2.5">
-            <button
-              type="button"
-              aria-label="Previous blog card"
-              onClick={() => scrollToIndex(activeIndex - 1)}
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-[10px] border border-[#E5E7EB] dark:border-[#2d3039] bg-white dark:bg-[#13151b] text-[#4B5563] dark:text-[#9ea2ac] transition-colors hover:border-[#131314]/30 dark:hover:border-[#555b69] hover:text-[#131314] dark:hover:text-white"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
+          <div className="flex items-center gap-3 self-start sm:self-auto">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
+                disabled={activeIndex === 0}
+                aria-label="Previous cards"
+                className="w-10 h-10 rounded-full border border-black/15 dark:border-white/15 bg-white dark:bg-[#141518] text-[#111318] dark:text-[#ffffff] hover:border-[#e22b35] hover:bg-[#e22b35] hover:text-white disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
 
-            <button
-              type="button"
-              aria-label="Next blog card"
-              onClick={() => scrollToIndex(activeIndex + 1)}
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-[10px] border border-[#E5E7EB] dark:border-[#2d3039] bg-white dark:bg-[#13151b] text-[#131314] dark:text-white transition-colors hover:border-[#131314]/30 dark:hover:border-[#555b69]"
-            >
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Main Split Layout: Left Subtitle + Right Single-Row Horizontal Track */}
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
-            {/* Left Description Column */}
-            <div className="shrink-0 lg:w-[240px] xl:w-[260px]">
-              <p className="m-0 text-[13.5px] leading-[1.7] text-[#4B5563] dark:text-[#a3a5ad]">
-                News, Technical Deep-Dives,
-                <br />
-                Grants, And Community Updates
-                <br />
-                From MST Chain.
-              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIndex((prev) => Math.min(maxIndex, prev + 1))
+                }
+                disabled={activeIndex >= maxIndex}
+                aria-label="Next cards"
+                className="w-10 h-10 rounded-full border border-black/15 dark:border-white/15 bg-white dark:bg-[#141518] text-[#111318] dark:text-[#ffffff] hover:border-[#e22b35] hover:bg-[#e22b35] hover:text-white disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
 
-            {/* Right Single-Line Horizontal Cards Driven by Vertical Page Scroll */}
-            <div className="min-w-0 flex-1">
-              <div ref={viewportRef} className="w-full overflow-hidden">
-                <div
-                  ref={trackRef}
-                  className="flex flex-nowrap gap-4 will-change-transform"
+            <BrandButton href="/blogs" tone="light" size="compact">
+              View All
+            </BrandButton>
+          </div>
+        </div>
+
+        {/* Horizontal Carousel Viewport */}
+        <div className="relative overflow-hidden">
+          <div
+            className="flex gap-[24px] [--card-w:100%] sm:[--card-w:calc((100%-24px)/2)] lg:[--card-w:calc((100%-96px)/4.45)] [--step:calc(var(--card-w)+24px)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              transform: `translateX(calc(-${activeIndex} * var(--step)))`,
+            }}
+          >
+            {blogs.map((blog, idx) => {
+              const isPeekingRight = idx >= activeIndex + visibleCount;
+
+              return (
+                <Link
+                  key={blog.id}
+                  href={blog.href ?? "/blogs"}
+                  className={`group shrink-0 w-[var(--card-w)] rounded-[18px] border overflow-hidden flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 bg-[#FFFFFF] dark:bg-[#111318] border-black/10 dark:border-white/10 shadow-[0_8px_28px_rgba(15,23,42,0.06)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_40px_rgba(15,23,42,0.12)] dark:hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] hover:border-[#e22b35]/40 dark:hover:border-[#e22b35]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] ${
+                    isPeekingRight
+                      ? "lg:blur-[1.5px] lg:opacity-85 lg:pointer-events-none"
+                      : ""
+                  }`}
                 >
-                  {blogs.map((blog, index) => {
-                    const isFocused = activeIndex === index;
-                    const CategoryIcon = categoryIcon(blog.category);
+                  <div className="relative h-[190px] w-full overflow-hidden bg-[#181B22]">
+                    {blog.image && (
+                      <img
+                        src={blog.image}
+                        alt={blog.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    )}
+                  </div>
 
-                    return (
-                      <article
-                        key={blog.id}
-                        className="blog-card w-[250px] shrink-0 sm:w-[265px]"
-                      >
-                        <Link
-                          href={blog.href ?? "/blogs"}
-                          className={`group relative flex h-full min-h-[355px] flex-col overflow-hidden rounded-[18px] border bg-white dark:bg-[linear-gradient(155deg,#171a23_0%,#101218_100%)] p-4 transition-colors duration-300 hover:border-[#e52b3c]/45 shadow-[0_10px_30px_rgba(15,23,42,0.05)] dark:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] ${
-                            isFocused
-                              ? "border-[#D1D5DB] dark:border-[#464b59]"
-                              : "border-[#EFEFEF] dark:border-[#2c303a]"
-                          }`}
-                        >
-                          {/* Crimson bottom glow on hover */}
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                            style={{
-                              background:
-                                "linear-gradient(180deg, rgba(16, 18, 24, 0) 32%, rgba(118, 22, 32, 0.38) 64%, rgba(168, 28, 38, 0.84) 100%)",
-                            }}
-                          />
+                  <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-5">
+                    <div>
+                      <span className="inline-block text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#e22b35] mb-1.5">
+                        {blog.category}
+                      </span>
+                      <h3 className="text-[18px] font-bold leading-[1.25] tracking-[-0.015em] text-[#111318] dark:text-[#ffffff] line-clamp-2">
+                        {blog.title}
+                      </h3>
+                      <p className="mt-2 text-[13px] leading-[1.6] text-[#4B5563] dark:text-[#9CA3AF] line-clamp-3">
+                        {blog.description}
+                      </p>
+                    </div>
 
-                          {/* Image visible on ALL cards */}
-                          <div className="relative z-10 h-[134px] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#131314]">
-                            {blog.image && (
-                              <img
-                                src={blog.image}
-                                alt=""
-                                loading="lazy"
-                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              />
-                            )}
-
-                            {/* Top-Left Category Icon Badge */}
-                            <div className="absolute top-2.5 left-2.5 z-10 w-8 h-8 rounded-[8px] bg-[#131314]/85 backdrop-blur-md border border-white/10 text-white flex items-center justify-center">
-                              <CategoryIcon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                            </div>
-                          </div>
-
-                          {/* Title */}
-                          <h3 className="relative z-10 m-0 mt-4 text-[15.5px] font-semibold leading-[1.32] text-[#131314] dark:text-white line-clamp-3 transition-colors duration-300 group-hover:text-white">
-                            {blog.title}
-                          </h3>
-
-                          {/* Divider + Category & Description */}
-                          <div className="relative z-10 mt-auto pt-5 pb-1">
-                            <div className="mb-3 h-[1px] w-5 bg-[#131314] dark:bg-[#5e6470] transition-colors duration-300 group-hover:bg-white/45" />
-
-                            <p className="m-0 text-[12.5px] leading-[1.58] text-[#4B5563] dark:text-[#9ea2ac] line-clamp-3 transition-colors duration-300 group-hover:text-white/90">
-                              <span className="font-medium text-[#131314] dark:text-[#d8dae0] transition-colors duration-300 group-hover:text-white">
-                                {blog.category}
-                              </span>
-                              {" · "}
-                              {blog.description}
-                            </p>
-                          </div>
-                        </Link>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Bottom Right Pagination Bars */}
-              <div className="mt-5 flex items-center justify-end gap-2.5">
-                {blogs.map((blog, index) => (
-                  <button
-                    key={blog.id}
-                    type="button"
-                    aria-label={`Scroll to ${blog.title}`}
-                    onClick={() => scrollToIndex(index)}
-                    className={`h-[3px] cursor-pointer border-0 transition-all duration-300 ${
-                      activeIndex === index
-                        ? "w-11 bg-[#e52b3c]"
-                        : "w-5 bg-[#D1D5DB] dark:bg-[#383b45] hover:bg-[#9CA3AF] dark:hover:bg-[#555b69]"
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-medium transition-colors duration-300 bg-[#F3F4F6] dark:bg-white/[0.08] text-[#111318] dark:text-[#ffffff] border border-transparent dark:border-white/10 group-hover:bg-[#e22b35] group-hover:text-[#ffffff] group-hover:border-[#e22b35]">
+                        {getCardCta(blog)}
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
+
+          {activeIndex < maxIndex && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[110px] z-20 backdrop-blur-[1.5px]"
+              style={{
+                background: isLight
+                  ? "linear-gradient(90deg, rgba(247,246,242,0) 0%, rgba(247,246,242,0.42) 70%, rgba(247,246,242,0.75) 100%)"
+                  : "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(5,6,9,0.42) 70%, rgba(5,6,9,0.75) 100%)",
+                maskImage: "linear-gradient(to left, black 35%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to left, black 35%, transparent 100%)",
+              }}
+            />
+          )}
         </div>
       </div>
     </section>

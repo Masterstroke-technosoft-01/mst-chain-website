@@ -8,7 +8,7 @@ import {
 export const metadata: Metadata = {
   title: "Enterprise",
   description:
-    "And settle to a public PoSA Layer-1 whenever your workflows require deterministic finality.",
+    "And settle to a public PoSA Layer 1 whenever your workflows require deterministic finality.",
 };
 
 const ENTERPRISE_CONFIG: SolutionPageConfig = {
@@ -16,7 +16,7 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
   heroTitleMuted: "READY",
   heroTitleAccent: "BLOCKCHAINS.",
   heroSubtitle:
-    "And settle to a public PoSA Layer-1 whenever your workflows require deterministic finality.",
+    "And settle to a public PoSA Layer 1 whenever your workflows require deterministic finality.",
   heroPrimaryCta: "Contact sales",
   heroSecondaryCta: "Security & compliance",
   heroImage: "/images/section-enterprise.jpg",
@@ -31,7 +31,7 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
   capabilities: [
     {
       num: "01",
-      title: "Role-based access",
+      title: "Role based access",
       description:
         "Define who can read, write, deploy and administer. Permissions map clearly to your org chart and treasury policies.",
       image: "/images/section-enterprise.jpg",
@@ -41,7 +41,7 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
       num: "02",
       title: "Node permissioning",
       description:
-        "Approve which organisations run nodes and validate in your network with consortium-level allowlists.",
+        "Approve which organisations run nodes and validate in your network with consortium level allowlists.",
       image: "/images/section-developers.jpg",
       ctaLabel: "Explore Node permissioning",
     },
@@ -65,7 +65,7 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
   deploymentTitleTop: "DEPLOY",
   deploymentTitleAccent: "YOUR WAY.",
   deploymentSubtitle:
-    "Run MST-managed infrastructure, share validation across a hybrid consortium, or deploy inside your own sovereign data center.",
+    "Run MST managed infrastructure, share validation across a hybrid consortium, or deploy inside your own sovereign data center.",
   deployments: [
     {
       title: "Managed",
@@ -77,7 +77,7 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
     {
       title: "Hybrid",
       description:
-        "Your nodes plus MST-managed infrastructure, with anchoring to the public chain.",
+        "Your nodes plus MST managed infrastructure, with anchoring to the public chain.",
       meta: "Shared operations  •  Public anchoring  •  Flexible scaling",
       diagramType: "hybrid",
     },
@@ -95,16 +95,16 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
       eyebrow: "CASE STUDY · DOCUMENT VERIFICATION",
       title: "ProofEasy",
       description:
-        "ProofEasy anchors documents on-chain and verifies them with a QR scan.",
+        "ProofEasy anchors documents on chain and verifies them with a QR scan.",
       image: "/images/section-developers.jpg",
-      tags: ["Tamper-proof records", "QR verification"],
+      tags: ["Tamper proof records", "QR verification"],
       ctaLabel: "Explore ProofEasy",
     },
     {
       eyebrow: "CASE STUDY · PAYMENTS",
       title: "ChainPay",
       description:
-        "ChainPay accepts crypto payments with ultra-low fees for merchants.",
+        "ChainPay accepts crypto payments with ultra low fees for merchants.",
       image: "/images/section-enterprise.jpg",
       tags: ["Merchant gateway", "Fast settlement"],
       ctaLabel: "Explore ChainPay",
@@ -113,7 +113,7 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
       eyebrow: "USE CASE · CREDENTIALS",
       title: "Education credentials",
       description:
-        "On-chain certificates that employers and institutions can verify in seconds.",
+        "On chain certificates that employers and institutions can verify in seconds.",
       image: "/images/section-architecture.jpg",
       tags: ["Issuer-signed", "Instant checks"],
       ctaLabel: "Request Demo",
@@ -186,14 +186,14 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
   contactTitleTop: "DEPLOY YOUR",
   contactTitleAccent: "ENTERPRISE USE CASE.",
   contactSubtitle:
-    "Connect with the Masterstroke Technosoft engineering team in Pune to scope private, consortium, or hybrid Layer-1 pilots.",
+    "Connect with the Masterstroke Technosoft engineering team in Pune to scope private, consortium, or hybrid Layer 1 pilots.",
   contactLocation: "Pune, India · Enterprise Architecture",
   contactExploreLabel: "EXPLORE LIVE PROJECTS",
   contactNamePlaceholder: "Mahendra Dhomase",
   contactEmailPlaceholder: "team@company.com",
   contactUseCaseLabel: "Primary Use Case",
   contactUseCasePlaceholder:
-    "Private Consortium, RWA Tokenization, On-Chain Certificates...",
+    "Private Consortium, RWA Tokenization, On Chain Certificates...",
   contactSubmitLabel: "Submit Enterprise Inquiry",
 };
 

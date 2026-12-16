@@ -20,7 +20,7 @@ const INDUSTRY_ROWS: IndustryRow[] = [
     label: "Institutions",
     headline: "Tokenized assets with clear, auditable ownership",
     description:
-      "Issue compliant real-world assets, fractional property shares, and institutional instruments on a PoSA network with deterministic finality.",
+      "Issue compliant real world assets, fractional property shares, and institutional instruments on a PoSA network with deterministic finality.",
     href: "/enterprise",
     image: "/images/section-enterprise.jpg",
   },
@@ -29,7 +29,7 @@ const INDUSTRY_ROWS: IndustryRow[] = [
     label: "Enterprise",
     headline: "Production rails that integrate with existing systems",
     description:
-      "Connect supply chains, automate insurance claims, and anchor existing application logic on-chain via WASMify without rebuilding core software.",
+      "Connect supply chains, automate insurance claims, and anchor existing application logic on chain via WASMify without rebuilding core software.",
     href: "/enterprise",
     image: "/images/section-architecture.jpg",
   },
@@ -38,7 +38,7 @@ const INDUSTRY_ROWS: IndustryRow[] = [
     label: "Fintech & AI",
     headline: "Payments and agentic settlement in three seconds",
     description:
-      "Power non-custodial atomic swaps with FortunaX, merchant settlement with ChainPay, and ~0.001 MSTC micro-transactions at 4,000+ TPS.",
+      "Power non custodial atomic swaps with FortunaX, merchant settlement with ChainPay, and ~0.001 MSTC micro transactions at 4,000+ TPS.",
     href: "/developers",
     image: "/images/section-developers.jpg",
   },
@@ -47,7 +47,7 @@ const INDUSTRY_ROWS: IndustryRow[] = [
     label: "Government & Public Sector",
     headline: "Certificates and public records anyone can verify",
     description:
-      "Issue tamper-proof academic degrees, licenses, and civic registries that citizens and institutions can verify via QR code in under two seconds.",
+      "Issue tamper proof academic degrees, licenses, and civic registries that citizens and institutions can verify via QR code in under two seconds.",
     href: "/enterprise",
     image: "/images/section-validators.jpg",
   },
@@ -232,7 +232,7 @@ export function Industries() {
             >
               Blockchain has spent years promising what it could do. MST is
               built for what comes after the promise: payments that settle in
-              three seconds, certificates anyone can verify, and real-world
+              three seconds, certificates anyone can verify, and real world
               assets with clear ownership. Systems like these need a network
               that stays fast, affordable, and simple as they grow. That is why
               builders and businesses are putting blockchain to work on MST

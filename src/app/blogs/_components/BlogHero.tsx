@@ -39,8 +39,8 @@ export function BlogHero({ lead, picks, stats }: BlogHeroProps) {
               <span className="block text-[#e22b35]">MST Network.</span>
             </h1>
             <p className="mt-6 max-w-[620px] text-[15.5px] sm:text-[17px] leading-[1.65] text-[#4B5563] dark:text-[#9AA3A6]">
-              Network upgrades, engineering deep-dives, ecosystem news, and plain-language
-              guides to blockchain — written by the team building MST Chain.
+              Network upgrades, engineering deep dives, ecosystem news, and plain language
+              guides to blockchain written by the team building MST Chain.
             </p>
           </div>
 

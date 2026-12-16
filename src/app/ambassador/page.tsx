@@ -71,7 +71,7 @@ const AMBASSADOR_PATHS: PathDetail[] = [
     roleTitle: "Campus Lead",
     rewardNote: "Performance-based execution rewards",
     summary:
-      "Campus Ambassadors are the official MST leads inside universities. They are responsible for growing student communities, leading clubs, conducting events, onboarding developers, and creating strong campus-level adoption.",
+      "Campus Ambassadors are the official MST leads inside universities. They are responsible for growing student communities, leading clubs, conducting events, onboarding developers, and creating strong campus level adoption.",
     responsibilities: [
       {
         title: "Lead the MST Blockchain Club",
@@ -165,7 +165,7 @@ const AMBASSADOR_PATHS: PathDetail[] = [
     roleTitle: "Regional Lead",
     rewardNote: "Performance-based execution rewards",
     summary:
-      "City & Regional Leads coordinate developer meetups, cross-college initiatives, and local Web3 builder hubs across metropolitan chapters to scale MST Blockchain adoption regionally.",
+      "City & Regional Leads coordinate developer meetups, cross college initiatives, and local Web3 builder hubs across metropolitan chapters to scale MST Blockchain adoption regionally.",
     responsibilities: [
       {
         title: "Build Regional Developer Hubs",
@@ -259,7 +259,7 @@ const AMBASSADOR_PATHS: PathDetail[] = [
     roleTitle: "Ecosystem Operator",
     rewardNote: "Performance-based execution rewards",
     summary:
-      "Industry & Web3 Leads bridge enterprise teams, protocols, creators, and experienced Web3 operators with MST Blockchain infrastructure, grants, and real-world use cases.",
+      "Industry & Web3 Leads bridge enterprise teams, protocols, creators, and experienced Web3 operators with MST Blockchain infrastructure, grants, and real world use cases.",
     responsibilities: [
       {
         title: "Bridge Web3 & Industry Teams",
@@ -275,7 +275,7 @@ const AMBASSADOR_PATHS: PathDetail[] = [
         icon: Mic,
         bullets: [
           "Represent MST on industry spaces, panels, and podcasts",
-          "Co-host ecosystem AMAs and architecture deep dives",
+          "Co host ecosystem AMAs and architecture deep dives",
           "Educate founders on PoSA, WASMify, and SARAL",
         ],
       },
@@ -302,7 +302,7 @@ const AMBASSADOR_PATHS: PathDetail[] = [
         icon: Handshake,
         bullets: [
           "Arrange joint campaigns with Web3 tooling & infra partners",
-          "Support conference side-events and founder mixers",
+          "Support conference side events and founder mixers",
           "Expand MST's institutional and partner footprint",
         ],
       },
@@ -387,7 +387,7 @@ const EVALUATION_FRAMEWORK = [
   {
     index: "08",
     title: "Represent MST at Campus & External Events",
-    description: "Booths, fests, inter-college collabs & institutional outreach",
+    description: "Booths, fests, inter college collabs & institutional outreach",
   },
 ];
 
@@ -404,13 +404,13 @@ const CAREER_PERKS = [
   {
     title: "Performance-Based Pay",
     description:
-      "Monthly compensation for high-performing ambassadors based on real execution and ecosystem impact.",
+      "Monthly compensation for high performing ambassadors based on real execution and ecosystem impact.",
     icon: Coins,
   },
   {
     title: "On-Chain Certificate",
     description:
-      "Blockchain-verified proof of contribution and leadership — immutable, verifiable, and stored on MST infrastructure.",
+      "Blockchain verified proof of contribution and leadership immutable, verifiable, and stored on MST infrastructure.",
     icon: FileCheck2,
   },
   {
@@ -449,7 +449,7 @@ const EXCLUSIVE_PERKS = [
   {
     title: "All-Team Member Access",
     description:
-      "Exclusive access to MST internal channels, early-stage product discussions, and behind-the-scenes ecosystem operations.",
+      "Exclusive access to MST internal channels, early stage product discussions, and behind the scenes ecosystem operations.",
     icon: KeyRound,
   },
   {
@@ -680,9 +680,8 @@ function AmbassadorCtaSection() {
           ref={cardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className={`relative overflow-hidden rounded-[20px] border border-white/10 px-5 py-9 sm:px-12 sm:py-14 lg:px-16 lg:py-16 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-          }`}
+          className={`relative overflow-hidden rounded-[20px] border border-white/10 px-5 py-9 sm:px-12 sm:py-14 lg:px-16 lg:py-16 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+            }`}
           style={{
             background:
               "linear-gradient(105deg, #A3141C 0%, #C81E28 42%, #E22B35 100%)",
@@ -818,7 +817,7 @@ export default function AmbassadorPage() {
               </h1>
 
               <p className="mt-5 text-[15.5px] sm:text-[18px] leading-[1.6] text-[#4B5563] dark:text-[#C6CCCD] max-w-[620px]">
-                MST Blockchain Ambassador Program — empowering students,
+                MST Blockchain Ambassador Program empowering students,
                 developers, creators, and ecosystem leaders to drive real
                 blockchain adoption across campuses, cities, and industries.
               </p>
@@ -894,11 +893,9 @@ export default function AmbassadorPage() {
             {IMPACT_METRICS.map((metric, idx) => (
               <div
                 key={metric.label}
-                className={`p-5 sm:p-7 border-black/10 dark:border-white/10 ${
-                  idx % 2 === 1 ? "border-l" : ""
-                } ${idx >= 2 ? "border-t" : ""} ${
-                  idx % 4 !== 0 ? "lg:border-l" : "lg:border-l-0"
-                } ${idx >= 4 ? "lg:border-t" : "lg:border-t-0"}`}
+                className={`p-5 sm:p-7 border-black/10 dark:border-white/10 ${idx % 2 === 1 ? "border-l" : ""
+                  } ${idx >= 2 ? "border-t" : ""} ${idx % 4 !== 0 ? "lg:border-l" : "lg:border-l-0"
+                  } ${idx >= 4 ? "lg:border-t" : "lg:border-t-0"}`}
               >
                 <span
                   className="block text-[28px] sm:text-[36px] lg:text-[40px] font-black tracking-[-0.03em] leading-none text-[#131314] dark:text-white"
@@ -955,11 +952,10 @@ export default function AmbassadorPage() {
                     key={path.id}
                     type="button"
                     onClick={() => setActivePath(path.id)}
-                    className={`flex-1 lg:flex-initial inline-flex items-center justify-center gap-2 rounded-[6px] px-3.5 sm:px-4 py-2.5 text-[12.5px] sm:text-[13px] font-semibold transition-colors cursor-pointer ${
-                      selected
-                        ? "bg-[#E22B35] text-white"
-                        : "text-[#4B5563] dark:text-[#9AA3A6] hover:text-[#131314] dark:hover:text-white"
-                    }`}
+                    className={`flex-1 lg:flex-initial inline-flex items-center justify-center gap-2 rounded-[6px] px-3.5 sm:px-4 py-2.5 text-[12.5px] sm:text-[13px] font-semibold transition-colors cursor-pointer ${selected
+                      ? "bg-[#E22B35] text-white"
+                      : "text-[#4B5563] dark:text-[#9AA3A6] hover:text-[#131314] dark:hover:text-white"
+                      }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span className="whitespace-nowrap">{path.tabLabel}</span>
@@ -1065,11 +1061,10 @@ export default function AmbassadorPage() {
                     key={path.id}
                     type="button"
                     onClick={() => setKpiTab(path.id)}
-                    className={`flex-1 lg:flex-initial inline-flex items-center justify-center gap-2 rounded-[6px] px-3.5 sm:px-4 py-2 text-[12.5px] sm:text-[13px] font-semibold transition-colors cursor-pointer ${
-                      selected
-                        ? "bg-[#E22B35] text-white"
-                        : "text-[#4B5563] dark:text-[#9AA3A6] hover:text-[#131314] dark:hover:text-white"
-                    }`}
+                    className={`flex-1 lg:flex-initial inline-flex items-center justify-center gap-2 rounded-[6px] px-3.5 sm:px-4 py-2 text-[12.5px] sm:text-[13px] font-semibold transition-colors cursor-pointer ${selected
+                      ? "bg-[#E22B35] text-white"
+                      : "text-[#4B5563] dark:text-[#9AA3A6] hover:text-[#131314] dark:hover:text-white"
+                      }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span className="whitespace-nowrap">{path.tabLabel}</span>
@@ -1148,7 +1143,7 @@ export default function AmbassadorPage() {
               Performance Framework
             </h2>
             <p className="mt-3 text-[15px] sm:text-[16px] text-[#4B5563] dark:text-[#9AA3A6] max-w-[540px]">
-              We measure real impact — across execution, ecosystem growth,
+              We measure real impact across execution, ecosystem growth,
               leadership, and consistency.
             </p>
           </div>
@@ -1225,8 +1220,8 @@ export default function AmbassadorPage() {
               Benefits &amp; Perks
             </h2>
             <p className="mt-3 text-[15px] sm:text-[16px] text-[#4B5563] dark:text-[#9AA3A6] max-w-[580px]">
-              Two tiers of rewards — foundational career builders and exclusive
-              ecosystem privileges for high-performers.
+              Two tiers of rewards foundational career builders and exclusive
+              ecosystem privileges for high performers.
             </p>
           </div>
 

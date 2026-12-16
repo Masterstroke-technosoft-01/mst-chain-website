@@ -63,7 +63,7 @@ const POSA_STEPS = [
   {
     num: "02",
     title: "Elect",
-    description: "The active set is re-elected every 24 hours.",
+    description: "The active set is re elected every 24 hours.",
     footerTag: "24H RE-ELECTION",
   },
   {
@@ -116,7 +116,7 @@ const VALIDATOR_FAQS = [
   },
   {
     question: "How often is the validator set chosen?",
-    answer: "The active set is re-elected every 24 hours.",
+    answer: "The active set is re elected every 24 hours.",
   },
 ];
 
@@ -234,11 +234,9 @@ export function CommunitiesContent() {
             {STATS.map((stat, idx) => (
               <div
                 key={stat.label}
-                className={`py-4 sm:py-5 px-3.5 sm:px-6 border-black/10 dark:border-white/10 ${
-                  idx % 2 === 0 ? "border-r" : ""
-                } ${idx < 2 ? "border-b lg:border-b-0" : ""} ${
-                  idx < STATS.length - 1 ? "lg:border-r" : "lg:border-r-0"
-                }`}
+                className={`py-4 sm:py-5 px-3.5 sm:px-6 border-black/10 dark:border-white/10 ${idx % 2 === 0 ? "border-r" : ""
+                  } ${idx < 2 ? "border-b lg:border-b-0" : ""} ${idx < STATS.length - 1 ? "lg:border-r" : "lg:border-r-0"
+                  }`}
               >
                 <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#6B7280] dark:text-[#9AA3A6]">
                   {stat.label}
@@ -282,19 +280,17 @@ export function CommunitiesContent() {
               return (
                 <div
                   key={item.path}
-                  className={`group relative overflow-hidden rounded-[18px] border p-6 sm:p-8 transition-all duration-300 ${
-                    item.featured
+                  className={`group relative overflow-hidden rounded-[18px] border p-6 sm:p-8 transition-all duration-300 ${item.featured
                       ? "border-[#E22B35]/35 bg-[#FFFFFF] dark:bg-[#0D0A0B] hover:border-[#E22B35]/60"
                       : "border-black/10 dark:border-white/10 bg-[#F8F9FB] dark:bg-[#0A0A0C] hover:border-[#E22B35]/45"
-                  }`}
+                    }`}
                 >
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
-                      item.featured
+                    className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${item.featured
                         ? "opacity-100"
                         : "opacity-0 group-hover:opacity-100"
-                    }`}
+                      }`}
                     style={{
                       background:
                         "radial-gradient(ellipse 85% 65% at 50% 0%, rgba(226, 43, 53, 0.2) 0%, transparent 75%)",
@@ -302,11 +298,10 @@ export function CommunitiesContent() {
                   />
                   <div className="relative z-10 flex items-center justify-between gap-4">
                     <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-[10px] border transition-colors duration-300 ${
-                        item.featured
+                      className={`flex h-9 w-9 items-center justify-center rounded-[10px] border transition-colors duration-300 ${item.featured
                           ? "border-[#E22B35]/40 bg-[#E22B35]/15 text-[#E22B35]"
                           : "border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] text-[#4B5563] dark:text-[#9AA3A6] group-hover:border-[#E22B35]/40 group-hover:bg-[#E22B35]/15 group-hover:text-[#E22B35]"
-                      }`}
+                        }`}
                     >
                       <IconComp className="h-4 w-4" />
                     </div>
@@ -408,13 +403,11 @@ export function CommunitiesContent() {
                   key={step.num}
                   type="button"
                   onClick={() => setActivePhaseIdx(idx)}
-                  className={`relative overflow-hidden text-left rounded-[16px] border p-7 lg:p-6 flex-col justify-between min-h-[340px] sm:min-h-[360px] lg:min-h-[220px] transition-all duration-300 cursor-pointer ${
-                    isActive ? "flex" : "hidden lg:flex"
-                  } ${
-                    isActive
+                  className={`relative overflow-hidden text-left rounded-[16px] border p-7 lg:p-6 flex-col justify-between min-h-[340px] sm:min-h-[360px] lg:min-h-[220px] transition-all duration-300 cursor-pointer ${isActive ? "flex" : "hidden lg:flex"
+                    } ${isActive
                       ? "border-[#E22B35]/75 bg-[#FFF5F5] dark:bg-[#0F0A0B] shadow-[0_0_28px_rgba(226,43,53,0.14)]"
                       : "border-black/10 dark:border-white/10 bg-[#F8F9FB] dark:bg-[#0A0A0C] hover:border-black/25 dark:hover:border-white/25"
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <div
@@ -436,11 +429,10 @@ export function CommunitiesContent() {
                   </div>
                   <div className="relative z-10 mt-8 flex items-center justify-between gap-3">
                     <span
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border transition-colors ${
-                        isActive
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border transition-colors ${isActive
                           ? "border-[#E22B35]/55 bg-[#E22B35]/15 text-[#E22B35]"
                           : "border-black/10 bg-black/[0.03] text-[#6B7280] dark:border-white/10 dark:bg-white/[0.03] dark:text-[#9AA3A6]"
-                      }`}
+                        }`}
                     >
                       <PhaseIcon className="h-4 w-4" />
                     </span>
@@ -474,13 +466,12 @@ export function CommunitiesContent() {
                     className="relative flex items-center justify-center cursor-pointer"
                   >
                     <span
-                      className={`-mt-[12px] inline-flex items-center justify-center rounded-[5px] px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-all duration-300 ${
-                        isActive
+                      className={`-mt-[12px] inline-flex items-center justify-center rounded-[5px] px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-all duration-300 ${isActive
                           ? "bg-[#E22B35] text-[#FFFFFF] shadow-[0_0_16px_rgba(226,43,53,0.65)]"
                           : reached
                             ? "border border-[#E22B35]/50 bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#131314] dark:text-[#FFFFFF]"
                             : "border border-black/15 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#6B7280]"
-                      }`}
+                        }`}
                     >
                       {step.num}
                     </span>
