@@ -169,7 +169,7 @@ export function Industries() {
       />
 
       {/* Sticky Full-Screen Desktop Stage */}
-      <div className="lg:sticky lg:top-0 lg:h-screen relative w-full lg:min-h-screen flex flex-col justify-center py-12 sm:py-16 lg:py-8 overflow-hidden">
+      <div className="lg:sticky lg:top-0 lg:h-screen relative w-full lg:min-h-screen flex flex-col justify-center py-12 sm:py-16 lg:pt-[96px] lg:pb-6 overflow-hidden">
         {/* Inner Top Edge Seamless Fade */}
         <div
           aria-hidden="true"
@@ -208,12 +208,12 @@ export function Industries() {
           className="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay bg-film-grain"
         />
 
-        <div className="relative z-10 editorial-container flex flex-col gap-6">
+        <div className="relative z-10 editorial-container flex flex-col gap-5 lg:gap-5">
           {/* Fast Left-to-Right Faded Reveal Header */}
           <div className="flex flex-col items-center text-center">
             <h2
               aria-label="Technology put to work, across industries."
-              className="text-[26px] sm:text-[44px] lg:text-[48px] font-black leading-[1.08] sm:leading-[1.06] tracking-[-0.025em] max-w-3xl transition-[clip-path,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="text-[26px] sm:text-[38px] lg:text-[42px] xl:text-[46px] font-black leading-[1.08] sm:leading-[1.06] tracking-[-0.025em] max-w-4xl transition-[clip-path,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 clipPath: inView ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)",
                 opacity: inView ? 1 : 0,
@@ -225,7 +225,7 @@ export function Industries() {
             </h2>
 
             <p
-              className={`mt-4 text-[14px] sm:text-[15px] leading-[1.65] text-[#4B5563] dark:text-[#9AA3A6] max-w-3xl transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] ${inView
+              className={`mt-3 lg:mt-3 text-[14px] sm:text-[14.5px] leading-[1.55] text-[#4B5563] dark:text-[#9AA3A6] max-w-3xl transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] ${inView
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4 pointer-events-none"
                 }`}
@@ -254,9 +254,9 @@ export function Industries() {
               className="relative w-full rounded-[22px] bg-white/85 dark:bg-[#12141A]/55 backdrop-blur-2xl border border-[#131314]/12 dark:border-white/20 overflow-hidden shadow-[0_24px_70px_rgba(15,23,42,0.12)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.75)]"
               style={{ perspective: "1800px" }}
             >
-              <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[340px] sm:min-h-[380px] lg:min-h-[410px]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[320px] sm:min-h-[360px] lg:min-h-0 lg:h-[clamp(330px,46vh,420px)]">
                 {/* Left Glass Notebook Page: Editorial Content + < > Page Controls */}
-                <div className="relative p-5 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 sm:gap-8 border-b lg:border-b-0 lg:border-r border-[#131314]/10 dark:border-white/15 bg-[#F8FAFC]/80 dark:bg-white/[0.03] backdrop-blur-xl">
+                <div className="relative p-5 sm:p-8 lg:p-9 flex flex-col justify-between gap-5 sm:gap-6 border-b lg:border-b-0 lg:border-r border-[#131314]/10 dark:border-white/15 bg-[#F8FAFC]/80 dark:bg-white/[0.03] backdrop-blur-xl">
                   {/* Spine Shadow */}
                   <div
                     aria-hidden="true"
@@ -278,16 +278,16 @@ export function Industries() {
                       {INDUSTRY_ROWS[activeIndex].label}
                     </span>
 
-                    <h3 className="text-[21px] sm:text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#131314] dark:text-[#ffffff]">
+                    <h3 className="text-[21px] sm:text-[28px] xl:text-[31px] font-bold leading-[1.15] tracking-[-0.02em] text-[#131314] dark:text-[#ffffff]">
                       {INDUSTRY_ROWS[activeIndex].headline}
                     </h3>
 
-                    <p className="text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#4B5563] dark:text-[#C6CCCD] pt-1 sm:pt-2">
+                    <p className="text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#4B5563] dark:text-[#C6CCCD] pt-1">
                       {INDUSTRY_ROWS[activeIndex].description}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-[#131314]/10 dark:border-white/10">
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pt-4 border-t border-[#131314]/10 dark:border-white/10">
                     <BrandButton
                       href={INDUSTRY_ROWS[activeIndex].href}
                       tone="light"
@@ -319,7 +319,7 @@ export function Industries() {
 
                 {/* Right Glass Notebook Page: 3D Folding Pages Around Center Spine */}
                 <div
-                  className="relative min-h-[220px] sm:min-h-[300px] lg:min-h-[450px] bg-[#0B0C10]/60 overflow-hidden"
+                  className="relative min-h-[220px] sm:min-h-[300px] lg:min-h-0 lg:h-full bg-[#0B0C10]/60 overflow-hidden"
                   style={{ transformStyle: "preserve-3d" }}
                 >
                   {INDUSTRY_ROWS.map((row, idx) => {

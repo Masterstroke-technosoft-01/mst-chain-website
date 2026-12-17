@@ -122,7 +122,7 @@ export function BlogSection({ posts }: { posts?: HomeBlogPost[] }) {
   return (
     <section
       aria-label="Blog and Community"
-      className="relative z-40 w-full pt-20 pb-20 sm:pt-24 sm:pb-24 lg:pt-28 lg:pb-[calc(7rem+max(0px,calc((100vh-600px)/2)))] overflow-hidden"
+      className="relative z-40 w-full py-20 sm:py-24 lg:py-28 overflow-hidden"
       style={{
         background: isLight
           ? "linear-gradient(180deg, #F7F6F2 0%, #FFFFFF 50%, #F7F6F2 100%)"
