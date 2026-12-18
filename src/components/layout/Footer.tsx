@@ -145,7 +145,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Developer Hub", href: "/developer-hub" },
       { label: "Validators", href: "/validator" },
       { label: "Documentation", href: "https://docs.mstblockchain.com/" },
-      { label: "Mainnet", href: "https://mstblockchain.com/portal/tokens-scan" },
+      { label: "Mainnet", href: "https://mstscan" },
       { label: "SARAL Protocol", href: "/protocol#saral" },
       { label: "WASMify", href: "/protocol#wasmify" },
       { label: "FortunX", href: "/protocol#fortunx" },

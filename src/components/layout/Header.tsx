@@ -174,7 +174,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Prooflens",
             description: "On-chain document verification lens",
-            href: "https://mst-prooflens-production.up.railway.app/",
+            href: "https://prooflens.mstblockchain.com/",
           },
         ],
       },
@@ -451,47 +451,8 @@ export function Header() {
 
             {/* Right: Brand CTA */}
             <div className="hidden lg:flex items-center gap-3.5">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={theme !== "light"}
-                aria-label={
-                  theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
-                }
-                title={
-                  theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
-                }
-                onClick={toggleTheme}
-                className={`relative inline-flex items-center rounded-full p-[3px] w-[60px] h-[32px] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] shadow-xs ${theme === "light"
-                    ? "bg-[#111318] border border-black/20"
-                    : "bg-[#FFFFFF] border border-white/25"
-                  }`}
-              >
-                <span
-                  className={`relative flex items-center justify-center rounded-full w-[26px] h-[26px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${theme === "light"
-                      ? "translate-x-0 bg-[#FFFFFF] text-[#111318]"
-                      : "translate-x-[28px] bg-[#08090B] text-[#FFFFFF]"
-                    }`}
-                >
-                  {theme === "light" ? (
-                    <Sun className="w-3.5 h-3.5 text-[#e22b35]" />
-                  ) : (
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                      className="w-4 h-4"
-                    >
-                      <path d="M13.5 4.2a7.8 7.8 0 1 0 6.3 12.35A6.4 6.4 0 0 1 13.5 4.2Z" />
-                      <path d="M17.5 4.5l.65 1.35 1.35.65-1.35.65-.65 1.35-.65-1.35-1.35-.65 1.35-.65z" />
-                      <path d="M20.3 8.2l.4.85.85.4-.85.4-.4.85-.4-.85-.85-.4.85-.4z" />
-                    </svg>
-                  )}
-                </span>
-              </button>
-
               <BrandButton
-                href="https://docs.mstblockchain.com/developer-docs"
+                href="https://docs.mstchain.com/"
                 external
                 tone={theme === "light" ? "dark" : "light"}
                 size="compact"
@@ -502,44 +463,6 @@ export function Header() {
 
             {/* Mobile Controls: Menu Trigger */}
             <div className="flex lg:hidden items-center gap-2.5">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={theme !== "light"}
-                aria-label={
-                  theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
-                }
-                title={
-                  theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
-                }
-                onClick={toggleTheme}
-                className={`relative inline-flex items-center rounded-full p-[3px] w-[52px] h-[28px] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] shadow-xs ${theme === "light"
-                    ? "bg-[#111318] border border-black/20"
-                    : "bg-[#FFFFFF] border border-white/25"
-                  }`}
-              >
-                <span
-                  className={`relative flex items-center justify-center rounded-full w-[22px] h-[22px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${theme === "light"
-                      ? "translate-x-0 bg-[#FFFFFF] text-[#111318]"
-                      : "translate-x-[24px] bg-[#08090B] text-[#FFFFFF]"
-                    }`}
-                >
-                  {theme === "light" ? (
-                    <Sun className="w-3 h-3 text-[#e22b35]" />
-                  ) : (
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                      className="w-3.5 h-3.5"
-                    >
-                      <path d="M13.5 4.2a7.8 7.8 0 1 0 6.3 12.35A6.4 6.4 0 0 1 13.5 4.2Z" />
-                      <path d="M17.5 4.5l.65 1.35 1.35.65-1.35.65-.65 1.35-.65-1.35-1.35-.65 1.35-.65z" />
-                      <path d="M20.3 8.2l.4.85.85.4-.85.4-.4.85-.4-.85-.85-.4.85-.4z" />
-                    </svg>
-                  )}
-                </span>
-              </button>
               <button
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
@@ -770,7 +693,7 @@ export function Header() {
           </nav>
 
           <BrandButton
-            href="https://docs.mstblockchain.com/developer-docs"
+            href="https://docs.mstchain.com/"
             external
             tone={theme === "light" ? "dark" : "light"}
             size="default"

@@ -1730,7 +1730,7 @@ function HackFundScaleSection() {
 
             <div className="mt-7">
               <BrandButton
-                href="https://build.mstblockchain.com/"
+                href="https://build.mstchain.com/"
                 external
                 tone={isLight ? "dark" : "light"}
                 size="default"
@@ -1763,7 +1763,7 @@ function HackFundScaleSection() {
 
             <div className="mt-7">
               <BrandButton
-                href="https://build.mstblockchain.com/"
+                href="https://build.mstchain.com/"
                 external
                 tone={isLight ? "dark" : "light"}
                 size="default"
@@ -1814,7 +1814,7 @@ export default function DeveloperHubPage() {
                 <span className="text-[#e22b35]">Streak: 48d</span>
                 <span className="hidden sm:inline text-[#9CA3AF] dark:text-white/25">·</span>
                 <a
-                  href="https://github.com"
+                  href="https://github.com/mst-chain"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#131314]/15 dark:border-white/12 bg-[#F8F9FA] dark:bg-white/[0.04] px-2.5 py-1 text-[10.5px] text-[#131314] dark:text-white/85 transition-colors hover:border-[#e22b35]"
@@ -1898,11 +1898,11 @@ export default function DeveloperHubPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
-                <BrandButton href="#connect-deploy-call" tone={isLight ? "dark" : "light"} size="lg">
+                <BrandButton href="https://docs.mstchain.com/" tone={isLight ? "dark" : "light"} size="lg">
                   Read the docs
                 </BrandButton>
                 <BrandButton
-                  href="https://testnet.mstscan.com"
+                  href="https://faucet.mstblockchain.com/"
                   external
                   tone={isLight ? "light" : "dark"}
                   size="lg"

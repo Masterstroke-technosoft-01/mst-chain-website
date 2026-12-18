@@ -139,7 +139,7 @@ export function BuildersSection() {
                   : "opacity-0 translate-y-3"
               }`}
             >
-              <BrandButton href="/developers" tone="light" size="default">
+              <BrandButton href="/developer-hub" tone="light" size="default">
                 Visit The Resource Hub
               </BrandButton>
             </div>

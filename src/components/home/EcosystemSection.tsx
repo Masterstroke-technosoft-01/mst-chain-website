@@ -41,8 +41,8 @@ const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     image: "/images/ecosystem/avinyX.jpg",
     description:
       "Transform video, image and enterprise data into real-time insights, predictive intelligence and automated actions. Avinyx connects your operations to help reduce risks, improve efficiency and make smarter decisions.",
-    highlights: ["24/7 Copilot", "Contract Help", "Guided Flows"],
-    href: "https://buddy.mstblockchain.com/",
+    highlights: ["VMS", "AI Analytics", "Predictive Intelligence"],
+    href: "https://www.avinyx.ai/",
     external: true,
   },
   {
@@ -52,8 +52,8 @@ const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     image: "/images/ecosystem/realX.jpg",
     description:
       "Invest in institutional-grade commercial properties with full legal ownership — not a fund unit, not a share in a company. Your rights, enforceable under Indian law, recorded on blockchain.",
-    highlights: ["3s Settlement", "~0.001 MSTC", "Drop-In SDK"],
-    href: "https://chainpay.biz/",
+    highlights: ["Real Estate", "Legal Ownership", "Blockchain Records"],
+    href: "https://www.realx.in/",
     external: true,
   },
   {
@@ -109,8 +109,8 @@ const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     description:
       "High speed token swaps, liquidity routing, and instant settlement across the MST network. Engineered for low slippage execution, deep multi pool routing, and transparent on chain order settlement so institutional desks and retail traders get predictable pricing at scale.",
     highlights: ["Instant Swaps", "Smart Routing", "Low Slippage"],
-    href: "/developer-hub",
-    external: false,
+    href: "https://rapiddex.io/",
+    external: true,
   },
 ];
 

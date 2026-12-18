@@ -808,7 +808,7 @@ export function HeroSection() {
                 Talk to Our Team
               </BrandButton>
               <BrandButton
-                href="https://docs.mstblockchain.com/developer-docs"
+                href="https://docs.mstchain.com"
                 external
                 tone="light"
                 size="lg"
