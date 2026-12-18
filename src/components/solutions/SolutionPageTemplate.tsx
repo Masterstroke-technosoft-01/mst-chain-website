@@ -128,10 +128,10 @@ export interface SolutionPageConfig {
   capabilitiesTitleTop: string;
   capabilitiesTitleAccent: string;
   capabilities: SolutionCapabilityItem[];
-  deploymentTitleTop: string;
-  deploymentTitleAccent: string;
-  deploymentSubtitle: string;
-  deployments: SolutionDeploymentItem[];
+  deploymentTitleTop?: string;
+  deploymentTitleAccent?: string;
+  deploymentSubtitle?: string;
+  deployments?: SolutionDeploymentItem[];
   networkTable?: SolutionNetworkTable;
   caseStudiesTitleTop: string;
   caseStudiesTitleAccent: string;
@@ -144,6 +144,7 @@ export interface SolutionPageConfig {
   engageTitleTop: string;
   engageTitleAccent: string;
   engagePhases: SolutionPhaseItem[];
+  replaceDeployWithEngage?: boolean;
   hideEngage?: boolean;
   hackFundScale?: SolutionHackFundSection;
   hideContact?: boolean;
@@ -381,7 +382,7 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
       window.removeEventListener("scroll", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [config.deployments.length]);
+  }, [config.deployments?.length]);
 
   useEffect(() => {
     const section = engageScrollRef.current;
@@ -392,7 +393,9 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
       rafId = 0;
       const rect = section.getBoundingClientRect();
       const stickyOffset = window.innerWidth < 1024 ? 56 : 64;
-      const scrollable = rect.height - window.innerHeight - stickyOffset;
+      const stickyHeight =
+        engageReveal.ref.current?.offsetHeight ?? window.innerHeight - stickyOffset;
+      const scrollable = rect.height - stickyHeight;
       if (scrollable <= 0) return;
       const progress = Math.max(
         0,
@@ -411,12 +414,15 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
       }
     };
 
+    updateEngageOnScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [config.engagePhases.length]);
+  }, [config.engagePhases.length, engageReveal.ref]);
 
   const activeCap = config.capabilities[activeCapIdx] ?? config.capabilities[0];
   const activePhase =
@@ -428,6 +434,135 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
     setSubmitted(true);
     setFormState({ name: "", email: "", useCase: "" });
   };
+
+  const engageSection = (
+    <section
+      ref={engageScrollRef}
+      className="relative border-t border-black/10 dark:border-white/10 min-h-[260vh] lg:min-h-[280vh]"
+    >
+      <div
+        ref={engageReveal.ref}
+        className="editorial-container py-10 sm:py-12 lg:py-20 sticky top-14 lg:top-16"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <RevealText
+            as="h2"
+            active={engageReveal.inView}
+            delay={0.08}
+            stagger={0.1}
+            lines={[
+              config.engageTitleTop,
+              config.engageTitleAccent,
+            ]}
+            lineClassNames={["text-[#131314] dark:text-[#FFFFFF]", "text-[#E22B35]"]}
+            className="text-[28px] sm:text-[38px] lg:text-[44px] font-black uppercase leading-[1.04] tracking-[-0.025em]"
+            style={{
+              fontFamily:
+                'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
+            }}
+          />
+          {activePhase && (
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B7280] dark:text-[#9AA3A6]">
+              PHASE {activePhase.num} · {activePhase.title.toUpperCase()}
+            </span>
+          )}
+        </div>
+
+        <div className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-4 gap-5">
+          {config.engagePhases.map((phase, idx) => {
+            const isActive = idx === activePhaseIdx;
+            const PhaseIcon = [Compass, Terminal, Rocket, ShieldCheck][
+              idx % 4
+            ];
+            return (
+              <button
+                key={phase.num}
+                type="button"
+                onClick={() => setActivePhaseIdx(idx)}
+                className={`relative overflow-hidden text-left rounded-[16px] border p-7 lg:p-6 flex-col justify-between min-h-[340px] sm:min-h-[360px] lg:min-h-[220px] transition-all duration-300 cursor-pointer ${
+                  isActive ? "flex" : "hidden lg:flex"
+                } ${
+                  isActive
+                    ? "border-[#E22B35]/75 bg-[#FFF5F5] dark:bg-[#0F0A0B] shadow-[0_0_28px_rgba(226,43,53,0.14)]"
+                    : "border-black/10 dark:border-white/10 bg-[#F8F9FB] dark:bg-[#0A0A0C] hover:border-black/25 dark:hover:border-white/25"
+                }`}
+              >
+                {isActive && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, transparent 35%, rgba(226, 43, 53, 0.14) 100%), radial-gradient(ellipse 90% 70% at 25% 100%, rgba(226, 43, 53, 0.12) 0%, transparent 75%)",
+                    }}
+                  />
+                )}
+                <div className="relative z-10">
+                  <h3 className="text-[22px] lg:text-[18px] font-bold text-[#131314] dark:text-[#FFFFFF]">
+                    {phase.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] lg:text-[13px] leading-[1.6] text-[#4B5563] dark:text-[#9AA3A6]">
+                    {phase.description}
+                  </p>
+                </div>
+                <div className="relative z-10 mt-8 flex items-center justify-between gap-3">
+                  <span
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border transition-colors ${
+                      isActive
+                        ? "border-[#E22B35]/55 bg-[#E22B35]/15 text-[#E22B35]"
+                        : "border-black/10 bg-black/[0.03] text-[#6B7280] dark:border-white/10 dark:bg-white/[0.03] dark:text-[#9AA3A6]"
+                    }`}
+                  >
+                    <PhaseIcon className="h-4 w-4" />
+                  </span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#6B7280] dark:text-[#9AA3A6] text-right">
+                    {phase.footerTag}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Horizontal Progress Line with Phase Pills */}
+        <div className="relative mt-10">
+          <div className="h-[2px] w-full bg-black/10 dark:bg-white/10" />
+          <div
+            className="absolute top-0 left-0 h-[2px] bg-[#E22B35] shadow-[0_0_10px_rgba(226,43,53,0.6)] transition-all duration-300"
+            style={{
+              width: `${(activePhaseIdx / Math.max(1, config.engagePhases.length - 1)) * 100}%`,
+            }}
+          />
+          <div className="flex items-center justify-between">
+            {config.engagePhases.map((phase, idx) => {
+              const isActive = idx === activePhaseIdx;
+              const reached = idx <= activePhaseIdx;
+              return (
+                <button
+                  key={phase.num}
+                  type="button"
+                  onClick={() => setActivePhaseIdx(idx)}
+                  className="relative flex items-center justify-center cursor-pointer"
+                >
+                  <span
+                    className={`-mt-[12px] inline-flex items-center justify-center rounded-[5px] px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-all duration-300 ${
+                      isActive
+                        ? "bg-[#E22B35] text-[#FFFFFF] shadow-[0_0_16px_rgba(226,43,53,0.65)]"
+                        : reached
+                          ? "border border-[#E22B35]/50 bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#131314] dark:text-[#FFFFFF]"
+                          : "border border-black/15 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#6B7280]"
+                    }`}
+                  >
+                    {phase.num}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <main className="flex-1 bg-[#FFFFFF] dark:bg-[#000000] text-[#131314] dark:text-[#F5F5F5] overflow-x-clip">
@@ -690,7 +825,7 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
         </div>
       </section>
 
-      {/* 3. Network Details Table (when configured) OR Deployment Models */}
+      {/* 3. Network Details Table OR From Idea to Production OR Deployment Models */}
       {config.networkTable ? (
         <section
           id="network"
@@ -886,6 +1021,8 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
             </div>
           </div>
         </section>
+      ) : config.replaceDeployWithEngage ? (
+        engageSection
       ) : (
         <section
           ref={deployScrollRef}
@@ -923,7 +1060,7 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
             </div>
 
             <div className="mx-auto mt-2 max-w-[960px] relative h-[430px] sm:h-[450px] md:h-[370px] overflow-hidden">
-              {config.deployments.map((item, idx) => (
+              {(config.deployments ?? []).map((item, idx) => (
                 <div
                   key={item.title}
                   ref={(el) => {
@@ -1162,9 +1299,23 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
             </span>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div
+            className={`mt-8 grid grid-cols-1 sm:grid-cols-2 ${
+              config.complianceItems.length === 5
+                ? "lg:grid-cols-6"
+                : "lg:grid-cols-3"
+            } gap-5`}
+          >
             {config.complianceItems.map((item, idx) => {
-              const cardClassName = `group relative overflow-hidden rounded-[14px] border border-black/10 dark:border-white/10 bg-[#F8F9FB] dark:bg-[#0B0B0E] p-7 min-h-[126px] flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#E22B35]/55 ${
+              const spanClass =
+                config.complianceItems.length === 5
+                  ? idx < 3
+                    ? "lg:col-span-2"
+                    : idx === 4
+                      ? "sm:col-span-2 lg:col-span-3"
+                      : "lg:col-span-3"
+                  : "";
+              const cardClassName = `group relative overflow-hidden rounded-[14px] border border-black/10 dark:border-white/10 bg-[#F8F9FB] dark:bg-[#0B0B0E] p-7 min-h-[126px] flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#E22B35]/55 ${spanClass} ${
                 item.href ? "cursor-pointer" : ""
               } ${
                 compReveal.inView
@@ -1244,134 +1395,7 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
       </section>
 
       {/* 6. From Idea to Production (Scroll-Driven 4-Phase Timeline) */}
-      {!config.hideEngage && (
-      <section
-        ref={engageScrollRef}
-        className="relative border-t border-black/10 dark:border-white/10 min-h-[260vh] lg:min-h-[280vh]"
-      >
-        <div
-          ref={engageReveal.ref}
-          className="editorial-container py-10 sm:py-12 lg:py-20 sticky top-14 lg:top-16"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <RevealText
-              as="h2"
-              active={engageReveal.inView}
-              delay={0.08}
-              stagger={0.1}
-              lines={[
-                config.engageTitleTop,
-                config.engageTitleAccent,
-              ]}
-              lineClassNames={["text-[#131314] dark:text-[#FFFFFF]", "text-[#E22B35]"]}
-              className="text-[28px] sm:text-[38px] lg:text-[44px] font-black uppercase leading-[1.04] tracking-[-0.025em]"
-              style={{
-                fontFamily:
-                  'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
-              }}
-            />
-            {activePhase && (
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B7280] dark:text-[#9AA3A6]">
-                PHASE {activePhase.num} · {activePhase.title.toUpperCase()}
-              </span>
-            )}
-          </div>
-
-          <div className="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-4 gap-5">
-            {config.engagePhases.map((phase, idx) => {
-              const isActive = idx === activePhaseIdx;
-              const PhaseIcon = [Compass, Terminal, Rocket, ShieldCheck][
-                idx % 4
-              ];
-              return (
-                <button
-                  key={phase.num}
-                  type="button"
-                  onClick={() => setActivePhaseIdx(idx)}
-                  className={`relative overflow-hidden text-left rounded-[16px] border p-7 lg:p-6 flex-col justify-between min-h-[340px] sm:min-h-[360px] lg:min-h-[220px] transition-all duration-300 cursor-pointer ${
-                    isActive ? "flex" : "hidden lg:flex"
-                  } ${
-                    isActive
-                      ? "border-[#E22B35]/75 bg-[#FFF5F5] dark:bg-[#0F0A0B] shadow-[0_0_28px_rgba(226,43,53,0.14)]"
-                      : "border-black/10 dark:border-white/10 bg-[#F8F9FB] dark:bg-[#0A0A0C] hover:border-black/25 dark:hover:border-white/25"
-                  }`}
-                >
-                  {isActive && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          "linear-gradient(180deg, transparent 35%, rgba(226, 43, 53, 0.14) 100%), radial-gradient(ellipse 90% 70% at 25% 100%, rgba(226, 43, 53, 0.12) 0%, transparent 75%)",
-                      }}
-                    />
-                  )}
-                  <div className="relative z-10">
-                    <h3 className="text-[22px] lg:text-[18px] font-bold text-[#131314] dark:text-[#FFFFFF]">
-                      {phase.title}
-                    </h3>
-                    <p className="mt-3 text-[15px] lg:text-[13px] leading-[1.6] text-[#4B5563] dark:text-[#9AA3A6]">
-                      {phase.description}
-                    </p>
-                  </div>
-                  <div className="relative z-10 mt-8 flex items-center justify-between gap-3">
-                    <span
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border transition-colors ${
-                        isActive
-                          ? "border-[#E22B35]/55 bg-[#E22B35]/15 text-[#E22B35]"
-                          : "border-black/10 bg-black/[0.03] text-[#6B7280] dark:border-white/10 dark:bg-white/[0.03] dark:text-[#9AA3A6]"
-                      }`}
-                    >
-                      <PhaseIcon className="h-4 w-4" />
-                    </span>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#6B7280] dark:text-[#9AA3A6] text-right">
-                      {phase.footerTag}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Horizontal Progress Line with Phase Pills */}
-          <div className="relative mt-10">
-            <div className="h-[2px] w-full bg-black/10 dark:bg-white/10" />
-            <div
-              className="absolute top-0 left-0 h-[2px] bg-[#E22B35] shadow-[0_0_10px_rgba(226,43,53,0.6)] transition-all duration-300"
-              style={{
-                width: `${(activePhaseIdx / Math.max(1, config.engagePhases.length - 1)) * 100}%`,
-              }}
-            />
-            <div className="flex items-center justify-between">
-              {config.engagePhases.map((phase, idx) => {
-                const isActive = idx === activePhaseIdx;
-                const reached = idx <= activePhaseIdx;
-                return (
-                  <button
-                    key={phase.num}
-                    type="button"
-                    onClick={() => setActivePhaseIdx(idx)}
-                    className="relative flex items-center justify-center cursor-pointer"
-                  >
-                    <span
-                      className={`-mt-[12px] inline-flex items-center justify-center rounded-[5px] px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-all duration-300 ${
-                        isActive
-                          ? "bg-[#E22B35] text-[#FFFFFF] shadow-[0_0_16px_rgba(226,43,53,0.65)]"
-                          : reached
-                            ? "border border-[#E22B35]/50 bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#131314] dark:text-[#FFFFFF]"
-                            : "border border-black/15 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#6B7280]"
-                      }`}
-                    >
-                      {phase.num}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-      )}
+      {!config.hideEngage && !config.replaceDeployWithEngage && engageSection}
 
       {/* 6b. Hack, fund, scale. (when configured, e.g. /builders) */}
       {config.hackFundScale && (

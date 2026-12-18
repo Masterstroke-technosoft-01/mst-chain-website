@@ -239,3 +239,129 @@ html[data-theme="dark"] .bg-micro-dots {
 .mega-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Interoperability conceptual SVG diagrams & step timeline */
+@keyframes iop-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.iop-svg {
+  width: 100%;
+  height: auto;
+}
+.iop-svg text {
+  font-family: Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif;
+}
+.iop-svg .t-strong {
+  fill: #131314;
+  font-weight: 700;
+}
+.iop-svg .t-muted {
+  fill: #6B7280;
+}
+.iop-svg .t-red {
+  fill: #E22B35;
+  font-weight: 700;
+}
+.iop-svg .box {
+  fill: #F8F9FB;
+  stroke: rgba(19, 19, 20, 0.12);
+}
+.iop-svg .box-soft {
+  fill: #FFFFFF;
+  stroke: rgba(19, 19, 20, 0.1);
+}
+.iop-svg .box-red {
+  fill: #FFF5F5;
+  stroke: rgba(226, 43, 53, 0.75);
+}
+.iop-svg .ln {
+  stroke: rgba(19, 19, 20, 0.22);
+  fill: none;
+}
+.iop-svg .ln-red {
+  stroke: #E22B35;
+  fill: none;
+}
+.iop-svg .flow {
+  stroke: #E22B35;
+  fill: none;
+  stroke-dasharray: 5 7;
+  animation: iop-dash 1.4s linear infinite;
+}
+.iop-svg .node {
+  fill: #E22B35;
+}
+.iop-svg .pub {
+  fill: rgba(226, 43, 53, 0.85);
+}
+.iop-svg .lk {
+  fill: none;
+  stroke: #9AA3A6;
+  stroke-width: 1.6;
+}
+
+html[data-theme="dark"] .iop-svg .t-strong {
+  fill: #FFFFFF;
+}
+html[data-theme="dark"] .iop-svg .t-muted {
+  fill: #9AA3A6;
+}
+html[data-theme="dark"] .iop-svg .box {
+  fill: #0A0A0C;
+  stroke: rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"] .iop-svg .box-soft {
+  fill: rgba(255, 255, 255, 0.025);
+  stroke: rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"] .iop-svg .box-red {
+  fill: #0F0A0B;
+}
+html[data-theme="dark"] .iop-svg .ln {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+
+.iop-hero-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(19, 19, 20, 0.1);
+  background: #F3F4F6;
+}
+html[data-theme="dark"] .iop-hero-panel {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #0A0A0C;
+}
+
+.iop-steps {
+  position: relative;
+}
+.iop-steps::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: linear-gradient(180deg, #E22B35, rgba(226, 43, 53, 0.15));
+}
+@media (min-width: 1024px) {
+  .iop-steps::before {
+    left: 0;
+    right: 0;
+    top: 19px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, #E22B35, rgba(226, 43, 53, 0.15));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iop-svg .flow {
+    animation: none;
+  }
+}

@@ -24,15 +24,9 @@ export default async function BlogsPage() {
     .filter((p, i, arr) => p.slug !== lead?.slug && arr.findIndex((x) => x.slug === p.slug) === i)
     .slice(0, 5);
 
-  const stats = [
-    { label: "Articles", value: posts.length },
-    { label: "Topics", value: topics.length },
-    { label: "Contributors", value: new Set(posts.map((p) => p.author.name)).size },
-  ];
-
   return (
     <main className="flex-1 overflow-x-clip pt-[68px] sm:pt-[72px] bg-[#FFFFFF] dark:bg-[#000000] text-[#131314] dark:text-[#F5F5F5]">
-      <BlogHero lead={lead} picks={picks} stats={stats} />
+      <BlogHero lead={lead} picks={picks} />
       <BlogExplorer posts={posts} topics={topics} />
       <NewsletterSection />
     </main>

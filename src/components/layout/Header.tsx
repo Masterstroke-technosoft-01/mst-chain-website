@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, Sun } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BrandButton } from "@/components/ui/Button";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import {
@@ -27,6 +27,8 @@ type MegaColumn = {
   compact?: boolean;
   /** Spans two column slots and scrolls inside the panel's fixed height. */
   scroll?: boolean;
+  /** Spans two column slots and lays items out side by side in a 2-column grid. */
+  twoCol?: boolean;
 };
 
 type NavSection = {
@@ -50,26 +52,6 @@ const NAV_SECTIONS: NavSection[] = [
       href: "/enterprise",
     },
     columns: [
-      {
-        heading: "For",
-        items: [
-          {
-            label: "Enterprises",
-            description: "Production Layer-1 rails with predictable fees",
-            href: "/enterprise",
-          },
-          {
-            label: "Builders",
-            description: "EVM + WASMify smart contract infrastructure",
-            href: "/builders",
-          },
-          {
-            label: "Communities",
-            description: "Fractional validator ownership & governance",
-            href: "/communities",
-          },
-        ],
-      },
       {
         heading: "Use Cases",
         compact: true,
@@ -107,7 +89,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Documentation",
             description: "Architecture specs & deployment guides",
-            href: "https://docs.mstblockchain.com/",
+            href: "https://docs.mstchain.com/",
             external: true,
           },
         ],
@@ -118,7 +100,13 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Mainnet",
             description: "Live PoSA production network",
-            href: "https://mstblockchain.com/portal/tokens-scan",
+            href: "https://mstscan.com/",
+            external: true,
+          },
+          {
+            label: "Coral",
+            description: "Public test network",
+            href: "https://coral.mstscan.com/",
             external: true,
           },
         ],
@@ -128,17 +116,17 @@ const NAV_SECTIONS: NavSection[] = [
         items: [
           {
             label: "SARAL Protocol",
-            description: "Streamlined enterprise deployment workflow",
+            description: "Simplifying Web3 Access with Non Custodial Key Infrastructure",
             href: "/protocol#saral",
           },
           {
             label: "WASMify",
-            description: "WebAssembly runtime alongside EVM",
+            description: "Securely Connecting Blockchains to the Real World with ZK Powered Trust",
             href: "/protocol#wasmify",
           },
           {
             label: "FortunX",
-            description: "Non-custodial atomic swap settlement",
+            description: "Commit. Reveal. Trust.",
             href: "/protocol#fortunx",
           },
         ],
@@ -156,6 +144,7 @@ const NAV_SECTIONS: NavSection[] = [
     columns: [
       {
         heading: "Products & dApps",
+        twoCol: true,
         items: [
           {
             label: "BridgeKey",
@@ -177,6 +166,16 @@ const NAV_SECTIONS: NavSection[] = [
             description: "Instant verifiable credentials",
             href: "https://proofeasy.io/",
           },
+          {
+            label: "CivicAI",
+            description: "AI-powered civic engagement platform",
+            href: "https://civicai.mstblockchain.com/",
+          },
+          {
+            label: "Prooflens",
+            description: "On-chain document verification lens",
+            href: "https://mst-prooflens-production.up.railway.app/",
+          },
         ],
       },
       {
@@ -185,7 +184,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "MST DAO",
             description: "On-chain stake-backed governance",
-            href: "/mst-dao",
+            href: "https://dao.mstblockchain.com/",
           },
           {
             label: "Ambassadors",
@@ -210,7 +209,7 @@ const NAV_SECTIONS: NavSection[] = [
     label: "About",
     featured: {
       tag: "About MST",
-      title: "Engineered by Masterstroke Technosoft in Pune.",
+      title: "Engineered by MST Chain.",
       image: "/images/navbar/About_section_img.png",
       href: "/about-us",
     },
@@ -220,7 +219,7 @@ const NAV_SECTIONS: NavSection[] = [
         items: [
           {
             label: "About MST",
-            description: "Engineered by Masterstroke Technosoft",
+            description: "Engineered by MST Chain",
             href: "/about-us",
           },
           {
@@ -240,13 +239,33 @@ const NAV_SECTIONS: NavSection[] = [
           },
         ],
       },
+      {
+        heading: "Industries",
+        items: [
+          {
+            label: "Institutions",
+            description: "Tokenized assets & auditable settlement",
+            href: "/institutions",
+          },
+          {
+            label: "Government & Public Sector",
+            description: "Verifiable public records & civic registries",
+            href: "/government-public-sector",
+          },
+          {
+            label: "Education & Academics",
+            description: "Tamper-proof degrees & campus buildathons",
+            href: "/education-academics",
+          },
+        ],
+      },
     ],
   },
 ];
 
 export function Header() {
   const pathname = usePathname();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -263,7 +282,10 @@ export function Header() {
         pathname === "/about" ||
         pathname.startsWith("/about-us") ||
         pathname.startsWith("/blogs") ||
-        pathname.startsWith("/contact")
+        pathname.startsWith("/contact") ||
+        pathname.startsWith("/institutions") ||
+        pathname.startsWith("/government-public-sector") ||
+        pathname.startsWith("/education-academics")
       );
     }
     if (section.label === "Ecosystem") {
@@ -284,7 +306,6 @@ export function Header() {
     if (section.label === "Solution") {
       return (
         pathname.startsWith("/enterprise") ||
-        pathname.startsWith("/builders") ||
         pathname.startsWith("/communities") ||
         pathname.startsWith(USECASES_BASE_PATH)
       );
@@ -352,16 +373,16 @@ export function Header() {
     NAV_SECTIONS.find((s) => s.label === (openMenu ?? lastMenu)) ?? NAV_SECTIONS[0];
   const isMenuOpen = openMenu !== null;
 
-  // Column slots in the panel; a scrolling column takes two.
-  const slots = activeSection.columns.reduce((n, c) => n + (c.scroll ? 2 : 1), 0);
+  // Column slots in the panel; a scrolling or two-column section takes two.
+  const slots = activeSection.columns.reduce((n, c) => n + (c.scroll || c.twoCol ? 2 : 1), 0);
 
   return (
     <>
       <header
         ref={headerRef}
         className={`fixed top-0 inset-x-0 z-50 pointer-events-none transition-all duration-300 ease-out ${hidden && !mobileOpen
-            ? "-translate-y-full opacity-0"
-            : "translate-y-0 opacity-100"
+          ? "-translate-y-full opacity-0"
+          : "translate-y-0 opacity-100"
           }`}
         onMouseLeave={handleScheduleClose}
       >
@@ -413,12 +434,12 @@ export function Header() {
                       isActive ? setOpenMenu(null) : handleOpenMenu(section.label)
                     }
                     className={`py-2 text-[12px] leading-[18px] tracking-[0.08em] uppercase font-semibold transition-all duration-150 cursor-pointer ${isActive
-                        ? "text-[#131314] dark:text-[#ffffff] font-bold scale-105"
-                        : hasActive
-                          ? "text-[#6B7280] dark:text-[#9AA3A6] hover:text-[#131314] dark:hover:text-[#ffffff]"
-                          : isRouteActive
-                            ? "text-[#131314] dark:text-[#ffffff] font-bold"
-                            : "text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff] hover:font-bold hover:scale-105"
+                      ? "text-[#131314] dark:text-[#ffffff] font-bold scale-105"
+                      : hasActive
+                        ? "text-[#6B7280] dark:text-[#9AA3A6] hover:text-[#131314] dark:hover:text-[#ffffff]"
+                        : isRouteActive
+                          ? "text-[#131314] dark:text-[#ffffff] font-bold"
+                          : "text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff] hover:font-bold hover:scale-105"
                       }`}
                     aria-expanded={isActive}
                   >
@@ -428,7 +449,7 @@ export function Header() {
               })}
             </nav>
 
-            {/* Right: Theme Toggle + Brand CTA */}
+            {/* Right: Brand CTA */}
             <div className="hidden lg:flex items-center gap-3.5">
               <button
                 type="button"
@@ -441,18 +462,16 @@ export function Header() {
                   theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
                 }
                 onClick={toggleTheme}
-                className={`relative inline-flex items-center rounded-full p-[3px] w-[60px] h-[32px] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] shadow-xs ${
-                  theme === "light"
+                className={`relative inline-flex items-center rounded-full p-[3px] w-[60px] h-[32px] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] shadow-xs ${theme === "light"
                     ? "bg-[#111318] border border-black/20"
                     : "bg-[#FFFFFF] border border-white/25"
-                }`}
+                  }`}
               >
                 <span
-                  className={`relative flex items-center justify-center rounded-full w-[26px] h-[26px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    theme === "light"
+                  className={`relative flex items-center justify-center rounded-full w-[26px] h-[26px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${theme === "light"
                       ? "translate-x-0 bg-[#FFFFFF] text-[#111318]"
                       : "translate-x-[28px] bg-[#08090B] text-[#FFFFFF]"
-                  }`}
+                    }`}
                 >
                   {theme === "light" ? (
                     <Sun className="w-3.5 h-3.5 text-[#e22b35]" />
@@ -481,7 +500,7 @@ export function Header() {
               </BrandButton>
             </div>
 
-            {/* Mobile Controls: Theme Toggle + Menu Trigger */}
+            {/* Mobile Controls: Menu Trigger */}
             <div className="flex lg:hidden items-center gap-2.5">
               <button
                 type="button"
@@ -494,18 +513,16 @@ export function Header() {
                   theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
                 }
                 onClick={toggleTheme}
-                className={`relative inline-flex items-center rounded-full p-[3px] w-[52px] h-[28px] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] shadow-xs ${
-                  theme === "light"
+                className={`relative inline-flex items-center rounded-full p-[3px] w-[52px] h-[28px] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] shadow-xs ${theme === "light"
                     ? "bg-[#111318] border border-black/20"
                     : "bg-[#FFFFFF] border border-white/25"
-                }`}
+                  }`}
               >
                 <span
-                  className={`relative flex items-center justify-center rounded-full w-[22px] h-[22px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    theme === "light"
+                  className={`relative flex items-center justify-center rounded-full w-[22px] h-[22px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${theme === "light"
                       ? "translate-x-0 bg-[#FFFFFF] text-[#111318]"
                       : "translate-x-[24px] bg-[#08090B] text-[#FFFFFF]"
-                  }`}
+                    }`}
                 >
                   {theme === "light" ? (
                     <Sun className="w-3 h-3 text-[#e22b35]" />
@@ -538,8 +555,8 @@ export function Header() {
         {/* Frosted Glass Mega-Menu Panel — Smooth Open/Close & Seamless Tab Switching */}
         <div
           className={`hidden lg:block mx-auto max-w-5xl pt-2 px-4 transition-all duration-250 ease-out origin-top ${isMenuOpen
-              ? "pointer-events-auto opacity-100 translate-y-0 scale-100"
-              : "pointer-events-none opacity-0 -translate-y-2 scale-[0.98]"
+            ? "pointer-events-auto opacity-100 translate-y-0 scale-100"
+            : "pointer-events-none opacity-0 -translate-y-2 scale-[0.98]"
             }`}
           onMouseEnter={() => handleOpenMenu(activeSection.label)}
           onMouseLeave={handleScheduleClose}
@@ -582,14 +599,18 @@ export function Header() {
               {/* Right-Hand Hairline-Divided Navigation Columns */}
               <div
                 className={`${slots === 3 ? "col-span-9" : "col-span-8"} grid divide-x divide-[#131314]/10 dark:divide-white/15 ${slots === 3
-                    ? "grid-cols-3"
-                    : "grid-cols-2"
+                  ? "grid-cols-3"
+                  : "grid-cols-2"
                   }`}
               >
                 {activeSection.columns.map((col) => (
                   <div
                     key={col.heading}
-                    className={col.scroll ? "relative col-span-2" : `flex flex-col ${slots === 3 ? "p-6 gap-4" : "p-7 gap-5"}`}
+                    className={
+                      col.scroll
+                        ? "relative col-span-2"
+                        : `flex flex-col ${col.twoCol ? "col-span-2" : ""} ${slots === 3 ? "p-6 gap-4" : "p-7 gap-5"}`
+                    }
                   >
                     {/* A scrolling column is taken out of flow so the other columns set the panel height. */}
                     <div className={col.scroll ? "absolute inset-0 flex flex-col gap-4 py-6 pl-6 pr-3" : "contents"}>
@@ -601,7 +622,15 @@ export function Header() {
                         data-uc-scroll={col.scroll ? "" : undefined}
                         className={col.scroll ? "mega-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain pr-3 pb-6 [mask-image:linear-gradient(to_bottom,black_80%,transparent)]" : "contents"}
                       >
-                        <ul className={col.scroll ? "grid grid-cols-2 gap-x-6 gap-y-3" : `flex flex-col ${col.compact ? "gap-2.5" : "gap-3.5"}`}>
+                        <ul
+                          className={
+                            col.scroll
+                              ? "grid grid-cols-2 gap-x-6 gap-y-3"
+                              : col.twoCol
+                                ? "grid grid-cols-2 gap-x-6 gap-y-3.5"
+                                : `flex flex-col ${col.compact ? "gap-2.5" : "gap-3.5"}`
+                          }
+                        >
                           {col.items.map((item) => {
                             const isExternal =
                               item.external || item.href.startsWith("http");
@@ -610,8 +639,8 @@ export function Header() {
                               <>
                                 <div
                                   className={`font-medium transition-all duration-150 group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] ${col.compact
-                                      ? "text-[14px] leading-[1.3] group-hover:font-semibold"
-                                      : "text-[15px] group-hover:text-[17px] group-hover:font-bold"
+                                    ? "text-[14px] leading-[1.3] group-hover:font-semibold"
+                                    : "text-[15px] group-hover:text-[17px] group-hover:font-bold"
                                     } ${isCurrent
                                       ? "text-[#e22b35] dark:text-[#ffffff] font-semibold"
                                       : "text-[#131314] dark:text-[#e5e7eb]"
@@ -621,8 +650,8 @@ export function Header() {
                                 </div>
                                 <p
                                   className={`text-[#6B7280] dark:text-[#c6cccd]/80 leading-snug ${col.compact
-                                      ? "text-[11.5px] mt-px truncate"
-                                      : "text-[12px] mt-0.5"
+                                    ? "text-[11.5px] mt-px truncate"
+                                    : "text-[12px] mt-0.5"
                                     }`}
                                 >
                                   {item.description}
@@ -682,8 +711,8 @@ export function Header() {
                       setMobileExpanded(expanded ? null : section.label)
                     }
                     className={`w-full flex items-center justify-between py-2 transition-all ${expanded
-                        ? "text-[20px] font-bold text-[#131314] dark:text-[#ffffff]"
-                        : "text-[16px] font-bold text-[#6B7280] dark:text-[#9AA3A6]"
+                      ? "text-[20px] font-bold text-[#131314] dark:text-[#ffffff]"
+                      : "text-[16px] font-bold text-[#6B7280] dark:text-[#9AA3A6]"
                       }`}
                   >
                     <span>{section.label}</span>
@@ -722,8 +751,8 @@ export function Header() {
                                   onClick={() => setMobileOpen(false)}
                                   aria-current={pathname === item.href ? "page" : undefined}
                                   className={`py-1 text-[14px] hover:text-[#131314] dark:hover:text-[#ffffff] ${pathname === item.href
-                                      ? "font-semibold text-[#e22b35] dark:text-[#ffffff]"
-                                      : "text-[#4B5563] dark:text-[#c6cccd]"
+                                    ? "font-semibold text-[#e22b35] dark:text-[#ffffff]"
+                                    : "text-[#4B5563] dark:text-[#c6cccd]"
                                     }`}
                                 >
                                   {item.label}

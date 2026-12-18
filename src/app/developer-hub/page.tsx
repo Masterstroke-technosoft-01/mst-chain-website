@@ -407,11 +407,10 @@ function ConnectDeployCallSection() {
         backgroundSize: "28px 28px",
       }}
     >
-      <div className="mx-auto w-full max-w-[1040px] px-4 sm:px-6">
-        {/* Centered Heading */}
-        <div className="text-center">
+      <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
+        <div className="text-left">
           <h2
-            className="text-[clamp(2rem,4.6vw,3.35rem)] font-black leading-[1.02] tracking-[-0.025em] text-[#131314] dark:text-white"
+            className="text-[clamp(2rem,4.4vw,3.2rem)] font-black leading-[1.02] tracking-[-0.025em] text-[#131314] dark:text-white"
             style={{ fontFamily: DISPLAY_FONT }}
           >
             Connect, deploy, call.
@@ -419,11 +418,12 @@ function ConnectDeployCallSection() {
           <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-[#4B5563] dark:text-white/60">
             Three steps from zero to an on-chain call. Copy, paste and run.
           </p>
-
         </div>
 
-        {/* Code Terminal Window */}
-        <div className="mx-auto mt-10 max-w-[780px] overflow-hidden rounded-[14px] border border-[#131314]/15 dark:border-white/12 bg-[#0a0c10] shadow-[0_24px_60px_rgba(15,23,42,0.16)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.75)]">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-[1.12fr_1fr] gap-6 lg:gap-8 items-stretch">
+          {/* Left Side: Code Terminal Window */}
+          <div className="flex flex-col">
+            <div className="flex-1 flex flex-col w-full overflow-hidden rounded-[14px] border border-[#131314]/15 dark:border-white/12 bg-[#0a0c10] shadow-[0_24px_60px_rgba(15,23,42,0.16)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.75)]">
           {/* Top Bar */}
           <div className="flex items-center justify-between border-b border-white/10 bg-[#0d1016] px-4 py-3">
             <div className="flex items-center gap-2">
@@ -491,9 +491,185 @@ function ConnectDeployCallSection() {
               </div>
             ))}
           </div>
+            </div>
+          </div>
+
+          {/* Right Side: Live Latest Transactions Card */}
+          <div className="flex flex-col">
+            <LatestTransactionsCard />
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+const MAX_TX_ROWS = 4;
+const TX_API_URL = "https://mstscan.com/api/v2/main-page/transactions";
+
+interface LiveTxItem {
+  uid: string;
+  hash?: string;
+  address: string;
+  value: string;
+  timestamp: string | null;
+}
+
+function formatTxTime(timestamp: string | null): string {
+  if (!timestamp) return "Just now";
+  const diff = Math.floor((Date.now() - new Date(timestamp).getTime()) / 1000);
+  if (diff < 5) return "Just now";
+  if (diff < 60) return `${diff}s ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  return `${Math.floor(diff / 3600)}h ago`;
+}
+
+function LatestTransactionsCard() {
+  const [txs, setTxs] = useState<LiveTxItem[]>(() =>
+    Array.from({ length: MAX_TX_ROWS }, (_, i) => ({
+      uid: `empty-t-${i}`,
+      address: "--",
+      value: "--",
+      timestamp: null,
+    }))
+  );
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+
+    const fetchTransactions = async () => {
+      try {
+        const res = await fetch(TX_API_URL);
+        if (!res.ok) return;
+        const txData = await res.json();
+        const rawItems = Array.isArray(txData?.items)
+          ? txData.items
+          : Array.isArray(txData)
+          ? txData
+          : [];
+
+        const formattedTxs: LiveTxItem[] = rawItems
+          .slice(0, MAX_TX_ROWS)
+          .map((t: { hash?: string; value?: string | number; fee?: { value?: string | number }; timestamp?: string }) => {
+            const hash = t.hash || "";
+            const nativeVal = Number(t.value || 0);
+            const feeVal = Number(t?.fee?.value || 0);
+            const displayVal =
+              nativeVal > 0
+                ? `${(nativeVal / 1e18).toFixed(4)} MST`
+                : feeVal > 0
+                ? `${(feeVal / 1e18).toFixed(6)} MST`
+                : "0 MST";
+
+            return {
+              uid: hash || `tx-${Math.random()}`,
+              hash,
+              address: hash.length >= 14 ? `${hash.slice(0, 8)}...${hash.slice(-6)}` : hash || "--",
+              value: displayVal,
+              timestamp: t.timestamp || null,
+            };
+          });
+
+        while (formattedTxs.length < MAX_TX_ROWS) {
+          formattedTxs.push({
+            uid: `empty-t-${formattedTxs.length}`,
+            address: "--",
+            value: "--",
+            timestamp: null,
+          });
+        }
+
+        if (active) setTxs(formattedTxs);
+      } catch (err) {
+        console.error("Latest Transactions API error:", err);
+      }
+    };
+
+    fetchTransactions();
+    const apiInterval = setInterval(fetchTransactions, 3000);
+    const timer = setInterval(() => setTick((t) => t + 1), 1000);
+
+    return () => {
+      active = false;
+      clearInterval(apiInterval);
+      clearInterval(timer);
+    };
+  }, []);
+
+  return (
+    <div className="relative h-full flex flex-col justify-between rounded-[14px] border border-[#131314]/15 dark:border-white/12 bg-white dark:bg-[#0a0c10] p-6 sm:p-7 shadow-[0_24px_60px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.75)]">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-2.5">
+          <span className="h-2 w-2 rounded-full bg-[#22c55e] animate-pulse" />
+          <h3 className="font-mono text-[12px] font-bold tracking-[0.14em] text-[#4B5563] dark:text-white/60 uppercase">
+            Latest Transactions
+          </h3>
+        </div>
+        <div className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#131314]/10 dark:border-white/10 bg-[#f5f5f5] dark:bg-white/[0.04] text-[#131314] dark:text-white/70">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="1.6"
+              d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div className="flex-1 flex flex-col justify-between gap-3.5">
+        {txs.map((item) => {
+          const isEmpty = item.address === "--";
+
+          return (
+            <div
+              key={item.uid}
+              className={`flex items-center justify-between gap-4 rounded-[10px] border border-[#131314]/10 dark:border-white/10 bg-[#f8f8f8] dark:bg-white/[0.03] px-4 py-3.5 sm:py-4 transition-all duration-200 ${
+                isEmpty
+                  ? "opacity-40 pointer-events-none"
+                  : "hover:border-[#e22b35]/40 hover:bg-black/[0.03] dark:hover:bg-white/[0.05]"
+              }`}
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-[8px] flex items-center justify-center shrink-0 bg-[#e22b35]/12 text-[#e22b35] border border-[#e22b35]/20">
+                  <span className="font-mono text-[11px] font-bold">TX</span>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="font-mono text-[12.5px] sm:text-[13px] font-medium truncate text-[#131314] dark:text-white">
+                    {isEmpty ? (
+                      <span>--</span>
+                    ) : (
+                      <a
+                        href={`https://mstscan.com/tx/${item.hash}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#e22b35] transition-colors"
+                      >
+                        {item.address}
+                      </a>
+                    )}
+                  </p>
+                  <p className="font-mono text-[10px] text-[#6B7280] dark:text-white/40 uppercase tracking-[0.12em] mt-0.5">
+                    Confirmed
+                  </p>
+                </div>
+              </div>
+
+              <div className="text-right shrink-0">
+                <p className="font-mono text-[12.5px] sm:text-[13px] font-bold text-[#e22b35]">
+                  {item.value}
+                </p>
+                <p className="font-mono text-[10.5px] text-[#6B7280] dark:text-white/45 mt-0.5">
+                  {item.timestamp ? formatTxTime(item.timestamp) : "Just now"}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -528,7 +704,8 @@ const TOOLKIT_CARDS: ToolkitCard[] = [
     icon: "docs",
     title: "Documentation",
     text: "Guides from first contract to mainnet deployment.",
-    href: "#connect-deploy-call",
+    href: "https://docs.mstchain.com/",
+    external: true,
   },
   {
     id: "js-sdk",
@@ -536,7 +713,7 @@ const TOOLKIT_CARDS: ToolkitCard[] = [
     title: "JavaScript SDK",
     text: "npm i @mstblockchain/mst-sdk",
     mono: true,
-    href: "https://www.npmjs.com/package/@mstblockchain/mst-sdk",
+    href: "https://www.npmjs.com/package/@mstblockchain/mst-sdk?activeTab=readme",
     external: true,
   },
   {
@@ -553,14 +730,15 @@ const TOOLKIT_CARDS: ToolkitCard[] = [
     icon: "mcp",
     title: "MCP docs server",
     text: "Give your AI coding assistant MST docs as context.",
-    href: "#connect-deploy-call",
+    href: "https://docs.mstchain.com/docs/tools/ai-tools",
+    external: true,
   },
   {
     id: "github",
     icon: "github",
     title: "GitHub",
     text: "Whitepaper, snapshots and open source tooling.",
-    href: "https://github.com/mst-chain/mst-blockchain",
+    href: "https://github.com/mst-chain/",
     external: true,
   },
   {
@@ -568,7 +746,7 @@ const TOOLKIT_CARDS: ToolkitCard[] = [
     icon: "faucet",
     title: "Faucet",
     text: "Free tMSTC for testnet deployments.",
-    href: "https://testnet.mstscan.com",
+    href: "https://faucet.mstblockchain.com/",
     external: true,
   },
   {
@@ -576,7 +754,7 @@ const TOOLKIT_CARDS: ToolkitCard[] = [
     icon: "explorer",
     title: "Explorer",
     text: "MST Scan for blocks, transactions and contracts.",
-    href: "https://mstscan.com",
+    href: "https://mstscan.com/",
     external: true,
   },
   {
@@ -1372,42 +1550,42 @@ const LEARN_CARDS = [
     title: "Deploy on mainnet",
     description: "From testnet contract to production deployment.",
     cta: "Open guide",
-    href: "https://docs.mstblockchain.com/",
+    href: "https://docs.mstchain.com/",
   },
   {
     tag: "TEMPLATE",
     title: "Launch a token",
     description: "Use the Vibe Kit token template to issue an ERC 20.",
     cta: "Open template",
-    href: "https://docs.mstblockchain.com/",
+    href: "https://docs.mstchain.com/",
   },
   {
     tag: "TEMPLATE",
     title: "Tokenise a real world asset",
     description: "Start from the RWA template in create mst app.",
     cta: "Open template",
-    href: "https://docs.mstblockchain.com/",
+    href: "https://docs.mstchain.com/",
   },
   {
     tag: "TEMPLATE",
     title: "Issue certificates",
     description: "Certificate template for verifiable credentials.",
     cta: "Open template",
-    href: "https://docs.mstblockchain.com/",
+    href: "https://docs.mstchain.com/",
   },
   {
     tag: "GUIDE",
     title: "Onboard with SARAL",
     description: "Mobile and social login without seed phrases.",
     cta: "Open guide",
-    href: "https://docs.mstblockchain.com/",
+    href: "https://docs.mstchain.com/",
   },
   {
     tag: "ACADEMY",
     title: "Learn at MasterStroke Academy",
     description: "Structured Web3 courses for every level.",
     cta: "Open academy",
-    href: "https://docs.mstblockchain.com/",
+    href: "https://docs.mstchain.com/",
   },
 ];
 
@@ -1438,7 +1616,7 @@ function LearnByBuildingSection() {
           </h2>
 
           <a
-            href="https://docs.mstblockchain.com/"
+            href="https://docs.mstchain.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4B5563] dark:text-white/75 transition-colors hover:text-[#e22b35]"

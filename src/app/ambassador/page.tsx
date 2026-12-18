@@ -828,8 +828,7 @@ export default function AmbassadorPage() {
 
               <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
                 <BrandButton
-                  href="https://mstblockchain.com/portal"
-                  external
+                  href="/ambassador/apply"
                   tone={isLight ? "dark" : "light"}
                   size="default"
                   className="w-full sm:w-auto"

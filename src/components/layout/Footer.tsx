@@ -132,7 +132,6 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     heading: "Solutions",
     links: [
       { label: "Enterprises", href: "/enterprise" },
-      { label: "Builders", href: "/builders" },
       { label: "Communities", href: "/communities" },
     ],
   },
