@@ -226,17 +226,12 @@ export function Industries() {
 
             <p
               className={`mt-3 lg:mt-3 text-[14px] sm:text-[14.5px] leading-[1.55] text-[#4B5563] dark:text-[#9AA3A6] max-w-3xl transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] ${inView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-4 pointer-events-none"
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-4 pointer-events-none"
                 }`}
             >
               Blockchain has spent years promising what it could do. MST is
-              built for what comes after the promise: payments that settle in
-              three seconds, certificates anyone can verify, and real world
-              assets with clear ownership. Systems like these need a network
-              that stays fast, affordable, and simple as they grow. That is why
-              builders and businesses are putting blockchain to work on MST
-              Chain.
+              built for what comes after the promise.
             </p>
           </div>
 
@@ -371,8 +366,8 @@ export function Industries() {
                               <span
                                 key={dotRow.num}
                                 className={`h-1 rounded-full transition-all duration-300 ${dotIdx === activeIndex
-                                    ? "w-6 bg-white"
-                                    : "w-2 bg-white/30"
+                                  ? "w-6 bg-white"
+                                  : "w-2 bg-white/30"
                                   }`}
                               />
                             ))}

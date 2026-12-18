@@ -8,7 +8,7 @@ import { useTheme } from "@/components/theme/ThemeProvider";
 const ITEMS = [
   {
     num: "01",
-    headline: ["Continuous,Upgrades", "StackFuture Ready"],
+    headline: ["Infrastructure That Keeps", "Upgrading"],
     description:
       "MST's core infrastructure is continuously upgraded to the latest stable releases, so your apps gain speed, security and features without a rebuild.",
     metrics: ["Continuous Upgrades", "Latest Stack", "Future-Ready"],
@@ -202,8 +202,8 @@ export function UseCaseSection() {
         {/* Section Eyebrow Heading */}
         <div className="relative z-10 editorial-container text-center">
           <h2 className="text-[24px] sm:text-[32px] lg:text-[38px] font-black uppercase leading-[1.12] tracking-[-0.025em] text-[#111318] dark:text-[#ffffff]">
-            Infrastructure  That Keeps
-            <span className="block text-[#e22b35]">Upgrading</span>
+            Built for the way enterprises
+            <span className="block text-[#e22b35]">actually work</span>
           </h2>
         </div>
 
