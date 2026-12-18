@@ -14,7 +14,7 @@ const ITEMS = [
     metrics: ["Continuous Upgrades", "Latest Stack", "Future-Ready"],
     image: "/images/assets/second_section_image/image.png",
     imageCaption: "High-Throughput Settlement",
-    href: "/developer-hub",
+    href: "/technology#upgrades",
     external: false,
   },
   {
@@ -25,7 +25,7 @@ const ITEMS = [
     metrics: ["Public", "Shards Hybrid", "Ready Interoperable"],
     image: "/images/assets/second_section_image/image-copy.png",
     imageCaption: "Drop-In EVM + WASMify",
-    href: "/developer-hub",
+    href: "/interoperability",
     external: false,
   },
   {
@@ -36,7 +36,7 @@ const ITEMS = [
     metrics: ["PoSA", "Consensus SARAL", "Protocol MST Scan Audit"],
     image: "/images/assets/second_section_image/image-copy2.png",
     imageCaption: "Frictionless Onboarding",
-    href: "/#architecture",
+    href: "/technology#protocols",
     external: false,
   },
   {
@@ -47,8 +47,8 @@ const ITEMS = [
     metrics: ["~0.001 MSTC", " FeesPredictable", "Costs Built for Volume"],
     image: "/images/assets/second_section_image/image-copy3.png",
     imageCaption: "Publicly Auditable Consensus",
-    href: "https://mstscan.com",
-    external: true,
+    href: "/technology#affordability",
+    external: false,
   },
 ];
 

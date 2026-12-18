@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
+import { useActiveValidators } from "@/lib/mstStats";
 import {
     ArrowLeft,
     ArrowRight,
@@ -10,7 +11,6 @@ import {
     Compass,
     Globe,
     Layers,
-    Mail,
     ShieldCheck,
     Target,
     X,
@@ -77,9 +77,28 @@ interface TeamMember {
     bio: string;
     photo: string;
     href: string;
+    linkedin?: string;
 }
 
 const TEAM: TeamMember[] = [
+    {
+        id: "pramod-borate",
+        name: "Pramod Borate",
+        role: "Chairman & Founder Director",
+        bio: "He leads the strategic vision and institutional foundation of MST Blockchain, guiding enterprise adoption, governance, and long-term ecosystem growth across India and global markets.",
+        photo: "/images/ma-team/pramod%20sir.webp",
+        href: "/team",
+        linkedin: "https://www.linkedin.com/in/pramod-borate?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    },
+    {
+        id: "swapnil-dere",
+        name: "Swapnil Dere",
+        role: "Director",
+        bio: "He drives organizational execution, strategic partnerships, and business operations at MST Blockchain, aligning core infrastructure delivery with enterprise and public-sector initiatives.",
+        photo: "/images/ma-team/Swapnil%20Sir.webp",
+        href: "/team",
+        linkedin: "#",
+    },
     {
         id: "mahendra-dhomase",
         name: "Mahendra Dhomase",
@@ -87,6 +106,7 @@ const TEAM: TeamMember[] = [
         bio: "He oversees financial strategy and operations at MST Blockchain, ensuring sustainable growth, capital efficiency, and long term value creation. He manages financial planning, investor relations, and regulatory compliance, aligning financial decisions with MST's long term vision and ecosystem goals.",
         photo: "/images/ma-team/Mahendra.webp",
         href: "/team",
+        linkedin: "https://www.linkedin.com/in/mahendra-dhomase?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     },
     {
         id: "kamlesh-nagware",
@@ -95,6 +115,7 @@ const TEAM: TeamMember[] = [
         bio: "He plays a vital role in strengthening the security, reliability, and core infrastructure of MST Blockchain. He focuses on developing secure smart contract patterns and robust system primitives that enable teams to build with confidence and efficiency on the MST ecosystem.",
         photo: "/images/ma-team/Kamlesh%20sir.webp",
         href: "/team",
+        linkedin: "https://www.linkedin.com/in/kamlesh-nagware-1456094b?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     },
     {
         id: "kalika-mishra",
@@ -103,6 +124,7 @@ const TEAM: TeamMember[] = [
         bio: "He leads the technical vision at MST Blockchain, driving the development of a scalable, secure, and high-performance blockchain infrastructure. He works across protocol engineering, system architecture, and integrations to ensure MST remains robust, future-ready, and developer friendly.",
         photo: "/images/ma-team/Kalika%20Sir.webp",
         href: "/team",
+        linkedin: "https://www.linkedin.com/in/kalika-prasad-mishra-036b27103?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     },
     {
         id: "ashish-kumar-jain",
@@ -111,6 +133,7 @@ const TEAM: TeamMember[] = [
         bio: "He leads the marketing vision at MST Blockchain, driving brand strategy, growth initiatives, and global outreach. He focuses on positioning MST as a trusted and innovative Web3 ecosystem, bridging technology with real world adoption. Passionate about community and storytelling, he builds lasting partnerships.",
         photo: "/images/ma-team/Ashish%20Sir.webp",
         href: "/team",
+        linkedin: "https://www.linkedin.com/in/c2ashish?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     },
     {
         id: "suresh-nair",
@@ -119,6 +142,25 @@ const TEAM: TeamMember[] = [
         bio: "He oversees operations at MST Blockchain, ensuring seamless alignment between product strategy, execution, and user experience. He plays a key role in shaping how builders and community members interact with the ecosystem, making MST intuitive, accessible, and reliable at scale.",
         photo: "/images/ma-team/suresh-nair.webp",
         href: "/team",
+        linkedin: "#",
+    },
+    {
+        id: "garima-singh",
+        name: "Garima Singh",
+        role: "Chief Business Officer (CBO)",
+        bio: "She leads business development, strategic partnerships, and enterprise growth at MST Blockchain, driving ecosystem expansion and commercial adoption across industries. She works closely with institutions and partners to turn blockchain infrastructure into real-world impact.",
+        photo: "/images/ma-team/garima-singh.jpg",
+        href: "/team",
+        linkedin: "https://www.linkedin.com/in/garima-singh-03907229/",
+    },
+    {
+        id: "rahul-singh",
+        name: "Rahul Singh",
+        role: "Vice President (VP)",
+        bio: "He drives strategic initiatives, partner execution, and cross-functional growth across MST Blockchain, helping scale enterprise adoption and ecosystem programs with operational precision and long-term vision.",
+        photo: "/images/ma-team/rahul-singh.png",
+        href: "/team",
+        linkedin: "https://www.linkedin.com/in/rahul-singh-01210285/",
     },
     {
         id: "prasanna-lohar",
@@ -143,6 +185,15 @@ const TEAM: TeamMember[] = [
         bio: "He brings strategic and technical guidance to MST Blockchain, building on his prior role leading VeriDoc Global's Malaysia operations and development team. With a background spanning blockchain product development, enterprise adoption, and Web3 go to market strategy, he helps shape the platform's growth.",
         photo: "/images/ma-team/alli%20(1).png",
         href: "/team",
+    },
+    {
+        id: "purushottam-anand",
+        name: "Purushottam Anand",
+        role: "Advisor",
+        bio: "He advises MST Blockchain on legal, regulatory, and policy frameworks for Web3 and digital assets, helping ensure enterprise deployments and ecosystem initiatives stay compliant and resilient across jurisdictions.",
+        photo: "/images/ma-team/purushottam-anand.jpg",
+        href: "/team",
+        linkedin: "https://www.linkedin.com/in/purushottam-anand-law/",
     },
 ];
 
@@ -184,22 +235,10 @@ function MemberPhoto({
             src={member.photo}
             alt={member.name}
             onError={() => setFailed(true)}
-            className={`${className ?? ""} object-cover object-top ${grayscale ? "grayscale" : ""
-                }`}
+            className={`${className ?? ""} object-cover ${
+                className?.includes("object-") ? "" : "object-top"
+            } ${grayscale ? "grayscale" : ""}`}
         />
-    );
-}
-
-function XMark({ className }: { className?: string }) {
-    return (
-        <svg
-            viewBox="0 0 24 24"
-            className={className}
-            fill="currentColor"
-            aria-hidden="true"
-        >
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
     );
 }
 
@@ -294,7 +333,7 @@ function TeamCarouselSection() {
         <section
             ref={sectionRef}
             id="team"
-            aria-label="Meet the MST Builders"
+            aria-label="Meet the MST Team"
             className="relative w-full bg-[#f6f4f0] text-[#0f1013] dark:bg-[#030506] dark:text-white"
             style={{ height: `calc(100vh + ${total * TEAM_SCROLL_VH}vh)` }}
         >
@@ -324,7 +363,7 @@ function TeamCarouselSection() {
                                 className="font-normal leading-none tracking-[-0.03em] text-[#121317] dark:text-white"
                                 style={{ fontFamily: DISPLAY_FONT, fontSize: F(40, 22) }}
                             >
-                                Meet the MST Builders
+                                Meet the MST Team 
                             </h2>
                             <span
                                 className="mt-3 block bg-[#d4112f] dark:bg-[#e61034]"
@@ -391,7 +430,25 @@ function TeamCarouselSection() {
                                 member={member}
                                 hideOnFail
                                 grayscale
-                                className="h-full w-full opacity-[0.16] dark:opacity-[0.28]"
+                                className={`h-full w-full opacity-[0.16] dark:opacity-[0.28] ${
+                                    member.id === "swapnil-dere"
+                                        ? "object-[50%_52%] scale-[1.35] origin-[50%_50%]"
+                                        : member.id === "kamlesh-nagware"
+                                        ? "object-center -translate-y-24 scale-[1.45]"
+                                        : member.id === "kalika-mishra"
+                                        ? "-translate-y-10"
+                                        : member.id === "ashish-kumar-jain"
+                                        ? "-translate-y-36"
+                                        : member.id === "suresh-nair"
+                                        ? "-translate-y-40"
+                                        : member.id === "garima-singh"
+                                        ? "-translate-y-10"
+                                        : member.id === "ali-asgar-abbas"
+                                        ? "-translate-y-12"
+                                        : member.id === "pramod-borate"
+                                        ? "object-[50%_25%] scale-110 origin-[50%_25%]"
+                                        : ""
+                                }`}
                             />
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#f6f4f0]/60 dark:to-[#030506]/70" />
@@ -458,7 +515,16 @@ function TeamCarouselSection() {
                                     borderRadius: U(18),
                                 }}
                             >
-                                <MemberPhoto member={member} className="h-full w-full" />
+                                <MemberPhoto
+                                    member={member}
+                                    className={`h-full w-full ${
+                                        member.id === "swapnil-dere"
+                                            ? "object-[50%_45%] scale-[1.35] origin-[50%_45%]"
+                                            : member.id === "kamlesh-nagware"
+                                            ? "object-center -translate-y-6 scale-[1.55]"
+                                            : ""
+                                    }`}
+                                />
                             </button>
 
                             {/* Name / role / socials */}
@@ -480,25 +546,13 @@ function TeamCarouselSection() {
                                     style={{ marginTop: U(14), gap: 14 }}
                                 >
                                     <a
-                                        href="#"
-                                        aria-label={`${member.name} on X`}
-                                        className="transition-colors hover:text-[#d4112f] dark:hover:text-white"
-                                    >
-                                        <XMark className="h-[15px] w-[15px]" />
-                                    </a>
-                                    <a
-                                        href="#"
+                                        href={member.linkedin || "#"}
+                                        target={member.linkedin && member.linkedin !== "#" ? "_blank" : undefined}
+                                        rel={member.linkedin && member.linkedin !== "#" ? "noopener noreferrer" : undefined}
                                         aria-label={`${member.name} on LinkedIn`}
                                         className="transition-colors hover:text-[#d4112f] dark:hover:text-white"
                                     >
                                         <LinkedinMark className="h-[17px] w-[17px]" />
-                                    </a>
-                                    <a
-                                        href="#"
-                                        aria-label={`Email ${member.name}`}
-                                        className="transition-colors hover:text-[#d4112f] dark:hover:text-white"
-                                    >
-                                        <Mail className="h-[17px] w-[17px]" strokeWidth={1.7} />
                                     </a>
                                 </div>
                             </div>
@@ -551,20 +605,6 @@ function TeamCarouselSection() {
                                     <ArrowRight className="h-4 w-4" />
                                 </button>
                             </div>
-
-                            <a
-                                href={member.href}
-                                className="inline-flex items-center rounded-full bg-[#d4112f] font-semibold text-[#16120f] transition-transform hover:scale-[1.04] dark:text-white"
-                                style={{
-                                    height: `max(32px, ${U(43)})`,
-                                    paddingInline: U(24),
-                                    gap: 8,
-                                    fontSize: F(15, 12),
-                                }}
-                            >
-                                View Profile
-                                <ArrowRight className="h-4 w-4" />
-                            </a>
                         </div>
                     </div>
 
@@ -584,8 +624,8 @@ function TeamCarouselSection() {
                                 aria-label={m.name}
                                 onClick={() => goTo(i)}
                                 className={`h-[7px] cursor-pointer rounded-full transition-all duration-500 ${i === current
-                                        ? "w-[28px] bg-[#d4112f]"
-                                        : "w-[7px] bg-[#d6d4d2] hover:bg-[#b9b7b4] dark:bg-[#2d2f30] dark:hover:bg-white/40"
+                                    ? "w-[28px] bg-[#d4112f]"
+                                    : "w-[7px] bg-[#d6d4d2] hover:bg-[#b9b7b4] dark:bg-[#2d2f30] dark:hover:bg-white/40"
                                     }`}
                             />
                         ))}
@@ -640,6 +680,12 @@ function TeamCarouselSection() {
 
 
 export default function AboutUsPage() {
+    const activeValidators = useActiveValidators();
+    const heroStats = [
+        { value: `${activeValidators.toLocaleString("en-US")}+`, label: "Validators" },
+        ...HERO_STATS.slice(1),
+    ];
+
     return (
         <main className="w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-[#FFFFFF]">
             {/* ============================================================
@@ -678,7 +724,7 @@ export default function AboutUsPage() {
                     {/* Bottom Metrics Bar */}
                     <div className="w-full bg-[#0A0A0C] border-t border-white/10">
                         <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
-                            {HERO_STATS.map((stat, idx) => (
+                            {heroStats.map((stat, idx) => (
                                 <div
                                     key={stat.label}
                                     className={`flex items-baseline justify-center gap-2 py-6 sm:py-7 px-4 ${idx % 2 === 1 ? "border-l border-white/10 lg:border-l" : ""
@@ -715,12 +761,7 @@ export default function AboutUsPage() {
                         className="mt-6 max-w-[780px] text-[28px] sm:text-[40px] lg:text-[46px] font-medium leading-[1.15] tracking-[-0.025em]"
                         style={{ fontFamily: DISPLAY_FONT }}
                     >
-                        <span className="text-[#131314] dark:text-white">
-                            MST is built on a simple idea:{" "}
-                        </span>
-                        <span className="text-[#6B7280] dark:text-[#8E929B]">
-                            blockchain should feel practical, not overwhelming.{" "}
-                        </span>
+
                         <span className="text-[#131314] dark:text-white">
                             We focus on real world scale.
                         </span>
@@ -735,17 +776,19 @@ export default function AboutUsPage() {
                                     key={card.title}
                                     className="rounded-[12px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#101217] p-6 sm:p-9 transition-colors hover:border-[#E22B35]/50"
                                 >
-                                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#E22B35] text-white mb-9 sm:mb-12">
-                                        <Icon className="w-5 h-5" />
-                                    </div>
+                                    <div className="flex items-center gap-4 mb-5 sm:mb-6">
+                                        <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#E22B35] text-white">
+                                            <Icon className="w-5 h-5" />
+                                        </div>
 
-                                    <h3
-                                        className="text-[20px] sm:text-[22px] font-bold tracking-[-0.015em] text-[#131314] dark:text-white"
-                                        style={{ fontFamily: DISPLAY_FONT }}
-                                    >
-                                        {card.title}
-                                    </h3>
-                                    <p className="mt-3 text-[14px] sm:text-[14.5px] leading-[1.65] text-[#4B5563] dark:text-[#8E929B]">
+                                        <h3
+                                            className="text-[20px] sm:text-[22px] font-bold tracking-[-0.015em] text-[#131314] dark:text-white"
+                                            style={{ fontFamily: DISPLAY_FONT }}
+                                        >
+                                            {card.title}
+                                        </h3>
+                                    </div>
+                                    <p className="text-[14px] sm:text-[14.5px] leading-[1.65] text-[#4B5563] dark:text-[#8E929B]">
                                         {card.body}
                                     </p>
                                 </div>
@@ -774,8 +817,8 @@ export default function AboutUsPage() {
                                     <div
                                         key={item.title}
                                         className={`rounded-[12px] border bg-white dark:bg-[#101217] p-6 sm:p-7 transition-colors ${item.featured
-                                                ? "border-[#E22B35]/55"
-                                                : "border-black/10 dark:border-white/10 hover:border-[#E22B35]/45"
+                                            ? "border-[#E22B35]/55"
+                                            : "border-black/10 dark:border-white/10 hover:border-[#E22B35]/45"
                                             }`}
                                     >
                                         <div className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-black/10 dark:border-white/10 bg-[#EFEFEE] dark:bg-[#171920] text-[#E22B35] mb-9 sm:mb-12">

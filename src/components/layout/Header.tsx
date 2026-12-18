@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, Sun } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BrandButton } from "@/components/ui/Button";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import {
@@ -27,6 +27,8 @@ type MegaColumn = {
   compact?: boolean;
   /** Spans two column slots and scrolls inside the panel's fixed height. */
   scroll?: boolean;
+  /** Spans two column slots and lays items out side by side in a 2-column grid. */
+  twoCol?: boolean;
 };
 
 type NavSection = {
@@ -50,26 +52,6 @@ const NAV_SECTIONS: NavSection[] = [
       href: "/enterprise",
     },
     columns: [
-      {
-        heading: "For",
-        items: [
-          {
-            label: "Enterprises",
-            description: "Production Layer-1 rails with predictable fees",
-            href: "/enterprise",
-          },
-          {
-            label: "Builders",
-            description: "EVM + WASMify smart contract infrastructure",
-            href: "/builders",
-          },
-          {
-            label: "Communities",
-            description: "Fractional validator ownership & governance",
-            href: "/communities",
-          },
-        ],
-      },
       {
         heading: "Use Cases",
         compact: true,
@@ -107,7 +89,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Documentation",
             description: "Architecture specs & deployment guides",
-            href: "https://docs.mstblockchain.com/",
+            href: "https://docs.mstchain.com/",
             external: true,
           },
         ],
@@ -118,7 +100,13 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Mainnet",
             description: "Live PoSA production network",
-            href: "https://mstblockchain.com/portal/tokens-scan",
+            href: "https://mstscan.com/",
+            external: true,
+          },
+          {
+            label: "Coral",
+            description: "Public test network",
+            href: "https://coral.mstscan.com/",
             external: true,
           },
         ],
@@ -128,17 +116,17 @@ const NAV_SECTIONS: NavSection[] = [
         items: [
           {
             label: "SARAL Protocol",
-            description: "Streamlined enterprise deployment workflow",
+            description: "Simplifying Web3 Access with Non Custodial Key Infrastructure",
             href: "/protocol#saral",
           },
           {
             label: "WASMify",
-            description: "WebAssembly runtime alongside EVM",
+            description: "Securely Connecting Blockchains to the Real World with ZK Powered Trust",
             href: "/protocol#wasmify",
           },
           {
             label: "FortunX",
-            description: "Non-custodial atomic swap settlement",
+            description: "Commit. Reveal. Trust.",
             href: "/protocol#fortunx",
           },
         ],
@@ -156,6 +144,7 @@ const NAV_SECTIONS: NavSection[] = [
     columns: [
       {
         heading: "Products & dApps",
+        twoCol: true,
         items: [
           {
             label: "BridgeKey",
@@ -177,6 +166,16 @@ const NAV_SECTIONS: NavSection[] = [
             description: "Instant verifiable credentials",
             href: "https://proofeasy.io/",
           },
+          {
+            label: "CivicAI",
+            description: "AI-powered civic engagement platform",
+            href: "https://civicai.mstblockchain.com/",
+          },
+          {
+            label: "Prooflens",
+            description: "On-chain document verification lens",
+            href: "https://mst-prooflens-production.up.railway.app/",
+          },
         ],
       },
       {
@@ -185,7 +184,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "MST DAO",
             description: "On-chain stake-backed governance",
-            href: "/mst-dao",
+            href: "https://dao.mstblockchain.com/",
           },
           {
             label: "Ambassadors",
@@ -210,7 +209,7 @@ const NAV_SECTIONS: NavSection[] = [
     label: "About",
     featured: {
       tag: "About MST",
-      title: "Engineered by Masterstroke Technosoft in Pune.",
+      title: "Engineered by MST Chain.",
       image: "/images/navbar/About_section_img.png",
       href: "/about-us",
     },
@@ -220,7 +219,7 @@ const NAV_SECTIONS: NavSection[] = [
         items: [
           {
             label: "About MST",
-            description: "Engineered by Masterstroke Technosoft",
+            description: "Engineered by MST Chain",
             href: "/about-us",
           },
           {
@@ -246,7 +245,7 @@ const NAV_SECTIONS: NavSection[] = [
 
 export function Header() {
   const pathname = usePathname();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -284,7 +283,6 @@ export function Header() {
     if (section.label === "Solution") {
       return (
         pathname.startsWith("/enterprise") ||
-        pathname.startsWith("/builders") ||
         pathname.startsWith("/communities") ||
         pathname.startsWith(USECASES_BASE_PATH)
       );
@@ -352,8 +350,8 @@ export function Header() {
     NAV_SECTIONS.find((s) => s.label === (openMenu ?? lastMenu)) ?? NAV_SECTIONS[0];
   const isMenuOpen = openMenu !== null;
 
-  // Column slots in the panel; a scrolling column takes two.
-  const slots = activeSection.columns.reduce((n, c) => n + (c.scroll ? 2 : 1), 0);
+  // Column slots in the panel; a scrolling or two-column section takes two.
+  const slots = activeSection.columns.reduce((n, c) => n + (c.scroll || c.twoCol ? 2 : 1), 0);
 
   return (
     <>
@@ -428,49 +426,8 @@ export function Header() {
               })}
             </nav>
 
-            {/* Right: Theme Toggle + Brand CTA */}
+            {/* Right: Brand CTA */}
             <div className="hidden lg:flex items-center gap-3.5">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={theme !== "light"}
-                aria-label={
-                  theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
-                }
-                title={
-                  theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
-                }
-                onClick={toggleTheme}
-                className={`relative inline-flex items-center rounded-full p-[3px] w-[60px] h-[32px] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] shadow-xs ${
-                  theme === "light"
-                    ? "bg-[#111318] border border-black/20"
-                    : "bg-[#FFFFFF] border border-white/25"
-                }`}
-              >
-                <span
-                  className={`relative flex items-center justify-center rounded-full w-[26px] h-[26px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    theme === "light"
-                      ? "translate-x-0 bg-[#FFFFFF] text-[#111318]"
-                      : "translate-x-[28px] bg-[#08090B] text-[#FFFFFF]"
-                  }`}
-                >
-                  {theme === "light" ? (
-                    <Sun className="w-3.5 h-3.5 text-[#e22b35]" />
-                  ) : (
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                      className="w-4 h-4"
-                    >
-                      <path d="M13.5 4.2a7.8 7.8 0 1 0 6.3 12.35A6.4 6.4 0 0 1 13.5 4.2Z" />
-                      <path d="M17.5 4.5l.65 1.35 1.35.65-1.35.65-.65 1.35-.65-1.35-1.35-.65 1.35-.65z" />
-                      <path d="M20.3 8.2l.4.85.85.4-.85.4-.4.85-.4-.85-.85-.4.85-.4z" />
-                    </svg>
-                  )}
-                </span>
-              </button>
-
               <BrandButton
                 href="https://docs.mstblockchain.com/developer-docs"
                 external
@@ -481,48 +438,8 @@ export function Header() {
               </BrandButton>
             </div>
 
-            {/* Mobile Controls: Theme Toggle + Menu Trigger */}
+            {/* Mobile Controls: Menu Trigger */}
             <div className="flex lg:hidden items-center gap-2.5">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={theme !== "light"}
-                aria-label={
-                  theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
-                }
-                title={
-                  theme === "light" ? "Switch to Night mode" : "Switch to Day mode"
-                }
-                onClick={toggleTheme}
-                className={`relative inline-flex items-center rounded-full p-[3px] w-[52px] h-[28px] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] shadow-xs ${
-                  theme === "light"
-                    ? "bg-[#111318] border border-black/20"
-                    : "bg-[#FFFFFF] border border-white/25"
-                }`}
-              >
-                <span
-                  className={`relative flex items-center justify-center rounded-full w-[22px] h-[22px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    theme === "light"
-                      ? "translate-x-0 bg-[#FFFFFF] text-[#111318]"
-                      : "translate-x-[24px] bg-[#08090B] text-[#FFFFFF]"
-                  }`}
-                >
-                  {theme === "light" ? (
-                    <Sun className="w-3 h-3 text-[#e22b35]" />
-                  ) : (
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                      className="w-3.5 h-3.5"
-                    >
-                      <path d="M13.5 4.2a7.8 7.8 0 1 0 6.3 12.35A6.4 6.4 0 0 1 13.5 4.2Z" />
-                      <path d="M17.5 4.5l.65 1.35 1.35.65-1.35.65-.65 1.35-.65-1.35-1.35-.65 1.35-.65z" />
-                      <path d="M20.3 8.2l.4.85.85.4-.85.4-.4.85-.4-.85-.85-.4.85-.4z" />
-                    </svg>
-                  )}
-                </span>
-              </button>
               <button
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
@@ -589,7 +506,11 @@ export function Header() {
                 {activeSection.columns.map((col) => (
                   <div
                     key={col.heading}
-                    className={col.scroll ? "relative col-span-2" : `flex flex-col ${slots === 3 ? "p-6 gap-4" : "p-7 gap-5"}`}
+                    className={
+                      col.scroll
+                        ? "relative col-span-2"
+                        : `flex flex-col ${col.twoCol ? "col-span-2" : ""} ${slots === 3 ? "p-6 gap-4" : "p-7 gap-5"}`
+                    }
                   >
                     {/* A scrolling column is taken out of flow so the other columns set the panel height. */}
                     <div className={col.scroll ? "absolute inset-0 flex flex-col gap-4 py-6 pl-6 pr-3" : "contents"}>
@@ -601,7 +522,15 @@ export function Header() {
                         data-uc-scroll={col.scroll ? "" : undefined}
                         className={col.scroll ? "mega-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain pr-3 pb-6 [mask-image:linear-gradient(to_bottom,black_80%,transparent)]" : "contents"}
                       >
-                        <ul className={col.scroll ? "grid grid-cols-2 gap-x-6 gap-y-3" : `flex flex-col ${col.compact ? "gap-2.5" : "gap-3.5"}`}>
+                        <ul
+                          className={
+                            col.scroll
+                              ? "grid grid-cols-2 gap-x-6 gap-y-3"
+                              : col.twoCol
+                                ? "grid grid-cols-2 gap-x-6 gap-y-3.5"
+                                : `flex flex-col ${col.compact ? "gap-2.5" : "gap-3.5"}`
+                          }
+                        >
                           {col.items.map((item) => {
                             const isExternal =
                               item.external || item.href.startsWith("http");

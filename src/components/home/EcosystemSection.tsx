@@ -114,7 +114,7 @@ export function EcosystemSection() {
       rafId = requestAnimationFrame(() => {
         rafId = 0;
         const el = sectionRef.current;
-        if (!el || window.innerWidth < 1024) return;
+        if (!el) return;
         const rect = el.getBoundingClientRect();
         const totalScrollable = el.offsetHeight - window.innerHeight;
         if (totalScrollable <= 0) return;
@@ -144,10 +144,12 @@ export function EcosystemSection() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     onScroll();
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [total, viewAll]);
 
@@ -155,10 +157,11 @@ export function EcosystemSection() {
     const next = ((idx % total) + total) % total;
     setActiveIndex(next);
     const el = sectionRef.current;
-    if (!el || window.innerWidth < 1024) return;
+    if (!el) return;
     const totalScrollable = el.offsetHeight - window.innerHeight;
     if (totalScrollable <= 0) return;
-    const targetTop = el.offsetTop + (next / total) * totalScrollable + 24;
+    const sectionTop = el.getBoundingClientRect().top + window.scrollY;
+    const targetTop = sectionTop + ((next + 0.15) / total) * totalScrollable;
     window.scrollTo({ top: targetTop, behavior: "smooth" });
   };
 
@@ -204,11 +207,11 @@ export function EcosystemSection() {
     <section
       ref={sectionRef}
       aria-label="Ecosystem Products"
-      className={`theme-keep-dark relative z-[25] w-full bg-[#050507] ${viewAll ? "h-auto" : "lg:h-[420vh]"
+      className={`theme-keep-dark relative z-[25] w-full bg-[#050507] ${viewAll ? "h-auto" : "h-[360vh] lg:h-[420vh]"
         }`}
     >
       <div
-        className={`w-full relative overflow-hidden flex flex-col justify-start pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-[112px] lg:pb-12 will-change-[opacity,transform] ${viewAll ? "min-h-[760px]" : "lg:sticky lg:top-0 lg:h-screen min-h-[660px]"
+        className={`w-full relative overflow-hidden flex flex-col justify-start pt-20 pb-6 sm:pt-24 sm:pb-10 lg:pt-[112px] lg:pb-12 will-change-[opacity,transform] ${viewAll ? "min-h-[760px]" : "sticky top-0 h-[100dvh] lg:h-screen"
           }`}
         style={
           viewAll
@@ -230,8 +233,8 @@ export function EcosystemSection() {
               src={product.image}
               alt=""
               className={`absolute inset-y-0 left-0 h-full w-[195%] max-w-none object-cover object-left transition-opacity duration-500 ease-out will-change-[opacity] ${idx === activeIndex
-                  ? "opacity-95"
-                  : "opacity-0 pointer-events-none"
+                ? "opacity-95"
+                : "opacity-0 pointer-events-none"
                 }`}
             />
           ))}
@@ -272,17 +275,17 @@ export function EcosystemSection() {
 
         {/* Main Stage */}
         <div
-          className={`relative z-10 editorial-container w-full mt-6 lg:mt-8 ${viewAll
-              ? "mt-8"
-              : "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center"
+          className={`relative z-10 editorial-container w-full mt-3 sm:mt-6 lg:mt-8 ${viewAll
+            ? "mt-8"
+            : "grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-center"
             }`}
         >
           {/* Left: Vertical Step Indicator + Active Product Details */}
           <div
             aria-hidden={viewAll}
             className={`flex items-center gap-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${viewAll
-                ? "opacity-0 -translate-x-8 pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 max-w-[440px]"
-                : "lg:col-span-5 opacity-100 translate-x-0 relative"
+              ? "opacity-0 -translate-x-8 pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 max-w-[440px]"
+              : "order-2 lg:order-1 lg:col-span-5 opacity-100 translate-x-0 relative"
               }`}
           >
             <div
@@ -296,14 +299,14 @@ export function EcosystemSection() {
                   onClick={() => selectProduct(idx)}
                   aria-label={`Select ${product.name}`}
                   className={`w-[2px] rounded-full transition-all duration-400 cursor-pointer ${idx === activeIndex
-                      ? "h-7 bg-[#e22b35]"
-                      : "h-2 bg-white/30 hover:bg-white/70"
+                    ? "h-7 bg-[#e22b35]"
+                    : "h-2 bg-white/30 hover:bg-white/70"
                     }`}
                 />
               ))}
             </div>
 
-            <div className="relative w-full min-h-[290px] sm:min-h-[320px] flex flex-col justify-center">
+            <div className="relative w-full min-h-[210px] sm:min-h-[280px] lg:min-h-[320px] flex flex-col justify-center">
               {ECOSYSTEM_PRODUCTS.map((product, idx) => {
                 const isActive = idx === activeIndex;
                 const isPast = idx < activeIndex;
@@ -311,7 +314,7 @@ export function EcosystemSection() {
                   <div
                     key={product.name}
                     aria-hidden={!isActive}
-                    className={`flex flex-col gap-3.5 ${idx === 0 ? "relative" : "absolute inset-0 justify-center"
+                    className={`flex flex-col gap-2.5 sm:gap-3.5 ${idx === 0 ? "relative" : "absolute inset-0 justify-center"
                       } ${isActive
                         ? "opacity-100 translate-y-0 transition-all duration-500 delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-auto"
                         : isPast
@@ -319,11 +322,11 @@ export function EcosystemSection() {
                           : "opacity-0 translate-y-4 transition-all duration-300 ease-out pointer-events-none"
                       }`}
                   >
-                    <h3 className="text-[36px] sm:text-[46px] lg:text-[52px] font-black leading-[1.02] tracking-[-0.03em] text-[#ffffff] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+                    <h3 className="text-[26px] sm:text-[42px] lg:text-[52px] font-black leading-[1.02] tracking-[-0.03em] text-[#ffffff] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
                       {product.name}
                     </h3>
 
-                    <p className="text-[14.5px] sm:text-[15px] leading-[1.65] text-[#F3F4F6]/90 max-w-[450px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                    <p className="text-[13.5px] sm:text-[15px] leading-[1.55] sm:leading-[1.65] text-[#F3F4F6]/90 max-w-[450px] line-clamp-3 sm:line-clamp-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                       {product.description}
                     </p>
 
@@ -342,7 +345,7 @@ export function EcosystemSection() {
                       ))}
                     </div>
 
-                    <div className="pt-2">
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
                       <BrandButton
                         href={product.href}
                         external={product.external}
@@ -350,6 +353,14 @@ export function EcosystemSection() {
                         size="compact"
                       >
                         Explore
+                      </BrandButton>
+                      <BrandButton
+                        href="https://product.mstchain.com/"
+                        external
+                        tone="dark"
+                        size="compact"
+                      >
+                        View All
                       </BrandButton>
                     </div>
                   </div>
@@ -363,7 +374,7 @@ export function EcosystemSection() {
             className={
               viewAll
                 ? "w-full"
-                : "lg:col-span-7 flex flex-col gap-5 overflow-hidden pt-2 lg:pt-8"
+                : "order-1 lg:order-2 lg:col-span-7 flex flex-col gap-5 overflow-hidden pt-2 lg:pt-8"
             }
           >
             {!viewAll && (
@@ -400,7 +411,7 @@ export function EcosystemSection() {
                 className={
                   viewAll
                     ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[985px] mx-auto"
-                    : "flex items-end gap-[20px] [--card-w:250px] sm:[--card-w:290px] lg:[--card-w:315px] [--step:calc(var(--card-w)+20px)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                    : "flex items-end gap-[16px] sm:gap-[20px] [--card-w:180px] sm:[--card-w:250px] lg:[--card-w:315px] [--step:calc(var(--card-w)+16px)] sm:[--step:calc(var(--card-w)+20px)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                 }
                 style={
                   viewAll
@@ -494,8 +505,8 @@ export function EcosystemSection() {
                           onClick={() => selectProduct(idx)}
                           aria-label={product.name}
                           className={`group relative w-full h-full rounded-[20px] overflow-hidden border bg-[#08090C] origin-bottom transition-[transform,opacity,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] cursor-pointer focus:outline-none ${isActive
-                              ? "scale-100 opacity-100 border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]"
-                              : "scale-[0.94] opacity-35 hover:opacity-75 border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                            ? "scale-100 opacity-100 border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]"
+                            : "scale-[0.94] opacity-35 hover:opacity-75 border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
                             }`}
                         >
                           <img

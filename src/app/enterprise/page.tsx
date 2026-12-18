@@ -186,7 +186,7 @@ const ENTERPRISE_CONFIG: SolutionPageConfig = {
   contactTitleTop: "DEPLOY YOUR",
   contactTitleAccent: "ENTERPRISE USE CASE.",
   contactSubtitle:
-    "Connect with the Masterstroke Technosoft engineering team in Pune to scope private, consortium, or hybrid Layer 1 pilots.",
+    "Connect with the MST Chain engineering team in Pune to scope private, consortium, or hybrid Layer 1 pilots.",
   contactLocation: "Pune, India · Enterprise Architecture",
   contactExploreLabel: "EXPLORE LIVE PROJECTS",
   contactNamePlaceholder: "Mahendra Dhomase",
