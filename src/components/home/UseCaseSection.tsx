@@ -8,44 +8,44 @@ import { useTheme } from "@/components/theme/ThemeProvider";
 const ITEMS = [
   {
     num: "01",
-    headline: ["Fast, Built for", "Enterprise Scale"],
+    headline: ["Continuous,Upgrades", "StackFuture Ready"],
     description:
-      "Three second blocks and fees around 0.001 MSTC mean your transactions confirm quickly, and your cost per transaction stays predictable as volume grows.",
-    metrics: ["3s Blocks", "~0.001 MSTC", "4,000+ TPS"],
-    image: "/images/assets/second_section_image/enterprise-scale.jpg",
+      "MST's core infrastructure is continuously upgraded to the latest stable releases, so your apps gain speed, security and features without a rebuild.",
+    metrics: ["Continuous Upgrades", "Latest Stack", "Future-Ready"],
+    image: "/images/assets/second_section_image/image.png",
     imageCaption: "High-Throughput Settlement",
     href: "/developer-hub",
     external: false,
   },
   {
     num: "02",
-    headline: ["Integrates With", "What You Run"],
+    headline: ["Interoperable", "by Design"],
     description:
-      "MST is fully EVM compatible, so your team can use Solidity, MetaMask, Remix, Hardhat, and Truffle as they are plus WASMify to anchor existing app logic.",
-    metrics: ["Solidity & EVM", "Hardhat / Remix", "WASMify"],
-    image: "/images/assets/second_section_image/integrate-evm.jpg",
+      "Run on public shards, private setups or a hybrid of both. MST connects with the systems around it, so you choose the right mix for compliance, privacy and scale.",
+    metrics: ["Public", "Shards Hybrid", "Ready Interoperable"],
+    image: "/images/assets/second_section_image/image-copy.png",
     imageCaption: "Drop-In EVM + WASMify",
     href: "/developer-hub",
     external: false,
   },
   {
     num: "03",
-    headline: ["Onboards Like", "Any Other App"],
+    headline: ["A Protocol Built for", "Business"],
     description:
-      "With the SARAL Protocol SDK, users join with a mobile number or a social login. No seed phrases or wallet setup, so adoption never stalls.",
-    metrics: ["SARAL SDK", "Mobile & Social", "Zero Seed Phrase"],
-    image: "/images/assets/second_section_image/saral-onboard.jpg",
+      "Proof of Staked Authority consensus and the SARAL Protocol give fast finality, validator-secured trust and simple onboarding. Every result is transparent and auditable.",
+    metrics: ["PoSA", "Consensus SARAL", "Protocol MST Scan Audit"],
+    image: "/images/assets/second_section_image/image-copy2.png",
     imageCaption: "Frictionless Onboarding",
     href: "/#architecture",
     external: false,
   },
   {
     num: "04",
-    headline: ["Trust You", "Can Verify"],
+    headline: ["Affordable at Any ", "Volume"],
     description:
-      "Proof of Staked Authority gives fast finality and validator secured consensus with low energy use. Every result is transparent and tamper proof.",
-    metrics: ["PoSA Consensus", "Low Energy", "MST Scan Audit"],
-    image: "/images/assets/second_section_image/trust-verify.jpg",
+      "Fees around 0.001 MSTC keep costs low and predictable, whether you run a thousand transactions or millions, so enterprises can budget with confidence.",
+    metrics: ["~0.001 MSTC", " FeesPredictable", "Costs Built for Volume"],
+    image: "/images/assets/second_section_image/image-copy3.png",
     imageCaption: "Publicly Auditable Consensus",
     href: "https://mstscan.com",
     external: true,
@@ -202,8 +202,8 @@ export function UseCaseSection() {
         {/* Section Eyebrow Heading */}
         <div className="relative z-10 editorial-container text-center">
           <h2 className="text-[24px] sm:text-[32px] lg:text-[38px] font-black uppercase leading-[1.12] tracking-[-0.025em] text-[#111318] dark:text-[#ffffff]">
-            Built for the way enterprises
-            <span className="block text-[#e22b35]">actually work</span>
+            Infrastructure  That Keeps
+            <span className="block text-[#e22b35]">Upgrading</span>
           </h2>
         </div>
 
@@ -243,11 +243,10 @@ export function UseCaseSection() {
                   }}
                 >
                   <span
-                    className={`block ml-auto rounded-full ${
-                      i % 3 === 0
-                        ? "w-2.5 h-[1.5px] bg-[#111318]/30 dark:bg-white/30"
-                        : "w-1.5 h-[1px] bg-[#111318]/15 dark:bg-white/15"
-                    }`}
+                    className={`block ml-auto rounded-full ${i % 3 === 0
+                      ? "w-2.5 h-[1.5px] bg-[#111318]/30 dark:bg-white/30"
+                      : "w-1.5 h-[1px] bg-[#111318]/15 dark:bg-white/15"
+                      }`}
                   />
                 </span>
               ))}
@@ -291,18 +290,16 @@ export function UseCaseSection() {
                       style={{ transform: `rotate(${-angle}deg)` }}
                     >
                       <span
-                        className={`w-2 h-2 rounded-full transition-all duration-500 ${
-                          isActive
-                            ? "bg-[#e22b35] scale-100 opacity-100"
-                            : "bg-[#374151] scale-75 opacity-0"
-                        }`}
+                        className={`w-2 h-2 rounded-full transition-all duration-500 ${isActive
+                          ? "bg-[#e22b35] scale-100 opacity-100"
+                          : "bg-[#374151] scale-75 opacity-0"
+                          }`}
                       />
                       <span
-                        className={`tracking-tight transition-all duration-500 ${
-                          isActive
-                            ? "text-[40px] xl:text-[46px] font-black text-[#111318] dark:text-[#ffffff] leading-none"
-                            : "text-[18px] xl:text-[20px] font-light text-[#64748B] hover:text-[#111318] dark:hover:text-[#cbd5e1] leading-none"
-                        }`}
+                        className={`tracking-tight transition-all duration-500 ${isActive
+                          ? "text-[40px] xl:text-[46px] font-black text-[#111318] dark:text-[#ffffff] leading-none"
+                          : "text-[18px] xl:text-[20px] font-light text-[#64748B] hover:text-[#111318] dark:hover:text-[#cbd5e1] leading-none"
+                          }`}
                       >
                         {item.num}
                       </span>
@@ -322,11 +319,10 @@ export function UseCaseSection() {
                   key={item.num}
                   type="button"
                   onClick={() => jumpTo(idx)}
-                  className={`px-3 py-1 text-[12px] font-mono border rounded-full cursor-pointer transition-colors ${
-                    idx === activeIndex
-                      ? "border-[#e22b35] text-[#e22b35] dark:text-[#ffffff] bg-[#e22b35]/10 dark:bg-[#e22b35]/20"
-                      : "border-[#D1D5DB] dark:border-[#374151] text-[#6B7280] dark:text-[#9AA3A6]"
-                  }`}
+                  className={`px-3 py-1 text-[12px] font-mono border rounded-full cursor-pointer transition-colors ${idx === activeIndex
+                    ? "border-[#e22b35] text-[#e22b35] dark:text-[#ffffff] bg-[#e22b35]/10 dark:bg-[#e22b35]/20"
+                    : "border-[#D1D5DB] dark:border-[#374151] text-[#6B7280] dark:text-[#9AA3A6]"
+                    }`}
                 >
                   {item.num}
                 </button>
@@ -342,15 +338,13 @@ export function UseCaseSection() {
                   <div
                     key={item.num}
                     aria-hidden={!isActive}
-                    className={`inset-0 flex flex-col items-center justify-center gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      idx === 0 ? "relative" : "absolute"
-                    } ${
-                      isActive
+                    className={`inset-0 flex flex-col items-center justify-center gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${idx === 0 ? "relative" : "absolute"
+                      } ${isActive
                         ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
                         : isPast
                           ? "opacity-0 -translate-y-6 scale-[0.98] pointer-events-none"
                           : "opacity-0 translate-y-6 scale-[0.98] pointer-events-none"
-                    }`}
+                      }`}
                   >
                     <h3 className="text-[36px] sm:text-[46px] lg:text-[54px] font-black leading-[1.06] tracking-[-0.025em] text-[#111318] dark:text-[#ffffff]">
                       <span className="block">{item.headline[0]}</span>
@@ -411,9 +405,8 @@ export function UseCaseSection() {
                 return (
                   <div
                     key={item.num}
-                    className={`absolute inset-0 transition-opacity duration-500 ${
-                      isActive ? "opacity-100" : "opacity-0 pointer-events-none"
-                    }`}
+                    className={`absolute inset-0 transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+                      }`}
                   >
                     <img
                       src={item.image}
@@ -434,24 +427,22 @@ export function UseCaseSection() {
             return (
               <div
                 key={item.num}
-                className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isActive
-                    ? "opacity-100 translate-y-0 scale-100"
-                    : "opacity-0 translate-y-3 scale-[0.98] pointer-events-none"
-                } ${
-                  isLight
+                className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
+                  ? "opacity-100 translate-y-0 scale-100"
+                  : "opacity-0 translate-y-3 scale-[0.98] pointer-events-none"
+                  } ${isLight
                     ? "rounded-tl-[20px] overflow-hidden bg-[#000000] shadow-[0_18px_50px_rgba(15,23,42,0.16)]"
                     : ""
-                }`}
+                  }`}
                 style={
                   isLight
                     ? undefined
                     : {
-                        WebkitMaskImage:
-                          "linear-gradient(to right, transparent 0%, black 10%, black 100%)",
-                        maskImage:
-                          "linear-gradient(to right, transparent 0%, black 10%, black 100%)",
-                      }
+                      WebkitMaskImage:
+                        "linear-gradient(to right, transparent 0%, black 10%, black 100%)",
+                      maskImage:
+                        "linear-gradient(to right, transparent 0%, black 10%, black 100%)",
+                    }
                 }
               >
                 <img
