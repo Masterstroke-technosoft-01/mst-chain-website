@@ -2,10 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Activity,
   ArrowRight,
   BarChart3,
-  Building2,
   CheckCircle2,
   Cpu,
   Layers,
@@ -13,7 +11,6 @@ import {
   Plus,
   Scale,
   ShieldCheck,
-  Users,
   Waves,
   Zap,
 } from "lucide-react";
@@ -143,42 +140,6 @@ const COST_DRIVERS = [
     description:
       "Low network fees help businesses plan operational expenditure and scale blockchain adoption with greater confidence.",
     icon: Scale,
-  },
-];
-
-const FEE_SUMMARY = [
-  {
-    eyebrow: "FEE",
-    value: "~0.001 MSTC",
-    caption: "Indicative transaction fee",
-  },
-  {
-    eyebrow: "OVERHEAD",
-    value: "Low Overhead",
-    caption: "Sustainable operations",
-  },
-  {
-    eyebrow: "VOLUME",
-    value: "High Volume",
-    caption: "Designed for mass adoption",
-  },
-];
-
-const SCALE_AUDIENCES = [
-  {
-    title: "Individuals",
-    caption: "Everyday digital transactions",
-    icon: Users,
-  },
-  {
-    title: "Businesses",
-    caption: "Enterprise operations",
-    icon: Building2,
-  },
-  {
-    title: "High-frequency apps",
-    caption: "High-frequency applications",
-    icon: Activity,
   },
 ];
 
