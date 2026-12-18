@@ -393,7 +393,9 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
       rafId = 0;
       const rect = section.getBoundingClientRect();
       const stickyOffset = window.innerWidth < 1024 ? 56 : 64;
-      const scrollable = rect.height - window.innerHeight - stickyOffset;
+      const stickyHeight =
+        engageReveal.ref.current?.offsetHeight ?? window.innerHeight - stickyOffset;
+      const scrollable = rect.height - stickyHeight;
       if (scrollable <= 0) return;
       const progress = Math.max(
         0,
@@ -412,12 +414,15 @@ export function SolutionPageTemplate({ config }: { config: SolutionPageConfig })
       }
     };
 
+    updateEngageOnScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [config.engagePhases.length]);
+  }, [config.engagePhases.length, engageReveal.ref]);
 
   const activeCap = config.capabilities[activeCapIdx] ?? config.capabilities[0];
   const activePhase =

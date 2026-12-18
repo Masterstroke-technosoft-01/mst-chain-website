@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronRight, X } from "lucide-react";
 import { BrandButton } from "@/components/ui/Button";
+import { useActiveValidators } from "@/lib/mstStats";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 interface PartnerLogo {
@@ -449,28 +450,7 @@ export function HeroSection() {
   const contentRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
 
-  const [activeValidators, setActiveValidators] = useState(90000);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    fetch(
-      "https://mstscan.com/api/v2/tokens/0xA7060B2ac04c9b4d6BfC2D688953fC959Ef07C6e/counters",
-      { signal: controller.signal }
-    )
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { token_holders_count?: string | number } | null) => {
-        const count = Number(data?.token_holders_count);
-        if (Number.isFinite(count) && count > 0) {
-          setActiveValidators(1000 * Math.floor(count / 1000));
-        }
-      })
-      .catch(() => {
-        // Retain fallback count if network request fails or aborts.
-      });
-
-    return () => controller.abort();
-  }, []);
+  const activeValidators = useActiveValidators();
 
   useEffect(() => {
     let raf = 0;

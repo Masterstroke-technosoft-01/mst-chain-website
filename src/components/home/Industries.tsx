@@ -48,7 +48,7 @@ const INDUSTRY_ROWS: IndustryRow[] = [
     headline: "Certificates and public records anyone can verify",
     description:
       "Issue tamper proof academic degrees, licenses, and civic registries that citizens and institutions can verify via QR code in under two seconds.",
-    href: "/enterprise",
+    href: "/technology",
     image: "/images/section-validators.jpg",
   },
 ];

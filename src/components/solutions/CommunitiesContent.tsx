@@ -350,7 +350,7 @@ export function CommunitiesContent() {
               Talk to the validator team
             </BrandButton>
             <BrandButton
-              href="https://github.com/mst-chain"
+              href="https://github.com/mst-chain/"
               external
               tone="light"
               size="default"

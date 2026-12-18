@@ -7,10 +7,9 @@ import { AuthorAvatar, PostImage } from "./PostCard";
 interface BlogHeroProps {
   lead: PostCardData | null;
   picks: PostCardData[];
-  stats: { label: string; value: number }[];
 }
 
-export function BlogHero({ lead, picks, stats }: BlogHeroProps) {
+export function BlogHero({ lead, picks }: BlogHeroProps) {
   return (
     <section
       aria-label="Blog Hero"
@@ -24,10 +23,10 @@ export function BlogHero({ lead, picks, stats }: BlogHeroProps) {
       <div className="relative z-10 editorial-container py-14 lg:py-20 flex flex-col gap-12 lg:gap-14">
         {/* Masthead */}
         <div
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:items-end"
+          className="max-w-3xl"
           style={{ animation: "fade-emerge 600ms ease-out both" }}
         >
-          <div className="lg:col-span-8">
+          <div>
             <span className="inline-block rounded-full border border-[#e22b35]/35 bg-[#e22b35]/10 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#e22b35]">
               MST Blog
             </span>
@@ -43,22 +42,6 @@ export function BlogHero({ lead, picks, stats }: BlogHeroProps) {
               guides to blockchain written by the team building MST Chain.
             </p>
           </div>
-
-          <dl className="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 border-t lg:border-t-0 lg:border-l border-black/10 dark:border-white/12">
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className="flex flex-col gap-1 py-4 lg:py-5 lg:pl-8 lg:border-b last:border-b-0 border-black/10 dark:border-white/12"
-              >
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B7280] dark:text-[#9AA3A6]">
-                  {s.label}
-                </dt>
-                <dd className="text-[28px] sm:text-[34px] font-black leading-none tracking-[-0.03em] text-[#131314] dark:text-white">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {/* Lead story + editor's picks */}

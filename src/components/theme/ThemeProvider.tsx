@@ -24,12 +24,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
 
   useEffect(() => {
-    // Drop the old persistent preference so it can't override the dark default.
     window.localStorage.removeItem(STORAGE_KEY);
-    const saved = window.sessionStorage.getItem(STORAGE_KEY);
-    const initial: Theme = saved === "light" || saved === "dark" ? saved : DEFAULT_THEME;
-    setThemeState(initial);
-    document.documentElement.dataset.theme = initial;
+    window.sessionStorage.removeItem(STORAGE_KEY);
+    setThemeState(DEFAULT_THEME);
+    document.documentElement.dataset.theme = DEFAULT_THEME;
   }, []);
 
   const setTheme = (next: Theme) => {
