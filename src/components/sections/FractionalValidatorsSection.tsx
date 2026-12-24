@@ -41,7 +41,7 @@ export function FractionalValidatorsSection() {
               participants.
             </p>
             <div className="pt-2">
-              <BrandButton href="/validators" tone="light" size="default">
+              <BrandButton href="/validator" tone="light" size="default">
                 Explore Validator Portal
               </BrandButton>
             </div>

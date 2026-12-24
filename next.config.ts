@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
       { source: "/use-cases", destination: "/usecases/payments", permanent: false },
       { source: "/use-cases/:path*", destination: "/usecases/:path*", permanent: false },
       { source: "/usecases", destination: "/usecases/payments", permanent: false },
+      // Common/legacy paths that have no page of their own (avoid 404s).
+      { source: "/about", destination: "/about-us", permanent: true },
+      { source: "/team", destination: "/about-us#team", permanent: true },
+      { source: "/news", destination: "/blogs", permanent: false },
+      { source: "/developers", destination: "/developer-hub", permanent: true },
+      { source: "/validators", destination: "/validator", permanent: true },
+      { source: "/chainpay", destination: "/enterprise", permanent: false },
+      { source: "/privacy", destination: "/legal/privacy", permanent: true },
+      { source: "/terms", destination: "/legal/terms", permanent: true },
     ];
   },
 };

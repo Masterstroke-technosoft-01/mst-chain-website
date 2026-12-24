@@ -63,7 +63,7 @@ const BLOG_CARDS = [
     summary:
       "Lowering infrastructure barriers so participants can share network validation rewards without managing dedicated servers.",
     image: "/images/section-validators.jpg",
-    href: "/validators",
+    href: "/validator",
   },
 ];
 
@@ -81,7 +81,7 @@ const COMMUNITY_LINKS = [
     title: "Validator Program",
     description:
       "Participate in fractional node ownership or complete the MST Validator Fellowship.",
-    href: "/validators",
+    href: "/validator",
     cta: "Join Validator Program",
   },
   {
@@ -89,7 +89,7 @@ const COMMUNITY_LINKS = [
     title: "Ambassadors",
     description:
       "Represent MST Blockchain across developer communities, campuses, and local hubs.",
-    href: "/validators",
+    href: "/validator",
     cta: "Become an Ambassador",
   },
   {
@@ -152,7 +152,7 @@ export function NewsCommunitySection() {
           </div>
 
           <Link
-            href={activeTab === "community" ? "/validators" : "/enterprise"}
+            href={activeTab === "community" ? "/validator" : "/enterprise"}
             className="inline-flex items-center gap-3 text-[14px] font-medium text-[#e22b35] hover:opacity-80 transition-opacity shrink-0"
           >
             <span>View all</span>
