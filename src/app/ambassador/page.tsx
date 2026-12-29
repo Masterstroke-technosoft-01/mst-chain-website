@@ -1280,6 +1280,8 @@ export default function AmbassadorPage() {
     unknown
   > | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string>("");
   const formBodyRef = useRef<HTMLDivElement>(null);
 
   const roleName = track ? ROLE_CONFIG[track].name : "Ambassador application";
@@ -1947,7 +1949,7 @@ export default function AmbassadorPage() {
     if (step === 1) setStep(2);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateStep(step)) return;
     if (step < 5) {
@@ -1967,34 +1969,83 @@ export default function AmbassadorPage() {
       }
     }
 
-    const newId = "MST-DEMO-" + Date.now().toString(36).toUpperCase();
     const clean: Record<string, unknown> = {};
+    const summaryLines: string[] = [`Track: ${roleName}`];
     for (let s = 2; s <= 4; s++) {
       getFields(s).forEach((f) => {
         if (f.type === "kpi") return;
         if (f.type === "initiatives") {
-          clean.initiatives = INITIATIVES.filter(
+          const selectedInitiatives = INITIATIVES.filter(
             ([id]) => id === "mbc" || Boolean(values["initiative_" + id])
-          ).map(([id]) => id);
+          );
+          clean.initiatives = selectedInitiatives.map(([id]) => id);
+          summaryLines.push(
+            `${f.label}: ${selectedInitiatives.map(([, title]) => title).join(", ")}`
+          );
           return;
         }
         if (f.type === "file") {
-          if (uploadedFile) clean.logoName = uploadedFile.name;
+          if (uploadedFile) {
+            clean.logoName = uploadedFile.name;
+            summaryLines.push(`${f.label}: ${uploadedFile.name}`);
+          }
           return;
         }
-        if (values[f.id] !== undefined) clean[f.id] = values[f.id];
+        let val: unknown = values[f.id];
+        if (val !== undefined) clean[f.id] = val;
+        if (f.type === "checks") {
+          val = ((values.extraActivities as string[]) || []).join(", ");
+        } else if (f.type === "checkbox") {
+          val = val ? "Acknowledged" : "Not acknowledged";
+        } else if (f.type === "radio") {
+          val =
+            toOptions(f.opts.choices || []).find((x) => x[0] === val)?.[1] ||
+            val;
+        }
+        const formatted = formatVal(f.id, val);
+        if (formatted) {
+          summaryLines.push(`${f.label}: ${formatted}`);
+        }
       });
     }
-    setSuccessId(newId);
-    setLastSubmission({
-      id: newId,
-      track,
-      status: "demo-submitted",
-      schemaVersion: "2.0",
-      submittedAt: new Date().toISOString(),
-      privacyConsent: values.privacy,
-      ...clean,
-    });
+
+    const name = String(values.fullName || "").trim();
+    const email = String(values.email || "").trim();
+    const phone = String(values.phone || "").trim();
+    const message = summaryLines.join("\n");
+
+    setIsSubmitting(true);
+    setSubmitError("");
+    try {
+      const response = await fetch(
+        "https://crm.masterstrokeacademy.com/api/forms/webhook/fd_TMFZTrY2tU9zPYQlGBzfWJbfl2sLThM5uzeFKpwK/ambassador-application-form",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, phone, message }),
+        }
+      );
+      if (!response.ok) {
+        throw new Error(`Submission failed with status ${response.status}`);
+      }
+      const newId = "MST-" + Date.now().toString(36).toUpperCase();
+      setSuccessId(newId);
+      setLastSubmission({
+        id: newId,
+        track,
+        status: "submitted",
+        schemaVersion: "2.0",
+        submittedAt: new Date().toISOString(),
+        privacyConsent: values.privacy,
+        ...clean,
+      });
+    } catch {
+      setSubmitError(
+        "Unable to submit your application right now. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleDownloadDemo = () => {
@@ -2633,7 +2684,7 @@ export default function AmbassadorPage() {
                       {roleName}
                     </h3>
                     <span className="text-[13px] text-[#6B7280] dark:text-[#b4b6bf]">
-                      {successId ? "Simulation complete" : `Step ${step} of 5`}
+                      {successId ? "Application submitted" : `Step ${step} of 5`}
                     </span>
                   </div>
                   {!successId && (
@@ -2658,17 +2709,17 @@ export default function AmbassadorPage() {
                           className="text-[26px] sm:text-[28px] font-bold text-[#131314] dark:text-white"
                           style={{ fontFamily: DISPLAY_FONT }}
                         >
-                          Application submitted (demo)
+                          Application submitted
                         </h3>
                         <p className="mt-3 text-[15px] text-[#4B5563] dark:text-[#b4b6bf] max-w-[480px] mx-auto">
-                          Your {roleName} application has been simulated
+                          Your {roleName} application has been submitted
                           successfully.
                         </p>
                         <div className="my-5 p-4 rounded-[8px] border border-[#2f654e] bg-[#16a34a]/10 dark:bg-[#162a22] text-[#166534] dark:text-[#c1f1dc] text-[13px] max-w-[560px] mx-auto">
                           <strong>Application ID: {successId}</strong>
                           <br />
-                          In production, DevRel would receive the application and an
-                          email confirmation would be sent.
+                          Our DevRel team has received your application and will
+                          review it shortly.
                         </div>
                         <div className="flex flex-wrap justify-center gap-3 mt-6">
                           <button
@@ -2864,11 +2915,14 @@ export default function AmbassadorPage() {
                           )}
                         </div>
     
-                        <div className="mt-4 rounded-[8px] border border-[#E22B35]/40 dark:border-[#71413e] bg-[#E22B35]/5 dark:bg-[#241b1e] text-[#131314] dark:text-[#f1d2cf] p-3.5 text-[13px]">
-                          Preview only: clicking Submit creates a local simulated
-                          application ID. No information is sent, stored on a server
-                          or emailed.
-                        </div>
+                        {submitError && (
+                          <div
+                            className="mt-4 rounded-[8px] border border-[#E22B35] bg-[#E22B35]/10 text-[#E22B35] dark:text-[#ff9892] p-3.5 text-[13px]"
+                            role="alert"
+                          >
+                            {submitError}
+                          </div>
+                        )}
                       </div>
                     ) : (
                       track && (
@@ -2939,10 +2993,14 @@ export default function AmbassadorPage() {
                       </span>
                       <button
                         type="submit"
-                        disabled={step === 1 && !track}
+                        disabled={(step === 1 && !track) || isSubmitting}
                         className="min-h-[44px] px-4 sm:px-6 py-2.5 text-[13px] sm:text-[14px] font-bold rounded-[3px] bg-[#ed333c] hover:bg-[#fa4750] text-white disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       >
-                        {step === 5 ? "Submit application" : "Continue →"}
+                        {step === 5
+                          ? isSubmitting
+                            ? "Submitting..."
+                            : "Submit application"
+                          : "Continue →"}
                       </button>
                     </div>
                   )}
