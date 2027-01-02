@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { LAUNCH_COOKIE } from "./cookie";
+import React, { useCallback, useEffect, useState } from "react";
+import { ADMIN_PARAM, COUNT_FROM } from "./config";
 import "./launch.css";
 
-/** Seconds counted down once the hidden button is pressed. */
-const COUNT_FROM = 10;
+/** How often an open standby screen asks the server whether the admin has launched. */
+const POLL_MS = 2000;
 /** How long "We are live" holds before the fade to the homepage. */
 const LIVE_HOLD_MS = 3200;
 /** Length of the final fade, matched by .launch-exit in launch.css. */
@@ -16,6 +16,54 @@ type Phase = "standby" | "counting" | "live" | "exit";
 export function LaunchCountdown() {
   const [phase, setPhase] = useState<Phase>("standby");
   const [count, setCount] = useState(COUNT_FROM);
+  /** Local clock time at which the countdown hits zero, from the server's msUntilLive. */
+  const [deadline, setDeadline] = useState<number | null>(null);
+  /** The admin key from "/?launch=<key>"; only the admin's screen has one. */
+  const [adminKey, setAdminKey] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  // Admin link: keep the key in memory and take it out of the address bar.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const key = url.searchParams.get(ADMIN_PARAM);
+    if (key) {
+      setAdminKey(key);
+      url.searchParams.delete(ADMIN_PARAM);
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+  }, []);
+
+  /** Starts (or joins) the shared countdown from the server's answer. */
+  const follow = useCallback((msUntilLive: number | null) => {
+    if (msUntilLive === null) return;
+    if (msUntilLive <= 0) {
+      setPhase("live");
+    } else {
+      setDeadline(Date.now() + msUntilLive);
+      setPhase("counting");
+    }
+  }, []);
+
+  // Every standby screen watches for the admin's launch.
+  useEffect(() => {
+    if (phase !== "standby") return;
+    let stop = false;
+    const check = async () => {
+      try {
+        const res = await fetch("/api/launch", { cache: "no-store" });
+        const data = await res.json();
+        if (!stop) follow(data.msUntilLive);
+      } catch {
+        // Network blip: try again on the next poll.
+      }
+    };
+    check();
+    const id = setInterval(check, POLL_MS);
+    return () => {
+      stop = true;
+      clearInterval(id);
+    };
+  }, [phase, follow]);
 
   // Full-screen takeover: no scrolling the page underneath.
   useEffect(() => {
@@ -27,15 +75,18 @@ export function LaunchCountdown() {
     };
   }, []);
 
-  // One tick per second while counting; at zero, go live.
+  // Count down to the shared deadline, so every screen shows the same number.
   useEffect(() => {
-    if (phase !== "counting") return;
-    const t = setTimeout(() => {
-      if (count <= 1) setPhase("live");
-      else setCount((c) => c - 1);
-    }, 1000);
-    return () => clearTimeout(t);
-  }, [phase, count]);
+    if (phase !== "counting" || deadline === null) return;
+    const tick = () => {
+      const left = deadline - Date.now();
+      if (left <= 0) setPhase("live");
+      else setCount(Math.min(COUNT_FROM, Math.ceil(left / 1000)));
+    };
+    tick();
+    const id = setInterval(tick, 200);
+    return () => clearInterval(id);
+  }, [phase, deadline]);
 
   useEffect(() => {
     if (phase === "live") {
@@ -44,17 +95,30 @@ export function LaunchCountdown() {
     }
     if (phase === "exit") {
       const t = setTimeout(() => {
-        // Mark this browser as launched, then load the real homepage. replace()
-        // keeps the countdown out of history, so Back can't return to it.
-        document.cookie = `${LAUNCH_COOKIE}=1; path=/; max-age=31536000; SameSite=Lax`;
+        // The server now serves the real homepage to everyone. replace() keeps
+        // the countdown out of history, so Back can't return to it.
         window.location.replace("/");
       }, EXIT_FADE_MS);
       return () => clearTimeout(t);
     }
   }, [phase]);
 
-  const start = () => {
-    if (phase === "standby") setPhase("counting");
+  /** The admin's press: records the launch for everyone, then counts down. */
+  const start = async () => {
+    if (phase !== "standby" || !adminKey) return;
+    setError(null);
+    try {
+      const res = await fetch("/api/launch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: adminKey }),
+      });
+      const data = await res.json();
+      if (!res.ok) setError(data.error ?? "Launch failed");
+      else follow(data.msUntilLive);
+    } catch {
+      setError("Launch failed: no connection to the server");
+    }
   };
 
   // Ring drains as the count runs down.
@@ -139,8 +203,14 @@ export function LaunchCountdown() {
       {phase === "live" && <div className="launch-flash absolute inset-0 pointer-events-none" aria-hidden />}
       {phase === "exit" && <div className="launch-exit absolute inset-0 bg-black" aria-hidden />}
 
-      {/* The hidden trigger: an invisible square in the bottom-right corner. */}
-      {phase === "standby" && (
+      {error && (
+        <p className="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-xs text-[#E22B35]" role="alert">
+          {error}
+        </p>
+      )}
+
+      {/* The hidden trigger: an invisible square in the bottom-right corner, on the admin's screen only. */}
+      {phase === "standby" && adminKey && (
         <button
           type="button"
           onClick={start}

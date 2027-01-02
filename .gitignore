@@ -40,3 +40,6 @@ next-env.d.ts
 
 # local env files
 .env*.local
+
+# site-wide launch switch (written on the server when the admin launches)
+.launch-state.json*

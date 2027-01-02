@@ -1,20 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LAUNCH_COOKIE } from "@/app/launch/cookie";
+import { gateOn, isLive } from "@/lib/launchState";
 
 /**
- * One-time launch gate.
+ * Site-wide launch gate.
  *
- * While LAUNCH_GATE=on, a visitor to "/" who has not yet seen the launch gets
- * the countdown (served from /launch, but the address bar stays "/"). When the
- * countdown finishes it sets LAUNCH_COOKIE, and from then on "/" is the real
- * homepage for that browser.
+ * While LAUNCH_GATE=on and the admin has not launched, every visitor to "/"
+ * gets the standby screen (served from /launch; the address bar stays "/").
+ * The admin opens "/?launch=<LAUNCH_SECRET>" and presses the hidden button:
+ * every open standby screen then counts down together, and once it ends "/"
+ * is the real homepage for everyone (see src/lib/launchState.ts).
  *
  * /launch is never reachable at its own URL: asked for directly it is a 404,
- * whether the gate is on or off. After the launch, remove LAUNCH_GATE (or set
- * it to anything but "on") and redeploy: the countdown is then gone for everyone.
+ * whether the gate is on or off. After the launch, LAUNCH_GATE can be removed.
  */
-const gateOn = () => process.env.LAUNCH_GATE === "on";
-
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
@@ -23,9 +21,9 @@ export function middleware(req: NextRequest) {
     return NextResponse.rewrite(new URL("/__not-found", req.url));
   }
 
-  if (pathname === "/" && gateOn() && !req.cookies.has(LAUNCH_COOKIE)) {
+  if (pathname === "/" && gateOn() && !isLive()) {
     const res = NextResponse.rewrite(new URL("/launch", req.url));
-    // Keep shared caches from serving the gate to visitors who already launched.
+    // Never cache the standby screen: it must disappear the moment we go live.
     res.headers.set("Cache-Control", "private, no-store");
     return res;
   }
@@ -35,4 +33,6 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   matcher: ["/", "/launch", "/launch/:path*"],
+  // Node runtime, so the gate can read the launch file on the server's disk.
+  runtime: "nodejs",
 };
