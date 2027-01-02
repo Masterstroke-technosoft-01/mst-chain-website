@@ -32,6 +32,7 @@ import { DATA } from "./geoData";
 const DISPLAY_FONT =
   'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif';
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by a section that is commented out for now
 const IMPACT_METRICS = [
   { value: "1,000+", label: "Students Reached" },
   { value: "1,000+", label: "Community Members" },
@@ -1257,10 +1258,12 @@ export default function AmbassadorPage() {
   const { theme } = useTheme();
   const isLight = theme === "light";
   const [activePath, setActivePath] = useState<PathId>("campus");
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by a section that is commented out for now
   const [kpiTab, setKpiTab] = useState<PathId>("campus");
 
   const currentPath =
     AMBASSADOR_PATHS.find((p) => p.id === activePath) ?? AMBASSADOR_PATHS[0];
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by a section that is commented out for now
   const currentKpiPath =
     AMBASSADOR_PATHS.find((p) => p.id === kpiTab) ?? AMBASSADOR_PATHS[0];
 
